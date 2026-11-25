@@ -1,64 +1,38 @@
-# Web Labs Starter (Vite + json-server)
+﻿# AROMA Store frontend
 
-A forkable starter for a 4-lab web course (HTML, SCSS, JS + API).
-- **No UI frameworks**; SCSS with mixins & functions.
-- **ES Modules**, simple class-based structure.
-- **json-server** bundled for mock API.
-- **ESLint** preconfigured.
+The frontend uses HTML5, SCSS and vanilla JavaScript ES modules. Vite serves
+the frontend and builds each HTML entry as a separate page.
 
-[API documentation](./api/API_MAP.md)
+## Local development
 
-## Quick start
-```bash
-npm install
+From this directory, install dependencies and start Vite with the Lab 4 mock API.
+
+```sh
+npm ci
 npm run dev:vite
 ```
-- App: http://localhost:5173
-- API: http://localhost:5174
 
-## Scripts Vite
-- `npm run dev:vite` – starts Vite + json-server concurrently
-- `npm run build:vite` – builds for production
-- `npm run preview:vite` – preview build locally
-- `npm run lint` – run ESLint
+The storefront runs at http://localhost:5173 and json-server at
+http://localhost:5174. See the [mock API documentation](./api/API_MAP.md).
 
-## Scripts Webpack
-- `npm run dev:webpack` – starts Webpack + json-server concurrently
-- `npm run build:webpack` – builds for production
-- `npm run preview:webpack` – preview build locally
-- `npm run lint` – run ESLint
+## Production build
 
-## Folder structure
+```sh
+npm run lint
+npm run build:vite
+npm run preview:vite
 ```
-public/
-src/
-  assets/
-  styles/        # SCSS 7–1 architecture
-    abstracts/   # _variables.scss, _functions.scss, _mixins.scss
-    base/        # _reset.scss, _typography.scss
-    components/  # _button.scss, _card.scss ...
-    layout/      # _grid.scss, _header.scss, _footer.scss
-    pages/       # _home.scss, _list.scss, ...
-    themes/
-    vendors/
-    main.scss
-  js/
-    api/
-      http.js        # axios instance
-      endpoints.js   # REST endpoints
-    core/
-      store.js       # minimal state/pubsub
-      utils.js
-    components/
-      # class-based components (ListView, Paginator, etc.)
-    pages/
-      # controllers per route/page
-    main.js
-  index.html
-vite.config.js
-.eslintrc.cjs
-DEVLOG.md
-Prompts.md
+
+The build runs ESLint 9 before Vite and writes to `dist/`. The root entry
+is `dist/index.html`. The entries under `src/pages/` retain their paths in
+the output, including `dist/src/pages/catalog.html`. Several pages are
+currently HTML placeholders.
+
+Preview runs at http://localhost:4173. To load mock products in preview,
+start json-server in a second terminal from this directory.
+
+```sh
+npx json-server --watch api/db.json --routes api/routes.json --port 5174
 ```
 
 ---
