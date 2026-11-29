@@ -10,7 +10,7 @@ HTML entries live in `frontend/src/pages/` unless otherwise indicated. The frame
 
 | Files | Current content | Desktop / mobile frames |
 |---|---|---|
-| `frontend/index.html`, `index.html` | Home entries with a common shell and a JavaScript Starter List backed by mock data. The designed hero and featured products are pending. | `41:2` / `110:616` |
+| `frontend/index.html`, `index.html` | Home entries with a shared shell, hero, and featured products. | `41:2` / `110:616` |
 | `catalog.html` | Empty main region. Search, filters, sort, and pagination are pending. | `61:44` / `110:640` |
 | `details.html` | Empty main region. Gallery, variant selection, notes, and reviews are pending. | `89:188` / `89:689` |
 | `compare.html` | Empty main region. Two-product selection and comparison are pending. | `62:133` / `110:667` |
@@ -26,12 +26,11 @@ HTML entries live in `frontend/src/pages/` unless otherwise indicated. The frame
 | Location | Contents and responsibility |
 |---|---|
 | `frontend/src/templates/partials/` | `header.ejs`, `navigation.ejs`, and `footer.ejs` provide the page shell. `button.ejs`, `dropdown.ejs`, `form-field.ejs`, and `field-message.ejs` provide shared controls and feedback. `product-card.ejs` and `price.ejs` render product and sale-price markup. The HTML entries compose these partials directly. |
-| `frontend/src/js/main.js` | Fetches `/test/items` through axios, updates the observable store, and renders loading, error, and starter cards. Card markup interpolates mock item fields into `innerHTML`, a gap against the repository's safe DOM-text guidance for API data. |
-| `frontend/src/js/api/` | `http.js` creates the axios client with a hard-coded local mock URL and 8-second timeout. `endpoints.js` defines items, categories, and reviews constants. Only the items route is wired in the mock route map. |
+| `frontend/src/js/api/` | `http.js` configures axios for mock and FastAPI modes with an 8-second timeout. `endpoints.js` holds placeholder categories and reviews paths. |
 | `frontend/src/js/core/` | `store.js` provides shallow state updates and subscriber notifications. `utils.js` wraps DOM selectors and element creation. |
 | `frontend/src/js/components/` | `site-shell.js` loads SCSS and controls mobile navigation, ARIA state, breakpoint reset, and Escape focus return. `product-card.js` exports DOM builders for prices and product cards. The showcase currently uses the EJS markup. |
 | `frontend/src/js/component-preview.js` | Updates the showcase email field's validation message, status icon, and ARIA state using browser validity. |
-| `frontend/src/styles/` | `main.scss` loads SCSS modules. `abstracts/` contains tokens, unit conversion, layout and responsive mixins. `base/` contains reset and typography. `layout/` covers grid, header, and footer. `components/` styles buttons, fields, dropdowns, and cards. `pages/` styles the starter home list and component showcase. |
+| `frontend/src/styles/` | `main.scss` loads SCSS modules. `abstracts/` contains tokens, unit conversion, layout and responsive mixins. `base/` contains reset and typography. `layout/` covers grid, header, and footer. `components/` styles buttons, fields, dropdowns, and cards. `pages/` styles Home and component showcase. |
 | `frontend/public/aroma/` | Menu, close, chevron, helper, error, and success SVGs, a perfume PNG, and local Inter and Lora fonts with OFL licenses. The handoff calls for those two typefaces, warm neutral surfaces, and gold accents. |
 
 ## Build and mock API
@@ -40,7 +39,7 @@ HTML entries live in `frontend/src/pages/` unless otherwise indicated. The frame
 - `frontend/vite.config.js` registers 11 HTML inputs, renders EJS before Vite processes each entry, and reloads the dev browser when a partial changes. It configures the modern Sass API and production source maps.
 - `frontend/eslint.config.js` sets browser globals for source modules, Node globals for config files, recommended JavaScript rules, and a `dist` exclusion.
 - `frontend/webpack.config.js` is the parallel starter configuration for Babel, Sass, and a single HTML template. It points to `./src/index.html`, a path absent in the checkout. Vite is the configured and verified multi-page path.
-- `frontend/api/db.json` holds test items and ten generic topic fixture groups. `routes.json` maps friendly and nested URLs to their collections. `API_MAP.md` documents that starter API. AROMA-specific fixtures, configurable mock/FastAPI modes, `ItemService`, `ListView`, `Paginator`, persistent forms, and catalog filters remain open for Web Lab 4.
+- `frontend/api/db.json` holds ten generic topic fixture groups. `routes.json` maps friendly and nested URLs to their collections. `API_MAP.md` documents that starter API. AROMA-specific fixtures, catalog methods for `ItemService`, `ListView`, `Paginator`, persistent forms, and catalog filters remain open for Web Lab 4.
 - The installed dependency tree and lockfile are present locally. `frontend/.gitignore` ignores the lockfile and dependencies. The root ignore rules cover generated outputs, local environment files, caches, and IDE files. Existing tracked IDE settings remain in the inventory.
 
 
@@ -152,7 +151,6 @@ The inventory below lists tracked and non-ignored untracked files from Git at th
 - `frontend/src/js/components/site-shell.js`
 - `frontend/src/js/core/store.js`
 - `frontend/src/js/core/utils.js`
-- `frontend/src/js/main.js`
 - `frontend/src/pages/cart.html`
 - `frontend/src/pages/catalog.html`
 - `frontend/src/pages/checkout.html`

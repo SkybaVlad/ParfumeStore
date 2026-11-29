@@ -9,7 +9,7 @@ export default (env, argv) => {
   const isProduction = argv.mode === 'production';
   
   return {
-    entry: './src/js/main.js',
+    entry: './src/js/components/site-shell.js',
     output: {
       path: path.resolve(__dirname, 'dist'),
       filename: isProduction ? '[name].[contenthash].js' : '[name].js',
