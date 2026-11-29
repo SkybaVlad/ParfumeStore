@@ -1,0 +1,39 @@
+AROMA Codex Neon final handoff — 2026-11-25
+
+AGENTS.md
+FILE_MANIFEST.txt
+GITIGNORE_ADDITIONS.txt
+README.md
+backend/.env.example
+codex/BACKEND_TASK.md
+codex/FEATURE_PROMPT_TEMPLATE.md
+codex/NEON_CONNECTION_PROMPT.md
+codex/REVIEW_TASK.md
+codex/START_HERE.md
+database/AROMA_PostgreSQL_Design_Final.docx
+database/schema_final_proposal.sql
+database/schema_original_reference.sql
+database/seed_initial_policies.sql
+design/FIGMA_SOURCE_2026-11-25.md
+docs/API_CONTRACTS.md
+docs/CODEX_USAGE.md
+docs/DATABASE.md
+docs/DECISIONS.md
+docs/DESIGN_IMPLEMENTATION.md
+docs/LABS_AND_TESTS.md
+docs/NEON_CONNECTION.md
+docs/OPEN_ITEMS.md
+docs/REQUIREMENTS.md
+docs/ROADMAP.md
+docs/TRACEABILITY.md
+repository_reference/ParfumeStore-main.zip
+sources/AROMA query(2).docx
+sources/AROMA_FIGMA_CODEX_SPEC_UPDATED.docx
+sources/AROMA_FIGMA_CODEX_SPEC_UPDATED.md
+sources/ЛР2_HTML-розмітка-та-семантика (1).pdf
+sources/ЛР3_SCSS-адаптив-архітектура.pdf
+sources/ЛР4_JS-інтерактивність-та-API.docx
+sources/Лаб 2 ТСПС.docx
+sources/Лаб 3 ТСПС.docx
+sources/ТСПС_лаб4.pdf
+sources/лаб1_тспс.docx
