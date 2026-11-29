@@ -1,0 +1,46 @@
+<%
+const featured = [
+  { slug: "golden-reverie", name: "Golden Reverie", rating: "4.9" },
+  { slug: "rose-veil", name: "Rose Veil", rating: "4.8" },
+  { slug: "midnight-oud", name: "Midnight Oud", rating: "4.9" },
+  { slug: "neroli-bloom", name: "Neroli Bloom", rating: "4.7" },
+];
+%>
+<main class="home-page">
+  <section class="home-page__hero" aria-labelledby="home-title">
+    <div class="home-page__copy">
+      <p class="home-page__eyebrow">The art of fine fragrance</p>
+      <h1 id="home-title">Discover Your<br>Signature Scent</h1>
+      <p class="home-page__description">
+        <span>A considered collection of exceptional perfumes.</span>
+        <span>Find a fragrance that feels uniquely yours.</span>
+      </p>
+      <%- include("button", {
+        label: "Shop Now", ariaLabel: "Shop Now", variant: "primary",
+        extraClass: "home-page__cta", href: "%BASE_URL%src/pages/catalog.html",
+      }) %>
+    </div>
+    <img class="home-page__hero-image" src="%BASE_URL%aroma/home/hero.jpg"
+      width="552" height="464" alt="AROMA perfume bottle on a stone plinth">
+  </section>
+
+  <section class="home-page__featured" aria-labelledby="featured-title">
+    <h2 id="featured-title">Featured Products</h2>
+    <div class="home-page__grid">
+      <% for (const { slug, name, rating } of featured) { %>
+        <%- include("product-card", { product: {
+          name, rating, brand: "AROMA",
+          volumes: "Eau de parfum · 50 ml",
+          price: "3 912 ₴",
+          image: "%BASE_URL%aroma/home/" + slug + ".jpg",
+          imageAlt: name + " perfume bottle",
+          detailsUrl: "%BASE_URL%src/pages/details.html?id=" + encodeURIComponent(slug),
+        } }) %>
+      <% } %>
+    </div>
+    <details class="home-page__lab" data-starter-demo>
+      <summary>Lab 4 mock API demo</summary>
+      <div id="app" aria-live="polite"></div>
+    </details>
+  </section>
+</main>

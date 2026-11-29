@@ -1,4 +1,4 @@
-﻿# AROMA Store frontend
+# AROMA Store frontend
 
 The frontend uses HTML5, SCSS and vanilla JavaScript ES modules. Vite serves
 the frontend and builds each HTML entry as a separate page.
@@ -14,6 +14,25 @@ npm run dev:vite
 
 The storefront runs at http://localhost:5173 and json-server at
 http://localhost:5174. See the [mock API documentation](./api/API_MAP.md).
+
+## Public API settings
+
+Mock mode is the default and uses `http://localhost:5174`. For a local
+override, copy `.env.example` to `.env.local` and set `VITE_API_MODE`
+(`mock` or `fastapi`) and `VITE_API_BASE_URL`, then restart Vite or
+rebuild for preview. FastAPI mode uses the current origin when no URL is
+set. `ItemService` owns endpoint selection. The starter list uses the
+existing mock-only `/test/items` route, and FastAPI catalog calls will be
+added in a later phase.
+
+Vite includes these public settings in the browser bundle. Keep passwords,
+database URLs, and other private settings in the backend environment.
+
+## Starter list regression tests
+
+```powershell
+node --test tests/starter-list.test.js
+```
 
 ## Production build
 

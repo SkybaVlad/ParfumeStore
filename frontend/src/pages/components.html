@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AROMA Components</title>
+</head>
+<body>
+  <%- include("header", { activePage: "" }) %>
+  <main class="container component-preview">
+    <h1>AROMA Components</h1>
+    <section>
+      <h2>Buttons</h2>
+      <div class="component-preview__group">
+        <% for (const [variant, label] of [["primary", "Primary"], ["secondary", "Secondary"], ["ghost", "Ghost"]]) { %>
+          <% for (const disabled of [false, true]) { %>
+            <%- include("button", { variant, label, disabled, extraClass: "component-preview__button" }) %>
+          <% } %>
+        <% } %>
+      </div>
+    </section>
+    <section>
+      <h2>Form fields</h2>
+      <div class="component-preview__group">
+        <%
+        const fields = [
+          { id: "helper-input", label: "Email", placeholder: "name@example.com", required: true,
+            message: { id: "helper-message", state: "helper", text: "For order updates.", live: true } },
+          { id: "error-input", label: "Email with error", value: "name@", invalid: true,
+            message: { id: "error-message", state: "error", text: "Enter a valid email address." } },
+          { id: "success-input", label: "Email with confirmation", value: "name@example.com",
+            message: { id: "success-message", state: "success", text: "Email address is valid." } },
+          { id: "disabled-input", label: "Disabled email", placeholder: "name@example.com", disabled: true,
+            message: { id: "disabled-message", state: "helper", text: "Email is unavailable." } },
+        ];
+        %>
+        <% for (const field of fields) { %>
+          <%- include("form-field", { field: { type: "email", extraClass: "component-preview__field", ...field } }) %>
+        <% } %>
+        <%- include("dropdown", { dropdown: {
+          id: "brand", name: "brand", label: "Brand", extraClass: "component-preview__dropdown",
+          options: [["", "All brands"], ["dior", "Dior"], ["chanel", "Chanel"], ["tom-ford", "Tom Ford"]],
+        } }) %>
+      </div>
+    </section>
+    <section>
+      <h2>Product cards and prices</h2>
+      <div class="component-preview__cards" data-preview-cards>
+        <%
+        const product = {
+          image: "%BASE_URL%aroma/perfume.png",
+          imageAlt: "Golden Reverie perfume bottle",
+          brand: "MAISON MARGIELA",
+          rating: "4.9",
+          name: "Golden Reverie",
+          volumes: "1 ml · 30 ml · 50 ml",
+          price: "3 912 ₴",
+          detailsUrl: "./details.html",
+        };
+        %>
+        <%- include("product-card", { product }) %>
+        <%- include("product-card", { product: { ...product, originalPrice: "4 321 ₴" } }) %>
+      </div>
+    </section>
+  </main>
+  <%- include("footer") %>
+  <script type="module" src="/src/js/component-preview.js"></script>
+</body>
+</html>

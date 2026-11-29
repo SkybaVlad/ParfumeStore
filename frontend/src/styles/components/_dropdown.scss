@@ -1,0 +1,42 @@
+@use "../abstracts/variables" as *;
+
+.dropdown {
+  display: grid;
+  gap: 8px;
+  position: relative;
+
+  &__select {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    padding-inline: 12px 40px;
+    border: 1px solid $u-color-text;
+    border-radius: 8px;
+    background: $u-color-bg url("/aroma/chevron.svg") right 12px center no-repeat;
+    color: $u-color-muted;
+    cursor: pointer;
+  }
+
+  @supports (appearance: base-select) {
+    &__select, &__select::picker(select) { appearance: base-select; }
+    &__select::picker-icon, &__option::checkmark { display: none; }
+
+    &__select::picker(select) {
+      inset: auto;
+      position-area: block-end span-inline-end;
+      position-try-fallbacks: flip-block;
+      margin-block: 8px;
+      min-width: anchor-size(width);
+      border: 1px solid $color-disabled;
+      border-radius: 8px;
+      background: $u-color-bg;
+    }
+
+    &__option {
+      min-height: 40px;
+      padding: 8px 12px;
+      color: $u-color-text;
+      &:hover, &:focus-visible { background: $color-surface-alt; }
+    }
+  }
+}

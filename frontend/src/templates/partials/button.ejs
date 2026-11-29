@@ -1,0 +1,9 @@
+<%
+const classes = ["button", "button--" + variant, typeof extraClass === "undefined" ? "" : extraClass]
+  .filter(Boolean).join(" ");
+%>
+<% if (typeof href !== "undefined") { %>
+  <a class="<%= classes %>" href="<%= href %>" aria-label="<%= ariaLabel %>"><%= label %></a>
+<% } else { %>
+  <button type="button" class="<%= classes %>"<% if (disabled) { %> disabled<% } %>><%= label %></button>
+<% } %>

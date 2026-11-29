@@ -1,4 +1,7 @@
-// _footer.scss
 @use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
 
-.u-footer { @include container(); padding: 24px 0; border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; }
+.site-footer {
+  &__inner { @include container(); padding-block: 32px; }
+  &__wordmark { margin: 0; font: 400 30px/1.2 $font-display; }
+}

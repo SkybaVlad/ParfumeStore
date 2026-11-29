@@ -1,0 +1,7 @@
+<div class="field<%= field.extraClass ? " " + field.extraClass : "" %>">
+  <label for="<%= field.id %>"><%= field.label %></label>
+  <input class="field__input" type="<%= field.type %>" id="<%= field.id %>"<% if (field.message) { %> aria-describedby="<%= field.message.id %>"<% } %><% if (field.placeholder !== undefined) { %> placeholder="<%= field.placeholder %>"<% } %><% if (field.value !== undefined) { %> value="<%= field.value %>"<% } %><% if (field.invalid) { %> aria-invalid="true"<% } %><% if (field.required) { %> required<% } %><% if (field.disabled) { %> disabled<% } %>>
+  <% if (field.message) { %>
+    <%- include("field-message", { message: field.message }) %>
+  <% } %>
+</div>

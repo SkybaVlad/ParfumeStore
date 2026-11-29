@@ -1,6 +1,58 @@
-// _header.scss
 @use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
 
-.u-header { border-bottom: 1px solid rgba(255,255,255,.1); }
-.u-nav { @include container(); @include flex-center(16px); justify-content: space-between; padding-block: 12px; }
-.u-menu { @include flex-center(12px); list-style: none; margin: 0; padding: 0; }
+.site-header {
+  &__inner {
+    @include container();
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    font: 400 30px/1.2 $font-display;
+    letter-spacing: 4.8px;
+  }
+
+  &__bar {
+    @include flex-center();
+    justify-content: space-between;
+    flex: 1;
+    min-height: 64px;
+  }
+
+  &__toggle {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    margin-inline-end: -10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  &__nav { display: none; width: 100%; }
+  &__list { margin: 0; padding: 8px 0; list-style: none; }
+  &__link { display: flex; align-items: center; min-height: 48px; }
+  &__link:hover, &__link[aria-current="page"] { color: $u-color-accent; }
+
+  &:has(&__toggle[aria-expanded="true"]) {
+    padding-block: 14px;
+    background: $color-surface-alt;
+  }
+
+  &:has(&__toggle[aria-expanded="true"]) &__nav { display: block; }
+
+  @include respond(md) {
+    &, &:has(&__toggle[aria-expanded="true"]) { padding-block: 0; background: transparent; }
+    &__inner { min-height: 92px; }
+    &__bar { flex: initial; }
+    &__toggle { display: none; }
+    &__nav { display: block; width: auto; }
+    &__list { display: flex; gap: 36px; padding: 0; }
+    &__link { min-height: auto; }
+  }
+}

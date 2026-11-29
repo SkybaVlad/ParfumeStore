@@ -1,0 +1,36 @@
+@use "../abstracts/variables" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 11px 19px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+
+  &--primary {
+    background: $u-color-text;
+    color: $u-color-bg;
+    &:hover { background: $color-primary-hover; }
+    &:disabled { background: $color-disabled; }
+  }
+
+  &--secondary {
+    background: $u-color-bg;
+    border-color: $u-color-text;
+    &:hover { background: $color-surface-alt; }
+    &:disabled { background: $u-color-bg; border-color: $color-disabled; }
+  }
+
+  &--ghost {
+    background: transparent;
+    &:hover { background: $color-surface-alt; }
+    &:disabled { background: transparent; }
+  }
+
+  &:disabled { color: $u-color-muted; cursor: default; }
+}

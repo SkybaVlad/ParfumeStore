@@ -1,4 +1,3 @@
-// _variables.scss
 $u-space-1: 4px;
 $u-space-2: 8px;
 $u-space-3: 12px;
@@ -6,9 +5,17 @@ $u-space-4: 16px;
 $u-space-5: 24px;
 
 $u-font-base: 16px;
-$u-font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+$u-font-family: Inter, Arial, sans-serif;
+$font-display: Lora, Georgia, serif;
 
-$u-color-bg: #0f172a;
-$u-color-text: #e2e8f0;
-$u-color-accent: #38bdf8;
-$u-color-muted: #94a3b8;
+$u-color-bg: #f8f5ee;
+$color-surface-alt: #eeeadf;
+$u-color-text: #28251e;
+$u-color-muted: #77736e;
+$u-color-accent: #a47b45;
+$color-primary-hover: #51483b;
+$color-disabled: #d5d0c8;
+$color-error: #c83217;
+$color-success: #10a310;
+$color-input-placeholder: #aaa59d;
+$color-input-text: #28251f;

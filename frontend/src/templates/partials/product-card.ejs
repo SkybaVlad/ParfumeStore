@@ -1,0 +1,19 @@
+<article class="product-card">
+  <img class="product-card__image" src="<%= product.image %>" width="300" height="300" alt="<%= product.imageAlt %>">
+  <div class="product-card__info">
+    <div class="product-card__meta">
+      <span class="product-card__brand"><%= product.brand %></span>
+      <span class="product-card__rating" aria-label="Rating: <%= product.rating %> out of 5">★ <%= product.rating %></span>
+    </div>
+    <h3 class="product-card__name"><%= product.name %></h3>
+    <p class="product-card__volumes"><%= product.volumes %></p>
+    <%- include("price", { current: product.price, original: product.originalPrice }) %>
+  </div>
+  <%- include("button", {
+    label: "View details",
+    ariaLabel: "View details for " + product.name,
+    variant: "secondary",
+    extraClass: "product-card__action",
+    href: product.detailsUrl,
+  }) %>
+</article>

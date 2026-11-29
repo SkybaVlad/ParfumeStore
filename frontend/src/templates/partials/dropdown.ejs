@@ -1,0 +1,8 @@
+<div class="dropdown<%= dropdown.extraClass ? " " + dropdown.extraClass : "" %>">
+  <label for="<%= dropdown.id %>"><%= dropdown.label %></label>
+  <select class="dropdown__select" id="<%= dropdown.id %>" name="<%= dropdown.name %>">
+    <% for (const [value, label] of dropdown.options) { %>
+      <option class="dropdown__option" value="<%= value %>"><%= label %></option>
+    <% } %>
+  </select>
+</div>

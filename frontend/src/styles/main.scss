@@ -7,4 +7,9 @@
 @use "layout/grid";
 @use "layout/header";
 @use "layout/footer";
+@use "components/button";
+@use "components/field";
+@use "components/dropdown";
+@use "components/product-card";
 @use "pages/home";
+@use "pages/components";
