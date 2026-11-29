@@ -86,3 +86,23 @@ Common query params:
 - `/topic10/tags/:id/recipes` (by tag)
 - Examples:
   - `/topic10/recipes?time_lte=20&tagIds_like=vegetarian`
+
+## AROMA perfume details mock
+
+- GET /aroma_products?id=golden-reverie returns an array matched by the exact Home slug. Unknown slugs return an empty array.
+- Records contain id, name, brand, and storefront-relative images in gallery order. Description and notes (top, heart, base) are optional.
+- Golden Reverie uses the Figma example description and notes. Its optional `variants` array contains two development-only records for 50 ml and the 2 ml sample.
+
+  | Field | Mock contract |
+  | --- | --- |
+  | `id` | Stable string identifier unique across mock variants |
+  | `sku` | Unique synthetic SKU prefixed with `DEV-` |
+  | `volume_ml` | Positive integer in millilitres |
+  | `price` | Two-decimal UAH string |
+  | `quantity_in_stock` | Nonnegative integer unit count |
+  | `is_active` | Boolean activity flag for the fixture |
+  | `version` | Positive integer record version |
+
+  The volumes and price examples come from [Figma Details frame 89:188](https://www.figma.com/design/wo6ogK27ePFFfCHFu2IDba/WEB-Perfume-Store-Skyba-and-Ivanko?node-id=89-188). IDs, SKUs, stock counts, and state fields are synthetic test data. The fixture defines no promotional discounts. Other products omit `variants`.
+
+  The future `GET /api/products/{id}` response will supply available variants from PostgreSQL `product_variant` records. The frontend service can map the server's `variant_id` to the client variant identifier and use server-provided price and availability. See the [proposed FastAPI contract](../../docs/API_CONTRACTS.md) and [variant schema](../../database/schema_final_proposal.sql).

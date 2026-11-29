@@ -1,0 +1,96 @@
+<%
+const perfumes = [
+  { slug: "golden-reverie", name: "Golden Reverie" },
+  { slug: "rose-veil", name: "Rose Veil" },
+  { slug: "midnight-oud", name: "Midnight Oud" },
+  { slug: "neroli-bloom", name: "Neroli Bloom" },
+];
+const photo = (slug) => "%BASE_URL%aroma/home/" + slug + ".jpg";
+%>
+<main class="details-page">
+  <nav aria-label="Breadcrumb">
+    <ol class="details-page__breadcrumbs">
+      <li><a href="%BASE_URL%src/pages/index.html">Home</a></li>
+      <li><a href="%BASE_URL%src/pages/catalog.html">Catalog</a></li>
+      <li aria-current="page" data-details-breadcrumb>Perfume Details</li>
+    </ol>
+  </nav>
+
+  <p data-details-status role="status">Loading perfume details?</p>
+  <div class="details-page__content" data-details-content hidden>
+    <section class="details-page__columns" aria-labelledby="perfume-name">
+      <div class="details-page__gallery" role="group" aria-label="Perfume gallery">
+        <div data-main-image>
+          <span class="details-page__main-image details-page__placeholder">Image unavailable</span>
+        </div>
+        <ul class="details-page__thumbnails" data-gallery-thumbnails aria-label="Perfume images" hidden></ul>
+      </div>
+
+      <div class="details-page__purchase">
+        <p class="details-page__brand" data-details-brand></p>
+        <h1 id="perfume-name"></h1>
+        <p class="details-page__caption">Development mock data</p>
+        <div class="details-page__variant-price" data-details-variant-price role="status" aria-atomic="true">
+          <%- include("price", { current: "Price unavailable", original: null }) %>
+          <p id="variant-availability">Variant data unavailable.</p>
+        </div>
+        <p class="details-page__description" data-details-description></p>
+
+        <fieldset class="details-page__options" data-details-variants disabled hidden>
+          <legend>Volume</legend>
+          <div class="details-page__choices"></div>
+        </fieldset>
+
+        <div class="details-page__actions">
+          <div class="details-page__quantity" role="group" aria-label="Quantity">
+            <button class="button button--secondary details-page__step" type="button" aria-label="Decrease quantity" data-quantity-minus disabled>−</button>
+            <output aria-label="Selected quantity" data-quantity-value>1</output>
+            <button class="button button--secondary details-page__step" type="button" aria-label="Increase quantity" data-quantity-plus disabled>+</button>
+          </div>
+          <%- include("button", { label: "Add to Cart", variant: "primary", extraClass: "details-page__cart", disabled: true }) %>
+        </div>
+      </div>
+    </section>
+
+    <div class="details-page__columns">
+      <section class="details-page__section" aria-labelledby="fragrance-notes">
+        <h2 id="fragrance-notes">The fragrance journey</h2>
+        <dl class="details-page__notes">
+          <% for (const [key, label] of [["top", "Top notes"], ["heart", "Heart notes"], ["base", "Base notes"]]) { %>
+            <div><dt><%= label %></dt><dd data-details-note="<%= key %>"></dd></div>
+          <% } %>
+        </dl>
+      </section>
+      <section class="details-page__section" aria-labelledby="perfume-information">
+        <h2 id="perfume-information">Made to become yours</h2>
+        <p class="details-page__description">Fragrance family, concentration, and care information are pending.</p>
+      </section>
+    </div>
+
+    <section class="details-page__section details-page__reviews" aria-labelledby="customer-reviews">
+      <div class="details-page__review-header">
+        <div>
+          <h2 id="customer-reviews">Customer reviews</h2>
+          <p class="details-page__caption">Reviews are unavailable in mock mode.</p>
+        </div>
+        <%- include("button", { label: "Write a review", variant: "secondary", extraClass: "details-page__review-action", disabled: true }) %>
+      </div>
+    </section>
+
+    <section class="details-page__section details-page__recommendations" aria-labelledby="recommended-perfumes">
+      <h2 id="recommended-perfumes">You may also love</h2>
+      <div class="details-page__recommendation-grid">
+        <% for (const { slug, name } of [...perfumes, { name: "Citrus Muse" }]) { %>
+          <div <% if (slug) { %> data-preview-perfume="<%= slug %>"<% } %>>
+            <%- include("product-card", { product: {
+              name, brand: "AROMA", volumes: "Preview",
+              price: "Price unavailable", image: slug && photo(slug),
+              imageAlt: name + " perfume bottle",
+              detailsUrl: slug && "%BASE_URL%src/pages/details.html?id=" + encodeURIComponent(slug),
+            } }) %>
+          </div>
+        <% } %>
+      </div>
+    </section>
+  </div>
+</main>
