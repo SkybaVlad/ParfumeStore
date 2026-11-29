@@ -1,4 +1,69 @@
 {
+  "aroma_products": [
+    {
+      "id": "golden-reverie",
+      "name": "Golden Reverie",
+      "brand": "AROMA",
+      "images": [
+        "aroma/home/golden-reverie.jpg"
+      ],
+      "description": "Sunlit citrus unfolds into a soft floral heart, settling into warm amber and sandalwood. An elegant, enveloping scent for moments worth remembering.",
+      "notes": {
+        "top": "Bergamot, mandarin",
+        "heart": "Jasmine, orange blossom",
+        "base": "Amber, sandalwood, musk"
+      },
+      "variants": [
+        {
+          "id": "golden-reverie-50ml",
+          "sku": "DEV-AROMA-GR-050",
+          "volume_ml": 50,
+          "price": "4890.00",
+          "quantity_in_stock": 5,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "golden-reverie-2ml",
+          "sku": "DEV-AROMA-GR-002",
+          "volume_ml": 2,
+          "price": "290.00",
+          "quantity_in_stock": 2,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "rose-veil",
+      "name": "Rose Veil",
+      "brand": "AROMA",
+      "images": [
+        "aroma/home/rose-veil.jpg"
+      ],
+      "notes": {
+        "top": "Lychee, pink pepper",
+        "heart": "Rose, peony",
+        "base": "White musk, cedarwood"
+      }
+    },
+    {
+      "id": "midnight-oud",
+      "name": "Midnight Oud",
+      "brand": "AROMA",
+      "images": [
+        "aroma/home/midnight-oud.jpg"
+      ]
+    },
+    {
+      "id": "neroli-bloom",
+      "name": "Neroli Bloom",
+      "brand": "AROMA",
+      "images": [
+        "aroma/home/neroli-bloom.jpg"
+      ]
+    }
+  ],
   "test_items": [
     {
       "id": 1,
