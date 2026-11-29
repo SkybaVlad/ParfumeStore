@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AROMA Details</title>
+    <%- include("favicon") %>
 </head>
 <body>
   <%- include("header", { activePage: "" }) %>
-  <main></main>
+  <%- include("details") %>
   <%- include("footer") %>
   <script type="module" src="/src/js/components/site-shell.js"></script>
 
+  <script type="module" src="/src/js/pages/details.js"></script>
 </body>
 </html>

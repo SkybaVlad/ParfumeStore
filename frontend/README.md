@@ -34,6 +34,19 @@ database URLs, and other private settings in the backend environment.
 node --test tests/starter-list.test.js
 ```
 
+## Home-to-Details browser smoke test
+
+Run from the frontend directory with Node.js 22+ and Chrome, Chromium, or Edge installed.
+
+```sh
+node --test tests/home-to-details.smoke.js
+```
+
+Set `AROMA_BROWSER_PATH` if the browser is installed outside the standard paths.
+The test starts Vite and an in-memory json-server on local ports and runs the
+Golden Reverie journey at 360px and 1440px.
+
+
 ## Production build
 
 ```sh
