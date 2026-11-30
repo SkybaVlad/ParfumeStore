@@ -1,0 +1,136 @@
+<%
+const selectedIds = ["golden-reverie", "rose-veil"];
+const selected = selectedIds.map((id) => products.find((product) => product.id === id)).filter(Boolean);
+const currency = new Intl.NumberFormat("en", {
+  style: "currency", currency: "UAH", currencyDisplay: "narrowSymbol",
+});
+const formatVolume = (volume) => t("catalog.millilitres", { volume });
+const assetUrl = (path) => "%BASE_URL%" + path;
+const selectedProducts = selected.map((product) => {
+  const available = (product.variants ?? []).filter((variant) =>
+    variant?.is_active === true &&
+    Number.isInteger(variant.quantity_in_stock) && variant.quantity_in_stock > 0 &&
+    Number.isInteger(variant.volume_ml) && variant.volume_ml > 0
+  ).sort((first, second) => first.volume_ml - second.volume_ml);
+  const preferred = available.find(({ volume_ml }) => volume_ml === 50) ?? available[0];
+  const volumes = [...new Set(available.map(({ volume_ml }) => volume_ml))];
+  const image = product.images?.find(hasPublicAsset);
+  const webpSrcset = image && [360, 720, 1024]
+    .map((width) => [image.replace(/\.jpg$/i, "-" + width + ".webp"), width])
+    .filter(([path]) => path !== image && hasPublicAsset(path))
+    .map(([path, width]) => assetUrl(path) + " " + width + "w")
+    .join(", ");
+  return {
+    product, image, webpSrcset,
+    price: preferred && typeof preferred.price === "string" && /^\d+\.\d{2}$/.test(preferred.price)
+      ? t("catalog.variantPrice", {
+        price: currency.format(preferred.price),
+        volume: formatVolume(preferred.volume_ml),
+      })
+      : undefined,
+    volumes: volumes.map(formatVolume).join(", "),
+  };
+});
+const rows = [
+  ["catalog.brand", ({ product }) => product.brand],
+  ["compare.price", ({ price }) => price],
+  ["compare.rating", ({ product }) => product.rating],
+  ["compare.topNotes", ({ product }) => product.notes?.top],
+  ["compare.heartNotes", ({ product }) => product.notes?.heart],
+  ["compare.baseNotes", ({ product }) => product.notes?.base],
+  ["compare.availableVolumes", ({ volumes }) => volumes],
+];
+%>
+<main class="compare-page container">
+  <header class="compare-page__intro">
+    <h1 data-i18n="compare.heading"><%= t("compare.heading") %></h1>
+    <p data-i18n="compare.intro"><%= t("compare.intro") %></p>
+  </header>
+
+  <section class="compare-page__overview" aria-labelledby="compare-selected">
+    <div class="compare-page__selection">
+      <h2 id="compare-selected" data-i18n="compare.selected"><%= t("compare.selected") %></h2>
+      <p data-i18n="compare.selectedCount"><%= t("compare.selectedCount", { count: selected.length }) %></p>
+      <% for (const [index, labelKey] of ["compare.firstPerfume", "compare.secondPerfume"].entries()) {
+        const selectedId = products.find(({ id }) => id === selectedIds[index])?.id;
+      %>
+        <%- include("dropdown", { dropdown: {
+          id: "compare-perfume-" + (index + 1),
+          name: "perfume-" + (index + 1),
+          label: t(labelKey), labelKey,
+          options: [
+            ["", t("compare.unavailable"), "compare.unavailable"],
+            ...products.filter(({ id }) => id !== selectedIds[1 - index]).map(({ id, name }) => [id, name]),
+          ],
+          selected: selectedId ?? "",
+          disabled: true,
+        } }) %>
+      <% } %>
+    </div>
+
+    <% for (const { product, image, webpSrcset } of selectedProducts) { %>
+      <article class="compare-page__perfume" data-product-id="<%= product.id %>">
+        <% if (image) { %>
+          <picture>
+            <% if (webpSrcset) { %>
+              <source type="image/webp" srcset="<%= webpSrcset %>" sizes="(min-width: 1440px) 435px, (max-width: 360px) 156px, 40vw">
+            <% } %>
+            <img class="compare-page__image" src="<%= assetUrl(image) %>" alt="<%= t("productCard.imageAlt", { name: product.name }) %>" data-i18n-alt="productCard.imageAlt">
+          </picture>
+        <% } else { %>
+          <p data-i18n="compare.unavailable"><%= t("compare.unavailable") %></p>
+        <% } %>
+        <h3 class="compare-page__name"><%= product.name %></h3>
+        <% if (product.description) { %>
+          <p class="compare-page__description"><%= product.description %></p>
+        <% } else { %>
+          <p class="compare-page__description" data-i18n="compare.unavailable"><%= t("compare.unavailable") %></p>
+        <% } %>
+      </article>
+    <% } %>
+  </section>
+
+  <% if (selected.length === selectedIds.length) { %>
+    <table class="compare-page__table">
+      <caption data-i18n="compare.attributes"><%= t("compare.attributes") %></caption>
+      <thead>
+        <tr>
+          <th scope="col" data-i18n="compare.attribute"><%= t("compare.attribute") %></th>
+          <% for (const product of selected) { %>
+            <th scope="col"><%= product.name %></th>
+          <% } %>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const [key, getValue] of rows) { %>
+          <tr>
+            <th scope="row" data-i18n="<%= key %>"><%= t(key) %></th>
+            <% for (const item of selectedProducts) {
+              const value = getValue(item);
+            %>
+              <td<% if (!value) { %> data-i18n="compare.unavailable"<% } %>><%= value || t("compare.unavailable") %></td>
+            <% } %>
+          </tr>
+        <% } %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td></td>
+          <% for (const product of selected) { %>
+            <td>
+              <%- include("button", {
+                label: t("productCard.viewDetails"), labelKey: "productCard.viewDetails",
+                ariaLabel: t("productCard.viewDetailsFor", { name: product.name }),
+                ariaLabelKey: "productCard.viewDetailsFor",
+                variant: "secondary", extraClass: "compare-page__details",
+                href: "%BASE_URL%src/pages/details.html?id=" + encodeURIComponent(product.id),
+              }) %>
+            </td>
+          <% } %>
+        </tr>
+      </tfoot>
+    </table>
+  <% } else { %>
+    <p class="compare-page__empty" data-i18n="compare.empty"><%= t("compare.empty") %></p>
+  <% } %>
+</main>

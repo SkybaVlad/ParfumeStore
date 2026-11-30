@@ -14,6 +14,7 @@ const entryPaths = new Set(entries.map(normalizePath));
 const productEntries = new Set([
   normalizePath(entries[0]),
   normalizePath(fileURLToPath(new URL("./src/pages/catalog.html", import.meta.url))),
+  normalizePath(fileURLToPath(new URL("./src/pages/compare.html", import.meta.url))),
 ]);
 const productFixtures = new URL("./api/db.json", import.meta.url);
 const publicAssets = new URL("./public/", import.meta.url);
