@@ -1,0 +1,141 @@
+<%
+const assetUrl = (path) => "%BASE_URL%" + path;
+const currency = new Intl.NumberFormat("en", {
+  style: "currency", currency: "UAH", currencyDisplay: "narrowSymbol",
+});
+const items = products.map((product) => ({
+  ...product,
+  detailsUrl: "%BASE_URL%src/pages/details.html?id=" + encodeURIComponent(product.id),
+  availableVariants: Array.isArray(product.variants) ? product.variants.filter((variant) =>
+    variant?.is_active === true &&
+    typeof variant.id === "string" && variant.id.trim() &&
+    Number.isInteger(variant.volume_ml) && variant.volume_ml > 0 &&
+    typeof variant.price === "string" && /^\d+\.\d{2}$/.test(variant.price) &&
+    Number.isInteger(variant.quantity_in_stock) && variant.quantity_in_stock > 0
+  ) : [],
+}));
+const brands = [...new Set(items.map(({ brand }) => brand))].sort();
+const volumeOptions = (variants) => [...new Set(variants.map(({ volume_ml }) => volume_ml))]
+  .sort((a, b) => a - b);
+const volumes = volumeOptions(items.flatMap(({ availableVariants }) => availableVariants));
+const option = (value, key) => [value, t(key), key];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": items.map(({ id, name, brand, images, description, detailsUrl }) => ({
+    "@type": "Product",
+    productID: id,
+    name,
+    brand: { "@type": "Brand", name: brand },
+    image: images.map(assetUrl),
+    description,
+    url: detailsUrl,
+  })),
+};
+%>
+<script type="application/ld+json"><%- JSON.stringify(structuredData).replace(/</g, "\\u003c") %></script>
+<main class="catalog-page container">
+  <header class="catalog-page__intro">
+    <h1 data-i18n="navigation.catalog"><%= t("navigation.catalog") %></h1>
+    <p data-i18n="catalog.intro"><%= t("catalog.intro") %></p>
+  </header>
+
+  <aside class="catalog-page__filters" aria-label="<%= t("catalog.filters") %>" data-i18n-aria-label="catalog.filters">
+    <div class="catalog-page__search" role="search">
+      <%- include("form-field", { field: {
+        id: "catalog-search", name: "query", type: "search",
+        label: t("catalog.search"), labelKey: "catalog.search",
+        placeholder: t("catalog.searchPlaceholder"), placeholderKey: "catalog.searchPlaceholder",
+      } }) %>
+    </div>
+    <%- include("dropdown", { dropdown: {
+      id: "catalog-brand", name: "brand", label: t("catalog.brand"), labelKey: "catalog.brand",
+      options: [option("", "catalog.allBrands"), ...brands.map((brand) => [brand, brand])],
+    } }) %>
+    <%- include("dropdown", { dropdown: {
+      id: "catalog-price", name: "priceRange", label: t("catalog.priceRange"), labelKey: "catalog.priceRange",
+      options: [
+        option("", "catalog.allPrices"),
+        option("0-1000", "catalog.priceUnder1000"),
+        option("1000-2000", "catalog.price1000To1999"),
+        option("2000-4000", "catalog.price2000To3999"),
+        option("4000-7000", "catalog.price4000To6999"),
+        option("7000-10000", "catalog.price7000To9999"),
+        option("10000-plus", "catalog.price10000AndAbove"),
+      ],
+    } }) %>
+    <%- include("dropdown", { dropdown: {
+      id: "catalog-volume", name: "volume", label: t("catalog.volume"), labelKey: "catalog.volume",
+      options: [
+        option("", "catalog.allVolumes"),
+        ...volumes.map((volume) => [volume, t("catalog.millilitres", { volume }), "catalog.millilitres"]),
+      ],
+    } }) %>
+  </aside>
+
+  <section class="catalog-page__results" aria-labelledby="catalog-results-title">
+    <div class="catalog-page__toolbar">
+      <h2 id="catalog-results-title" data-i18n="catalog.results"><%= t("catalog.results") %></h2>
+      <p data-i18n="catalog.resultCount"><%= t("catalog.resultCount", { count: items.length }) %></p>
+      <%- include("dropdown", { dropdown: {
+        id: "catalog-sort", name: "sort", label: t("catalog.sort"), labelKey: "catalog.sort",
+        options: [
+          option("featured", "catalog.featured"),
+          option("price-asc", "catalog.priceAscending"),
+          option("price-desc", "catalog.priceDescending"),
+        ],
+      } }) %>
+    </div>
+
+    <div class="catalog-page__grid">
+      <% for (const { id, name, brand, images, detailsUrl, availableVariants } of items) {
+        const image = images[0];
+        const imageWebpSrcset = image && [360, 720, 1024]
+          .map((width) => [image.replace(/\.jpg$/i, "-" + width + ".webp"), width])
+          .filter(([path]) => path !== image && hasPublicAsset(path))
+          .map(([path, width]) => assetUrl(path) + " " + width + "w")
+          .join(", ");
+        const availableVolumes = volumeOptions(availableVariants);
+        const preferred = availableVariants.find(({ volume_ml }) => volume_ml === 50)
+          ?? availableVariants.find(({ volume_ml }) => volume_ml === availableVolumes[0]);
+        const priceKey = preferred ? "catalog.variantPrice" : "catalog.priceUnavailable";
+        const price = preferred
+          ? t(priceKey, {
+            price: currency.format(preferred.price),
+            volume: t("catalog.millilitres", { volume: preferred.volume_ml }),
+          })
+          : t(priceKey);
+      %>
+        <%- include("product-card", { product: {
+          id, name, brand, detailsUrl, price, priceKey,
+          volumes: availableVolumes.length
+            ? availableVolumes.map((volume) => t("catalog.millilitres", { volume })).join(" · ")
+            : t("catalog.volumesUnavailable"),
+          volumesKey: availableVolumes.length ? undefined : "catalog.volumesUnavailable",
+          image: image && assetUrl(image),
+          imageAlt: t("productCard.imageAlt", { name }),
+          imageAltKey: "productCard.imageAlt",
+          imageWebpSrcset,
+          imageSizes: "min(1200px, calc(100vw - 32px))",
+        } }) %>
+      <% } %>
+    </div>
+  </section>
+
+  <nav class="catalog-page__pagination" aria-label="<%= t("catalog.pagination") %>" data-i18n-aria-label="catalog.pagination">
+    <ul class="catalog-page__page-list">
+      <li>
+        <%- include("button", {
+          label: t("catalog.previous"), labelKey: "catalog.previous", variant: "secondary", disabled: true,
+        }) %>
+      </li>
+      <li>
+        <span aria-current="page" data-i18n="catalog.page"><%= t("catalog.page", { page: 1 }) %></span>
+      </li>
+      <li>
+        <%- include("button", {
+          label: t("catalog.next"), labelKey: "catalog.next", variant: "secondary", disabled: true,
+        }) %>
+      </li>
+    </ul>
+  </nav>
+</main>

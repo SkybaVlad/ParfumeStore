@@ -1,0 +1,27 @@
+<main class="auth-page">
+  <section class="auth-page__panel" aria-labelledby="<%= page %>-title">
+    <div class="auth-page__intro">
+      <h1 id="<%= page %>-title" data-i18n="<%= titleKey %>"><%= t(titleKey) %></h1>
+      <p data-i18n="<%= introKey %>"><%= t(introKey) %></p>
+    </div>
+
+    <form class="auth-page__form" method="post" aria-labelledby="<%= page %>-title" aria-describedby="<%= page %>-status">
+      <div class="auth-page__fields">
+        <% for (const field of fields) { %>
+          <%- include("form-field", { field: { ...field, label: t(field.labelKey), required: true } }) %>
+        <% } %>
+      </div>
+
+      <div class="auth-page__actions">
+        <%- include("button", {
+          label: t(submitKey), labelKey: submitKey, variant: "primary", type: "submit", disabled: true,
+        }) %>
+        <p id="<%= page %>-status" data-i18n="<%= statusKey %>"><%= t(statusKey) %></p>
+        <p class="auth-page__alternate">
+          <span data-i18n="<%= alternatePromptKey %>"><%= t(alternatePromptKey) %></span>
+          <a href="%BASE_URL%src/pages/<%= alternatePage %>.html" data-i18n="<%= alternateLinkKey %>"><%= t(alternateLinkKey) %></a>
+        </p>
+      </div>
+    </form>
+  </section>
+</main>

@@ -1,46 +1,72 @@
 <%
 const featured = [
-  { slug: "golden-reverie", name: "Golden Reverie", rating: "4.9" },
-  { slug: "rose-veil", name: "Rose Veil", rating: "4.8" },
-  { slug: "midnight-oud", name: "Midnight Oud", rating: "4.9" },
-  { slug: "neroli-bloom", name: "Neroli Bloom", rating: "4.7" },
-];
+  ["golden-reverie", "4.9"],
+  ["rose-veil", "4.8"],
+  ["midnight-oud", "4.9"],
+  ["neroli-bloom", "4.7"],
+].map(([id, rating]) => ({
+  ...products.find((product) => product.id === id),
+  rating,
+  detailsUrl: "%BASE_URL%src/pages/details.html?id=" + encodeURIComponent(id),
+}));
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": featured.map(({ id, name, brand, images, description, detailsUrl }) => ({
+    "@type": "Product",
+    productID: id,
+    name,
+    brand: { "@type": "Brand", name: brand },
+    image: images.map((path) => "%BASE_URL%" + path),
+    description,
+    url: detailsUrl,
+  })),
+};
+const homeImagePath = "%BASE_URL%aroma/home/";
+const webpSrcset = (name, widths) => widths
+  .map((width) => homeImagePath + name + "-" + width + ".webp " + width + "w")
+  .join(", ");
 %>
+<script type="application/ld+json"><%- JSON.stringify(structuredData).replace(/</g, "\\u003c") %></script>
 <main class="home-page">
   <section class="home-page__hero" aria-labelledby="home-title">
     <div class="home-page__copy">
-      <p class="home-page__eyebrow">The art of fine fragrance</p>
-      <h1 id="home-title">Discover Your<br>Signature Scent</h1>
+      <p class="home-page__eyebrow" data-i18n="home.hero.eyebrow"><%= t("home.hero.eyebrow") %></p>
+      <h1 id="home-title"><span data-i18n="home.hero.headingFirst"><%= t("home.hero.headingFirst") %></span><br><span data-i18n="home.hero.headingSecond"><%= t("home.hero.headingSecond") %></span></h1>
       <p class="home-page__description">
-        <span>A considered collection of exceptional perfumes.</span>
-        <span>Find a fragrance that feels uniquely yours.</span>
+        <span data-i18n="home.hero.descriptionFirst"><%= t("home.hero.descriptionFirst") %></span>
+        <span data-i18n="home.hero.descriptionSecond"><%= t("home.hero.descriptionSecond") %></span>
       </p>
       <%- include("button", {
-        label: "Shop Now", ariaLabel: "Shop Now", variant: "primary",
+        label: t("home.hero.shopNow"), ariaLabel: t("home.hero.shopNow"), variant: "primary",
+        labelKey: "home.hero.shopNow", ariaLabelKey: "home.hero.shopNow",
         extraClass: "home-page__cta", href: "%BASE_URL%src/pages/catalog.html",
       }) %>
     </div>
-    <img class="home-page__hero-image" src="%BASE_URL%aroma/home/hero.jpg"
-      width="552" height="464" alt="AROMA perfume bottle on a stone plinth">
+    <picture>
+      <source type="image/webp" srcset="<%= webpSrcset("hero", [360, 560, 768, 1200]) %>"
+        sizes="(min-width: 1280px) 552px, (min-width: 768px) calc(46.94vw - 26.29px), calc(100vw - 32px)">
+      <img class="home-page__hero-image" src="<%= homeImagePath %>hero.jpg"
+        width="552" height="464" alt="<%= t("home.hero.imageAlt") %>" data-i18n-alt="home.hero.imageAlt">
+    </picture>
   </section>
 
   <section class="home-page__featured" aria-labelledby="featured-title">
-    <h2 id="featured-title">Featured Products</h2>
+    <h2 id="featured-title" data-i18n="home.featured.heading"><%= t("home.featured.heading") %></h2>
     <div class="home-page__grid">
-      <% for (const { slug, name, rating } of featured) { %>
+      <% for (const { id, name, brand, images, rating, detailsUrl } of featured) { %>
         <%- include("product-card", { product: {
-          name, rating, brand: "AROMA",
-          volumes: "Eau de parfum · 50 ml",
+          name, rating, brand,
+          volumes: t("home.featured.volume"),
+          volumesKey: "home.featured.volume",
           price: "3 912 ₴",
-          image: "%BASE_URL%aroma/home/" + slug + ".jpg",
-          imageAlt: name + " perfume bottle",
-          detailsUrl: "%BASE_URL%src/pages/details.html?id=" + encodeURIComponent(slug),
+          image: "%BASE_URL%" + images[0],
+          imageAlt: t("productCard.imageAlt", { name }),
+          imageAltKey: "productCard.imageAlt",
+          imageWebpSrcset: webpSrcset(id, [360, 720, 1024]),
+          imageSizes: "(min-width: 1280px) 282px, (min-width: 768px) min(588px, calc(50vw - 28px)), calc(100vw - 32px)",
+          detailsUrl,
         } }) %>
       <% } %>
     </div>
-    <details class="home-page__lab" data-starter-demo>
-      <summary>Lab 4 mock API demo</summary>
-      <div id="app" aria-live="polite"></div>
-    </details>
   </section>
 </main>

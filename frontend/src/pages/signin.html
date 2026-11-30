@@ -3,13 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AROMA Signin</title>
+    <title data-i18n="auth.signin.title"><%= t("auth.signin.title") %></title>
     <%- include("favicon") %>
 </head>
 <body>
   <%- include("header", { activePage: "" }) %>
-  <main></main>
+  <%- include("auth-form", {
+    page: "signin",
+    titleKey: "auth.signin.heading",
+    introKey: "auth.signin.intro",
+    submitKey: "auth.signin.submit",
+    statusKey: "auth.signin.unavailable",
+    alternatePromptKey: "auth.signin.alternate",
+    alternatePage: "register",
+    alternateLinkKey: "auth.register.submit",
+    fields: [
+      { id: "signin-email", name: "email", type: "email", autocomplete: "email", labelKey: "auth.email" },
+      { id: "signin-password", name: "password", type: "password", autocomplete: "current-password", labelKey: "auth.password" },
+    ],
+  }) %>
   <script type="module" src="/src/js/components/site-shell.js"></script>
-
 </body>
 </html>

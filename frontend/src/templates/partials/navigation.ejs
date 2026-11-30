@@ -1,16 +1,11 @@
 <%
-const links = [
-  ["index", "Home"],
-  ["catalog", "Catalog"],
-  ["compare", "Compare"],
-  ["cart", "Cart"],
-  ["profile", "Profile"],
-];
+const pages = ["index", "catalog", "compare", "cart", "profile"];
 %>
-<nav id="site-navigation" class="site-header__nav" aria-label="Main navigation">
+<nav id="site-navigation" class="site-header__nav" aria-label="<%= t("navigation.main") %>" data-i18n-aria-label="navigation.main">
   <ul class="site-header__list">
-    <% for (const [page, label] of links) { %>
-      <li><a class="site-header__link" href="%BASE_URL%src/pages/<%= page %>.html"<% if (activePage === page) { %> aria-current="page"<% } %>><%= label %></a></li>
+    <% for (const page of pages) { %>
+      <% const key = "navigation." + page; %>
+      <li><a class="site-header__link" href="%BASE_URL%<%= page === 'index' ? '' : `src/pages/${page}.html` %>" data-i18n="<%= key %>"<% if (activePage === page) { %> aria-current="page"<% } %>><%= t(key) %></a></li>
     <% } %>
   </ul>
 </nav>

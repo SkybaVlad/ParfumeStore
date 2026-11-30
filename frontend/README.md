@@ -21,17 +21,16 @@ Mock mode is the default and uses `http://localhost:5174`. For a local
 override, copy `.env.example` to `.env.local` and set `VITE_API_MODE`
 (`mock` or `fastapi`) and `VITE_API_BASE_URL`, then restart Vite or
 rebuild for preview. FastAPI mode uses the current origin when no URL is
-set. `ItemService` owns endpoint selection. The starter list uses the
-existing mock-only `/test/items` route, and FastAPI catalog calls will be
-added in a later phase.
+set. The `ItemService` scaffold receives the HTTP client and API mode
+for future catalog calls.
 
 Vite includes these public settings in the browser bundle. Keep passwords,
 database URLs, and other private settings in the backend environment.
 
-## Starter list regression tests
+## API settings regression test
 
 ```powershell
-node --test tests/starter-list.test.js
+node --test tests/api-settings.test.js
 ```
 
 ## Home-to-Details browser smoke test
@@ -60,8 +59,8 @@ is `dist/index.html`. The entries under `src/pages/` retain their paths in
 the output, including `dist/src/pages/catalog.html`. Several pages are
 currently HTML placeholders.
 
-Preview runs at http://localhost:4173. To load mock products in preview,
-start json-server in a second terminal from this directory.
+Preview runs at http://localhost:4173. To run the Lab 4 mock API alongside
+preview, start json-server in a second terminal from this directory.
 
 ```sh
 npx json-server --watch api/db.json --routes api/routes.json --port 5174

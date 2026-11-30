@@ -2,27 +2,6 @@
 @use "../abstracts/mixins" as *;
 @use "../abstracts/variables" as *;
 
-.home {
-  @include container();
-  padding-block: 24px;
-
-  &__title { margin-bottom: 16px; }
-  &__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    @include respond(md) { grid-template-columns: repeat(2, 1fr); }
-    @include respond(lg) { grid-template-columns: repeat(3, 1fr); }
-  }
-}
-
-.card {
-  padding: 16px;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 8px;
-  background: rgba(255,255,255,.02);
-}
-
 .home-page {
   &__hero, &__featured {
     @include container();
@@ -74,20 +53,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     margin-top: 24px;
-  }
-
-  &__lab {
-    margin-top: 16px;
-
-    summary {
-      width: fit-content;
-      cursor: pointer;
-      font-size: 13px;
-      text-decoration: underline;
-    }
-
-    .home { width: 100%; }
-    .home__title { font-size: 22px; }
   }
 
   @include respond(md) {
