@@ -1,4 +1,4 @@
 <p class="field-message<%= message.state === "helper" ? "" : " field-message--" + message.state %>" id="<%= message.id %>"<% if (message.live) { %> aria-live="polite"<% } %>>
   <span class="field-message__icon"><img src="%BASE_URL%aroma/<%= message.state %>.svg" alt=""></span>
-  <span><%= message.text %></span>
+  <span<% if (message.textKey) { %> data-i18n="<%= message.textKey %>"<% } %>><%= message.text %></span>
 </p>
