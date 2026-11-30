@@ -1,6 +1,7 @@
 // _home.scss
 @use "../abstracts/mixins" as *;
 @use "../abstracts/variables" as *;
+@use "../abstracts/functions" as *;
 
 .home-page {
   &__hero, &__featured {
@@ -10,7 +11,7 @@
   &__hero {
     display: grid;
     align-items: center;
-    gap: 24px;
+    gap: $u-space-5;
     padding-block: 32px;
   }
 
@@ -26,12 +27,12 @@
   &__eyebrow {
     color: $color-primary-hover;
     font-size: 13px;
-    letter-spacing: 2.08px;
+    letter-spacing: tracking(2.08px, 13px);
     text-transform: uppercase;
   }
 
   &__description {
-    color: $u-color-muted;
+    color: $color-primary-hover;
 
     span { display: block; }
   }
@@ -46,30 +47,32 @@
     object-fit: cover;
   }
 
-  &__featured { padding-block: 8px 40px; }
+  &__featured {
+    padding-block: $u-space-2 40px;
+
+    .product-card__meta, .product-card__volumes { color: $color-primary-hover; }
+  }
 
   &__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    margin-top: 24px;
+    @include row();
+    margin-top: $u-space-5;
   }
 
   @include respond(md) {
     &__hero { grid-template-columns: minmax(0, 13fr) minmax(0, 11.5fr); }
     &__cta { width: 180px; }
     &__featured { padding-block-end: 20px; }
-    &__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    &__grid { @include row(2); }
   }
 
   @include respond(lg) {
     &__hero { padding-block: 40px 56px; }
     &__hero-image { aspect-ratio: 552 / 464; }
-    &__copy { gap: 24px; }
+    &__copy { gap: $u-space-5; }
     &__copy h1 { font-size: 56px; line-height: 1.15; }
-    &__featured { padding-block: 24px 36px; }
+    &__featured { padding-block: $u-space-5 72px; }
     &__grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      @include row(4);
       margin-top: 32px;
     }
   }
