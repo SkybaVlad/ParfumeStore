@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ejs from "ejs";
 import { defineConfig, normalizePath } from "vite";
 
@@ -11,8 +11,13 @@ const pages = [
 const entries = ["index.html", ...pages.map((page) => `src/pages/${page}.html`)]
   .map((page) => fileURLToPath(new URL(page, import.meta.url)));
 const entryPaths = new Set(entries.map(normalizePath));
-const homeEntry = normalizePath(entries[0]);
+const productEntries = new Set([
+  normalizePath(entries[0]),
+  normalizePath(fileURLToPath(new URL("./src/pages/catalog.html", import.meta.url))),
+]);
 const productFixtures = new URL("./api/db.json", import.meta.url);
+const publicAssets = new URL("./public/", import.meta.url);
+const hasPublicAsset = (path) => existsSync(new URL(path, publicAssets));
 const englishDictionary = new URL("./src/i18n/en.json", import.meta.url);
 const partials = fileURLToPath(new URL("./src/templates/partials", import.meta.url));
 const partialPath = normalizePath(partials);
@@ -35,10 +40,10 @@ const ejsPartials = {
       if (entryPaths.has(entry)) {
         const dictionary = JSON.parse(readFileSync(englishDictionary, "utf8"));
         const t = (key, values = {}) => dictionary[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
-        const products = entry === homeEntry
+        const products = productEntries.has(entry)
           ? JSON.parse(readFileSync(productFixtures, "utf8")).aroma_products
           : undefined;
-        return ejs.render(html, { t, products }, { filename, views: [partials] });
+        return ejs.render(html, { t, products, hasPublicAsset }, { filename, views: [partials] });
       }
     },
   },

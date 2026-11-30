@@ -34,6 +34,21 @@
 - `FR-COMP-01`: two different products required; third selection must replace one with user confirmation
   or be rejected consistently; never silently show three.
 
+**Lab 4 Catalog variant filtering**
+
+- Price and Volume default to All (empty option values). With both set to All, include every perfume,
+  including records with incomplete variant data. With one selected filter, apply only that condition.
+- For a specific price or volume filter, require a valid, active, in-stock variant. When both filters are
+  selected, the same variant must satisfy both. Volume option values are in millilitres.
+- Price Range values are in UAH. The lower bound is inclusive and the upper bound is exclusive for
+  `0-1000`, `1000-2000`, `2000-4000`, `4000-7000`, and `7000-10000`.
+  The value `10000-plus` has an inclusive lower bound and no upper bound. These bounds include prices
+  with kopiykas.
+- Display the volume and price of the preferred eligible variant, using only matching variants when a
+  price or volume filter is active. Prefer 50 ml when eligible, otherwise use the smallest eligible
+  volume. If none is eligible in the All view, show unavailable details. Keep one card per perfume
+  through filtering and sorting.
+
 ### Authentication/reviews
 - `FR-AUTH-01`: password hashes never plaintext; validate unique case-insensitive email.
 - `FR-AUTH-02`: no self-registration as administrator and no client-controlled VIP state.

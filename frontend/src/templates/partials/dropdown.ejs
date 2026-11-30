@@ -1,8 +1,8 @@
 <div class="dropdown<%= dropdown.extraClass ? " " + dropdown.extraClass : "" %>">
-  <label for="<%= dropdown.id %>"><%= dropdown.label %></label>
+  <label for="<%= dropdown.id %>"<% if (dropdown.labelKey) { %> data-i18n="<%= dropdown.labelKey %>"<% } %>><%= dropdown.label %></label>
   <select class="dropdown__select" id="<%= dropdown.id %>" name="<%= dropdown.name %>">
-    <% for (const [value, label] of dropdown.options) { %>
-      <option class="dropdown__option" value="<%= value %>"><%= label %></option>
+    <% for (const [value, label, labelKey] of dropdown.options) { %>
+      <option class="dropdown__option" value="<%= value %>"<% if (labelKey) { %> data-i18n="<%= labelKey %>"<% } %>><%= label %></option>
     <% } %>
   </select>
 </div>
