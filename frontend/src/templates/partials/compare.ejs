@@ -73,9 +73,9 @@ const rows = [
         <% if (image) { %>
           <picture>
             <% if (webpSrcset) { %>
-              <source type="image/webp" srcset="<%= webpSrcset %>" sizes="(min-width: 1440px) 435px, (max-width: 360px) 156px, 40vw">
+              <source type="image/webp" srcset="<%= webpSrcset %>" sizes="(min-width: 1280px) 435px, calc((100vw - 48px) / 2)">
             <% } %>
-            <img class="compare-page__image" src="<%= assetUrl(image) %>" alt="<%= t("productCard.imageAlt", { name: product.name }) %>" data-i18n-alt="productCard.imageAlt">
+            <img class="product-card__image compare-page__image" src="<%= assetUrl(image) %>" alt="<%= t("productCard.imageAlt", { name: product.name }) %>" data-i18n-alt="productCard.imageAlt">
           </picture>
         <% } else { %>
           <p data-i18n="compare.unavailable"><%= t("compare.unavailable") %></p>
@@ -91,33 +91,33 @@ const rows = [
   </section>
 
   <% if (selected.length === selectedIds.length) { %>
-    <table class="compare-page__table">
+    <table class="compare-page__table" role="table">
       <caption data-i18n="compare.attributes"><%= t("compare.attributes") %></caption>
       <thead>
-        <tr>
-          <th scope="col" data-i18n="compare.attribute"><%= t("compare.attribute") %></th>
+        <tr role="row">
+          <th scope="col" role="columnheader" data-i18n="compare.attribute"><%= t("compare.attribute") %></th>
           <% for (const product of selected) { %>
-            <th scope="col"><%= product.name %></th>
+            <th scope="col" role="columnheader"><%= product.name %></th>
           <% } %>
         </tr>
       </thead>
       <tbody>
         <% for (const [key, getValue] of rows) { %>
-          <tr>
-            <th scope="row" data-i18n="<%= key %>"><%= t(key) %></th>
+          <tr role="row">
+            <th scope="row" role="rowheader" data-i18n="<%= key %>"><%= t(key) %></th>
             <% for (const item of selectedProducts) {
               const value = getValue(item);
             %>
-              <td<% if (!value) { %> data-i18n="compare.unavailable"<% } %>><%= value || t("compare.unavailable") %></td>
+              <td role="cell"<% if (!value) { %> data-i18n="compare.unavailable"<% } %>><%= value || t("compare.unavailable") %></td>
             <% } %>
           </tr>
         <% } %>
       </tbody>
       <tfoot>
-        <tr>
+        <tr role="row">
           <td></td>
           <% for (const product of selected) { %>
-            <td>
+            <td role="cell">
               <%- include("button", {
                 label: t("productCard.viewDetails"), labelKey: "productCard.viewDetails",
                 ariaLabel: t("productCard.viewDetailsFor", { name: product.name }),

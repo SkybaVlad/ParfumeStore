@@ -1,0 +1,114 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.compare-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $u-space-5;
+  padding-block: $u-space-5 40px;
+  overflow-wrap: anywhere;
+
+  &__intro, &__selection, &__perfume {
+    display: grid;
+    align-content: start;
+    gap: $u-space-2;
+
+    h1, h2, h3, p { margin: 0; }
+  }
+
+  &__intro p, &__selection p, &__description { color: $u-color-muted; }
+
+  &__overview {
+    @include row(2, $u-space-4);
+  }
+
+  &__selection {
+    @include col(2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: $u-space-4;
+
+    h2, p { grid-column: 1 / -1; }
+    .dropdown__select { min-width: 0; }
+  }
+
+  &__image {
+    display: block;
+    height: auto;
+    aspect-ratio: 435 / 360;
+  }
+
+  &__table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: start;
+
+    caption {
+      padding-block-end: $u-space-3;
+      text-align: start;
+      font-weight: 600;
+    }
+
+    th { font-weight: 600; }
+    th, td { text-align: start; }
+    thead, tbody { border-block-end: 1px solid $color-disabled; }
+    tbody tr { border-block-start: 1px solid $color-disabled; }
+    tfoot td { padding-block-start: $u-space-4; }
+  }
+
+  &__details { width: 100%; min-height: 50px; }
+
+  @include respond(md) {
+    padding-block: 40px 56px;
+
+    &__table {
+      th, td { padding: $u-space-4 $u-space-3; }
+      th:first-child, td:first-child { padding-inline-start: 0; }
+      th:last-child, td:last-child { padding-inline-end: 0; }
+      thead th:first-child { width: 25%; }
+      tbody tr { height: 65px; }
+    }
+  }
+
+  @include respond(lg) {
+    padding-block-start: 0;
+
+    &__intro {
+      min-height: 140px;
+      align-content: center;
+    }
+
+    &__overview {
+      grid-template-columns: minmax(0, 282fr) repeat(2, minmax(0, 435fr));
+      gap: $u-space-5;
+      min-height: 478px;
+    }
+
+    &__selection {
+      @include col();
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__table thead th:first-child { width: 24.5%; }
+  }
+}
+
+// Stack the attribute labels above their product values at narrow widths.
+.compare-page__table {
+  tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $u-space-2 $u-space-4;
+
+    @include respond(md) { display: table-row; }
+  }
+
+  thead tr, tbody tr { padding-block: $u-space-3; }
+  tr > th:first-child { grid-column: 1 / -1; }
+
+  tfoot td:first-child {
+    display: none;
+
+    @include respond(md) { display: table-cell; }
+  }
+}
