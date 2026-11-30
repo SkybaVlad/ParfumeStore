@@ -1,0 +1,41 @@
+<dialog class="review-overlay" aria-labelledby="write-review-heading"<% if (previewOpen) { %> open<% } %>>
+  <div class="review-overlay__content">
+    <header class="review-overlay__group">
+      <h2 id="write-review-heading">Write a review</h2>
+      <p class="review-overlay__subtitle"><%= perfumeName %><% if (fragranceType) { %> · <%= fragranceType %><% } %></p>
+      <p class="review-overlay__caption">Share your fragrance experience. All fields are required.</p>
+    </header>
+    <div class="review-overlay__group" role="radiogroup" aria-labelledby="review-rating-label" aria-required="true">
+      <p id="review-rating-label">Your rating</p>
+      <div class="review-overlay__ratings">
+        <% for (let rating = 1; rating <= 5; rating += 1) { %>
+          <label class="review-overlay__rating">
+            <input class="review-overlay__rating-input" type="radio" name="review-rating" value="<%= rating %>">
+            <span class="review-overlay__rating-label"><%= rating %> ★</span>
+          </label>
+        <% } %>
+      </div>
+      <p class="review-overlay__caption" id="review-rating-hint" role="status">Select a rating</p>
+      <p class="review-overlay__caption review-overlay__error" id="review-rating-error" hidden>Select a rating.</p>
+    </div>
+    <% for (const field of [
+      { id: "review-display-name", label: "Display name", placeholder: "How your name will appear", error: "Enter your display name." },
+      { id: "review-title", label: "Review title", placeholder: "Sum up your experience", error: "Enter a review title." },
+    ]) { %>
+      <div class="review-overlay__group">
+        <%- include("form-field", { field: { ...field, type: "text", required: true } }) %>
+        <p class="review-overlay__caption review-overlay__error" id="<%= field.id %>-error" hidden><%= field.error %></p>
+      </div>
+    <% } %>
+    <div class="review-overlay__group">
+      <label for="review-body">Your review</label>
+      <textarea class="review-overlay__textarea" id="review-body" required aria-describedby="review-body-hint" placeholder="What did you love about the scent, its lasting power or how it made you feel?"></textarea>
+      <p class="review-overlay__caption" id="review-body-hint">Please share your honest experience with this fragrance.</p>
+      <p class="review-overlay__caption review-overlay__error" id="review-body-error" hidden>Write your review.</p>
+    </div>
+    <div class="review-overlay__actions">
+      <%- include("button", { label: "Cancel", variant: "secondary", extraClass: "review-overlay__button review-overlay__cancel", disabled: false }) %>
+      <%- include("button", { label: "Submit review", variant: "primary", extraClass: "review-overlay__button review-overlay__validate", disabled: false }) %>
+    </div>
+  </div>
+</dialog>

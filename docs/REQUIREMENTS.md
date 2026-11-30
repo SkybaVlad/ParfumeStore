@@ -5,7 +5,7 @@
 - Authenticated customer: all visitor features + Cart, Checkout, Profile, own Orders, eligible reviews.
 - Administrator: same customer permissions plus Products, Orders, Discounts, Reports, VIP management and interface switching.
 - Permission checks run in FastAPI on every protected action; UI hiding is not security.
-- Customer cannot read/change another customer's order/cart/review; administrators can inspect orders for operations.
+- Customers may read public product reviews and edit only their own reviews. Order and cart access is limited to the account owner. Administrators can inspect orders for operations.
 
 ## Screens mapped to Figma (full node inventory in the supplied design spec)
 | Screen | Main behaviors |
@@ -15,7 +15,7 @@
 | Compare | Exactly two perfumes side-by-side; compare notes, ratings, prices and volumes |
 | Registration | Full name/email/password/confirmation; validation; email uniqueness |
 | Sign In | Login/logout; registration link; forgot-password is visual only unless flow specified |
-| Perfume Details | Gallery, notes, details, variant size/price/stock, add cart, reviews, recommendations |
+| Perfume Details | Gallery, notes, details, variant size/price/stock, authenticated Add to Cart, reviews, recommendations |
 | Shopping Cart | Variant-specific lines, editable quantities, remove, order summary, checkout link |
 | Checkout | Login required; contact, delivery address/company/method/date, pay-on-delivery fixed, server totals |
 | Profile | Editable personal details, own order history and statuses |
@@ -37,9 +37,18 @@
 ### Authentication/reviews
 - `FR-AUTH-01`: password hashes never plaintext; validate unique case-insensitive email.
 - `FR-AUTH-02`: no self-registration as administrator and no client-controlled VIP state.
-- `FR-REV-01`: review create/edit requires identity and a prior **delivered** order for this perfume
-  (recommendation/initial rule); one row per user/perfume.
+- `FR-REV-01`: FastAPI derives the reviewer identity from the authenticated session or token and verifies a qualifying purchase of the perfume on create and edit. The current implementation default is a prior **delivered** order containing any variant of that perfume. One review is allowed per user and perfume.
 - `FR-REV-02`: rating integer 1–5; review editing preserves created date and updates modification date.
+
+- `FR-REV-03`: Guests may read existing product reviews. When a guest selects **Write a Review**, send them to Sign In with a validated, same-origin local return destination for the same Product Details page. After successful sign-in, return to that page and wait for an explicit **Write a Review** action before checking eligibility and opening the form for an eligible customer. Sign-in does not open the form or submit a review.
+- `FR-REV-04`: Explain the qualifying-purchase requirement when the customer is confirmed ineligible. If a request or service failure prevents eligibility verification, block submission, show an error, and offer **Retry**. FastAPI rejects submissions from authenticated but ineligible customers with HTTP `403 INELIGIBLE_REVIEW`.
+
+The current Write a Review → Review Submitted interaction is a clearly labeled development-only simulation. Production review creation and editing require FastAPI authentication and review endpoints.
+
+### Production cart
+
+- `FR-CART-01`: Production Add to Cart requires an authenticated customer. Guests may browse perfumes, select variants, and adjust the displayed quantity on Product Details. A guest attempting Add to Cart is directed to Sign In with a validated same-origin return destination restricted to Product Details. After sign-in, the customer must explicitly confirm Add to Cart before any cart write.
+- `FR-CART-02`: FastAPI authenticates every production cart endpoint and derives ownership from the current account. PostgreSQL persists the account cart. Guests cannot access account carts. Production has no guest cart, localStorage fallback, or post-login guest-cart merging. The development-only mock cart stays isolated from production. Checkout requires authentication and payment remains pay on delivery.
 
 ### Checkout / order
 - `FR-ORD-01`: unauthenticated checkout sends to sign-in/register then resumes intended flow.

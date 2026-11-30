@@ -1,0 +1,116 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.cart-page {
+  padding-block: $u-space-5 40px;
+
+  h1, h2, h3, p, dl, dd {
+    margin: 0;
+  }
+
+  &__empty {
+    display: grid;
+    justify-items: start;
+    gap: $u-space-4;
+    margin-block: $u-space-5;
+    padding: $u-space-5;
+    background: $color-surface-alt;
+  }
+
+  &__preview summary {
+    width: fit-content;
+    cursor: pointer;
+  }
+
+  &__preview &__preview-note {
+    margin-block: $u-space-3 $u-space-5;
+    color: $color-primary-hover;
+  }
+
+  &__layout {
+    display: grid;
+    align-items: start;
+    gap: 32px;
+  }
+
+  &__layout[hidden] {
+    display: none;
+  }
+
+  &__items {
+    display: grid;
+    gap: $u-space-5;
+    margin: 0 0 $u-space-5;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__continue {
+    width: min(100%, 228px);
+  }
+
+  &__layout &__continue {
+    width: 100%;
+  }
+
+  &__summary {
+    display: grid;
+    gap: 20px;
+    padding: $u-space-5 $u-space-4;
+    background: $color-surface-alt;
+
+    dl {
+      display: grid;
+      gap: 20px;
+    }
+
+    dl > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: $u-space-4;
+    }
+
+    dd {
+      text-align: end;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__total {
+    padding-top: 20px;
+    border-top: 1px solid $color-disabled;
+    font: 500 20px / 1.2 $font-display;
+  }
+
+  &__caption {
+    font-size: 13px;
+  }
+
+  & &__checkout:disabled {
+    background: $u-color-text;
+    color: $u-color-bg;
+  }
+
+  @include respond(md) {
+    padding-block: 40px 64px;
+
+    &__summary {
+      padding: $u-space-5;
+    }
+
+    &__layout &__continue {
+      width: 228px;
+    }
+
+    &__total {
+      font-size: 22px;
+    }
+  }
+
+  @include respond(lg) {
+    &__layout {
+      grid-template-columns: minmax(0, 1fr) 408px;
+      gap: 48px;
+    }
+  }
+}

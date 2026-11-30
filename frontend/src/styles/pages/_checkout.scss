@@ -1,0 +1,171 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.checkout-page {
+  display: grid;
+  gap: $u-space-5;
+  padding-block: 24px 40px;
+
+  h1, h2, h3, p, dl, dd, ul {
+    margin: 0;
+  }
+
+  &__heading {
+    display: grid;
+    gap: $u-space-3;
+  }
+
+  &__caption {
+    color: $u-color-muted;
+    font-size: 13px;
+  }
+
+  #checkout-postcode::placeholder {
+    color: $u-color-muted;
+  }
+
+  &__hint {
+    color: $u-color-text;
+  }
+
+  &__layout, &__panels {
+    display: grid;
+    gap: $u-space-5;
+  }
+
+  &__panel {
+    min-width: 0;
+    display: grid;
+    gap: $u-space-4;
+    padding: 20px 16px;
+    background: $color-surface-alt;
+  }
+
+  &__panel-title {
+    font-size: 20px;
+    font-weight: 500;
+
+    @include respond(md) { font-size: 22px; }
+  }
+
+  &__address {
+    display: grid;
+    gap: $u-space-4;
+    align-items: start;
+  }
+
+  &__full-field {
+    grid-column: 1 / -1;
+  }
+
+  &__selected {
+    padding: 12px 20px;
+    border-radius: $u-space-2;
+    background: $u-color-text;
+    color: $u-color-bg;
+    text-align: center;
+
+    span[aria-hidden] {
+      margin-inline-end: $u-space-1;
+    }
+  }
+
+  &__summary {
+    gap: 20px;
+    padding-block: 24px;
+  }
+
+  &__items {
+    display: grid;
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: $u-space-4;
+  }
+
+  &__image {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 80px;
+    object-fit: cover;
+    background: $u-color-bg;
+    font-size: 12px;
+  }
+
+  &__item-copy {
+    display: grid;
+    gap: $u-space-1;
+    min-width: 0;
+  }
+
+  &__totals {
+    display: grid;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid $color-disabled;
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: $u-space-4;
+    }
+  }
+
+  &__total {
+    padding-top: 20px;
+    border-top: 1px solid $color-disabled;
+    font: 500 20px / 1.2 $font-display;
+  }
+
+  &__desktop-copy, &__totals &__desktop-copy {
+    display: none;
+  }
+
+  @include respond(lg) {
+    gap: 32px;
+    padding-block: 40px 64px;
+
+    &__layout {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    &__panel {
+      padding: $u-space-5;
+    }
+
+    &__panel-title {
+    font-size: 20px;
+    font-weight: 500;
+
+    @include respond(md) { font-size: 22px; }
+  }
+
+  &__address {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: $u-space-5;
+    }
+
+    &__total {
+      font-size: 22px;
+    }
+
+    &__mobile-copy, &__totals &__mobile-copy {
+      display: none;
+    }
+
+    &__desktop-copy {
+      display: inline;
+    }
+
+    &__totals &__desktop-copy {
+      display: flex;
+    }
+  }
+}

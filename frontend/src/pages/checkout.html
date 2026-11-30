@@ -8,7 +8,22 @@
 </head>
 <body>
   <%- include("header", { activePage: "" }) %>
-  <main></main>
+  <main class="checkout-page container" aria-labelledby="checkout-title">
+    <div class="checkout-page__heading">
+      <h1 id="checkout-title">Checkout</h1>
+      <nav class="checkout-page__caption" aria-label="Checkout steps">
+        <a href="%BASE_URL%src/pages/cart.html">Cart</a> / <span aria-current="step">Delivery &amp; payment</span> / Confirmation
+      </nav>
+      <% if (devServer) { %>
+        <p class="checkout-page__caption">Development preview only. Sample customer information and Figma reference prices.</p>
+      <% } %>
+    </div>
+    <% if (devServer) { %>
+      <%- include("checkout-preview") %>
+    <% } else { %>
+      <p>Checkout is currently unavailable.</p>
+    <% } %>
+  </main>
   <%- include("footer") %>
   <script type="module" src="/src/js/components/site-shell.js"></script>
 

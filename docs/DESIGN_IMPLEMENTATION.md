@@ -43,8 +43,13 @@ Before pixel-matching, use a working Figma connection or request the original ex
 2. Admin Discounts: two editable rows `VIP discount`, `Large-order discount` only.
    Replace `Create Discount`/promotion targeting / scheduling / max-uses UI with an appropriately styled
    Edit Policy action. Avoid implementing Black Friday/Dior/Chanel promotion examples.
-3. Cart checkout requires account. Anonymous browsing allowed; ephemeral cart behavior can be local
-   until login, but cannot submit order without auth.
+3. Guests can browse products and select variants and quantities on Product Details. Production
+   Add to Cart requires authentication. A guest who attempts to add an item goes to Sign In with
+   a validated same-origin return destination restricted to Product Details. After returning,
+   the customer must explicitly confirm Add to Cart before FastAPI writes a cart line.
+   FastAPI stores the signed-in account's cart in PostgreSQL. Checkout also requires sign-in.
+   Production excludes guest carts, browser-storage fallback, and guest-cart merging.
+   Development-only mock cart demonstrations remain isolated from production.
 4. Review submission requires prior delivered purchase and user's own auth identity.
 5. The Figma numeric KPI examples are static examples, not live production data.
 

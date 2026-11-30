@@ -63,6 +63,20 @@
         <%- include("product-card", { product: { ...product, originalPrice: "4 321 ₴" } }) %>
       </div>
     </section>
+    <% if (devServer) { %>
+      <section>
+        <h2>Review overlay previews</h2>
+        <p id="review-preview-notice">Development simulation only. Reviews are neither saved nor approved by a server.</p>
+        <%- include("button", {
+          label: "Preview Write a Review", variant: "secondary", extraClass: "component-preview__open-review review-preview-trigger", disabled: false,
+        }) %>
+        <%- include("write-review-overlay", {
+          previewOpen: false, perfumeName: "Golden Reverie", fragranceType: "Eau de parfum",
+        }) %>
+        <%- include("review-submitted-overlay", { descriptionId: "review-preview-notice" }) %>
+      </section>
+      <script type="module" src="/src/js/review-rating-preview.js"></script>
+    <% } %>
   </main>
   <%- include("footer") %>
   <script type="module" src="/src/js/component-preview.js"></script>

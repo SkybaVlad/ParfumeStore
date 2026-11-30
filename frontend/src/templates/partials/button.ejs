@@ -5,5 +5,5 @@ const classes = ["button", "button--" + variant, typeof extraClass === "undefine
 <% if (typeof href !== "undefined") { %>
   <a class="<%= classes %>" href="<%= href %>" aria-label="<%= ariaLabel %>"><%= label %></a>
 <% } else { %>
-  <button type="button" class="<%= classes %>"<% if (disabled) { %> disabled<% } %>><%= label %></button>
+  <button type="button" class="<%= classes %>"<% if (typeof ariaLabel !== "undefined") { %> aria-label="<%= ariaLabel %>"<% } %><% if (disabled) { %> disabled<% } %>><%= label %></button>
 <% } %>

@@ -13,6 +13,15 @@ const entryPaths = new Set(entries.map(normalizePath));
 const partials = fileURLToPath(new URL("./src/templates/partials", import.meta.url));
 const partialPath = normalizePath(partials);
 
+const productionBuildGuard = {
+  name: "aroma-production-build-guard",
+  configResolved(config) {
+    if (config.command === "build" && !config.isProduction) {
+      throw new Error("AROMA build requires NODE_ENV=production. Unset NODE_ENV or set it to production before running vite build.");
+    }
+  },
+};
+
 const ejsPartials = {
   name: "aroma-ejs-partials",
   configureServer(server) {
@@ -26,16 +35,16 @@ const ejsPartials = {
   },
   transformIndexHtml: {
     order: "pre",
-    handler(html, { filename }) {
+    handler(html, { filename, server }) {
       if (entryPaths.has(normalizePath(filename))) {
-        return ejs.render(html, {}, { filename, views: [partials] });
+        return ejs.render(html, { devServer: Boolean(server) }, { filename, views: [partials] });
       }
     },
   },
 };
 
 export default defineConfig({
-  plugins: [ejsPartials],
+  plugins: [productionBuildGuard, ejsPartials],
   server: { port: 5173, open: true },
   preview: { port: 4173 },
   appType: "mpa",

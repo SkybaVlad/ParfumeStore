@@ -1,5 +1,5 @@
 <% const onSale = original !== undefined && original !== null; %>
-<p class="price">
+<p class="price"><% if (typeof prefix !== "undefined") { %><span class="cart-item__price-label"><%= prefix %></span><% } %>
   <span<% if (onSale) { %> aria-label="Sale price: <%= current %>"<% } %>><%= current %></span>
   <% if (onSale) { %>
     <s class="price__original" aria-label="Original price: <%= original %>"><%= original %></s>

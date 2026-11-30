@@ -2,7 +2,7 @@
 
 | ID | Area | Owner-approved rule |
 |---|---|---|
-| DEC-01 | Auth | Account creation/sign-in required before checkout; no guest orders. |
+| DEC-01 | Auth | Sign-in required for production Add to Cart, cart access, and checkout. |
 | DEC-02 | Payments | Only pay on parcel receipt. No online payment gateway/card collection. |
 | DEC-03 | Delivery | Customer enters delivery details/date; delivery fee calculation is out of scope. |
 | DEC-04 | Stock | If chosen variant lacks requested units: reject with helpful "Sorry, this product is out of stock…" error. Never silently reorder or move delivery date. |
@@ -18,6 +18,22 @@
 | DEC-14 | Navigation | Admin can switch from Admin Panel to regular Store and back, under same account. |
 | DEC-15 | Stack | Team-operated PostgreSQL and FastAPI backend; HTML/SCSS/vanilla JS existing frontend conventions. |
 | DEC-16 | Design | Updated Figma handoff includes desktop/mobile admin Products, Orders, Discounts and Reports screens. |
+
+## Production review access (DEC-06)
+
+- Guests may read existing product reviews. A guest who selects **Write a Review** goes to Sign In with a validated, same-origin local return destination for the same Product Details page. Reject arbitrary external redirect destinations.
+- After successful sign-in, return to Product Details. The customer must explicitly select **Write a Review** again. Sign-in never opens the form or submits a review automatically.
+- Only authenticated customers with a qualifying purchase may submit a review. FastAPI derives the account identity from the authenticated session or token and verifies eligibility against authoritative order records. Client-supplied eligibility flags cannot authorize a write.
+- Explain the qualifying-purchase requirement to an authenticated customer whose ineligibility is confirmed. If a request or service failure prevents verification, block submission, show an error, and offer **Retry**.
+- FastAPI rejects a review submission from an authenticated but ineligible customer with HTTP `403 INELIGIBLE_REVIEW`. Existing error handling for other cases still applies.
+
+The current Write a Review → Review Submitted interaction remains a clearly labeled development-only simulation until production authentication and review submission are available.
+
+## Production cart authentication (DEC-01)
+
+Production Add to Cart requires an authenticated customer. Guests may browse perfumes, select variants, and adjust the displayed quantity on Product Details. A guest attempting Add to Cart is directed to Sign In with a validated same-origin return destination restricted to Product Details. After sign-in, the customer must explicitly confirm Add to Cart before any cart write.
+
+FastAPI authenticates every production cart endpoint and derives ownership from the current account. PostgreSQL persists the account cart. Guests cannot access account carts. Production has no guest cart, localStorage fallback, or post-login guest-cart merging. The development-only mock cart stays isolated from production. Checkout requires authentication and payment remains pay on delivery.
 
 ## Calculation contract (implementation convention, clearly specified)
 1. `subtotal = sum(unit_price * quantity)` of items before discounts (UAH, 2-decimal money).
