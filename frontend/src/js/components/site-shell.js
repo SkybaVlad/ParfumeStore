@@ -10,7 +10,8 @@ if (header) {
 
   const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    toggle.setAttribute("aria-label", open ? toggle.dataset.closeLabel : toggle.dataset.openLabel);
+    toggle.setAttribute("data-i18n-aria-label", open ? "navigation.close" : "navigation.open");
     icon.src = open ? closeIcon : menuIcon;
   };
 
