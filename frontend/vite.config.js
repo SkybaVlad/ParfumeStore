@@ -3,7 +3,7 @@ import ejs from "ejs";
 import { defineConfig, normalizePath } from "vite";
 
 const pages = [
-  "index", "components", "cart", "catalog", "checkout", "compare",
+  "components", "cart", "catalog", "checkout", "compare",
   "details", "profile", "register", "signin",
 ];
 

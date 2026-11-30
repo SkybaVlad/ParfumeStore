@@ -10,7 +10,7 @@ HTML entries live in `frontend/src/pages/` unless otherwise indicated. The frame
 
 | Files | Current content | Desktop / mobile frames |
 |---|---|---|
-| `frontend/index.html`, `index.html` | Home entries with a shared shell, hero, and featured products. | `41:2` / `110:616` |
+| `frontend/index.html` | Home at `/` with a shared shell, hero, and featured products. | `41:2` / `110:616` |
 | `catalog.html` | Empty main region. Search, filters, sort, and pagination are pending. | `61:44` / `110:640` |
 | `details.html` | Empty main region. Gallery, variant selection, notes, and reviews are pending. | `89:188` / `89:689` |
 | `compare.html` | Empty main region. Two-product selection and comparison are pending. | `62:133` / `110:667` |
@@ -157,7 +157,6 @@ The inventory below lists tracked and non-ignored untracked files from Git at th
 - `frontend/src/pages/compare.html`
 - `frontend/src/pages/components.html`
 - `frontend/src/pages/details.html`
-- `frontend/src/pages/index.html`
 - `frontend/src/pages/profile.html`
 - `frontend/src/pages/register.html`
 - `frontend/src/pages/signin.html`
