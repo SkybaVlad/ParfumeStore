@@ -1,0 +1,6 @@
+@use "../abstracts/variables" as *;
+
+body {
+  background: $u-color-bg;
+  color: $u-color-text;
+}

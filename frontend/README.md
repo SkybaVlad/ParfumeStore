@@ -96,9 +96,38 @@ npx json-server --watch api/db.json --routes api/routes.json --port 5174
 - (+) Extra: server-side templating (EJS/Pug) for repeated parts.
 
 ## LAB 3 – SCSS & Responsive
-- SCSS 7–1, BEM.
-- Mixins & functions (grid, container, rem(), color helpers).
-- 3 breakpoints: 360–390 / 768 / ≥1280, responsive images.
+
+Home, Catalog, Compare, Registration, and Sign In share the AROMA design tokens
+and BEM components. Layouts start at mobile widths (360–390px) and adapt at
+768px and 1280px. Product and hero images use WebP and `srcset` where
+available.
+
+The Sass entry point is `src/styles/main.scss`, which loads modules with
+`@use`:
+
+| Directory | Contents |
+| --- | --- |
+| `abstracts/` | Shared tokens, breakpoint and typography mixins, and the `rem()` and `tracking()` functions |
+| `base/` | Reset, typography, spacing and visibility utilities, motion, and print rules |
+| `components/` | Buttons, input fields, dropdowns, and product cards |
+| `layout/` | Header, footer, and shared container |
+| `pages/` | Page-specific layout and styling |
+| `themes/` | Default AROMA page colors |
+| `vendors/` | Reserved for third-party CSS overrides. No vendor CSS is currently required. |
+
+The reusable grid mixins take a width and side gutter in `container()`, a
+column count and gap in `row()`, and a column span in `col()`. Spacing and
+visibility are opt-in via `.u-mt-0`, `.u-mt-4`, `.u-hidden`, and
+`.u-hidden-md` (hidden at 768px and wider). The three `.u-animate-*` classes
+(`appear`, `fade`, `slide`) and `.u-transition-colors` apply motion only when
+the user has expressed no preference for reduced motion. Print styles hide
+header navigation and keep headings with their following content where possible.
+
+From `frontend/`, run `npm ci` and `npm run dev:vite` for local development.
+Run `npm run lint` and `npm run build:vite` before submission. Use
+`npm run preview:vite` to check the production build at
+<http://localhost:4173>. The Lab 3 submission also requires a published GitHub
+Pages preview. A published URL has yet to be verified.
 
 ## LAB 4 – JS + API (json-server)
 - axios-based API client, list + filters + search + sort.

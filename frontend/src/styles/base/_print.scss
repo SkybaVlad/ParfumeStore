@@ -1,0 +1,10 @@
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .site-header__nav, .site-header__toggle { display: none; }
+  h1, h2, h3 { break-after: avoid; }
+  img, tr { break-inside: avoid; }
+}

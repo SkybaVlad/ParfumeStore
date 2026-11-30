@@ -1,0 +1,23 @@
+@use "../abstracts/variables" as *;
+
+@media (prefers-reduced-motion: no-preference) {
+  .u-animate-appear { animation: appear 180ms ease-out; }
+  .u-animate-fade { animation: fade 180ms ease-out; }
+  .u-animate-slide { animation: slide 180ms ease-out; }
+  .u-transition-colors { transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+}
+
+@keyframes appear {
+  from { opacity: 0.6; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide {
+  from { opacity: 0.6; transform: translateY($u-space-2); }
+  to { opacity: 1; transform: translateY(0); }
+}
