@@ -115,7 +115,7 @@ const structuredData = {
           imageAlt: t("productCard.imageAlt", { name }),
           imageAltKey: "productCard.imageAlt",
           imageWebpSrcset,
-          imageSizes: "min(1200px, calc(100vw - 32px))",
+          imageSizes: "(min-width: 1280px) 282px, (min-width: 768px) min(588px, calc((100vw - 56px) / 2)), calc(100vw - 32px)",
         } }) %>
       <% } %>
     </div>

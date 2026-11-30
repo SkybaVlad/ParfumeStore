@@ -1,0 +1,102 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.catalog-page {
+  display: grid;
+  gap: $u-space-5;
+  padding-block: $u-space-5 40px;
+
+  &__intro, &__filters, &__toolbar, &__grid, &__page-list {
+    display: grid;
+  }
+
+  &__intro, &__toolbar { gap: $u-space-2; }
+
+  &__intro h1, &__intro p, &__toolbar h2, &__toolbar p { margin: 0; }
+  &__intro p, &__toolbar p { color: $u-color-muted; }
+
+  &__filters {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: $u-space-4;
+  }
+
+  &__search .field { background: transparent; }
+  &__search .field__input::placeholder { color: $u-color-muted; }
+  &__toolbar .dropdown { margin-block-start: $u-space-2; }
+
+  &__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $u-space-5;
+    margin-block-start: $u-space-5;
+
+    .product-card__image {
+      display: block;
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    .product-card__image--placeholder {
+      display: grid;
+      place-items: center;
+      padding: $u-space-2;
+      background: $color-surface-alt;
+      color: $u-color-muted;
+      text-align: center;
+    }
+  }
+
+  &__page-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $u-space-2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li:has([aria-current="page"]) {
+      grid-area: 1 / 1 / 2 / -1;
+      display: grid;
+      place-items: center;
+      min-height: 48px;
+    }
+
+    .button { width: 100%; }
+  }
+
+  @include respond(md) {
+    padding-block: 40px 56px;
+
+    &__filters, &__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    &__toolbar {
+      grid-template-columns: minmax(0, 1fr) 240px;
+      column-gap: $u-space-5;
+      align-items: center;
+
+      .dropdown {
+        grid-area: 1 / 2 / 3 / 3;
+        margin: 0;
+      }
+    }
+
+    &__page-list {
+      @include flex-center($u-space-4);
+      justify-content: center;
+
+      li:has([aria-current="page"]) { padding-inline: $u-space-4; }
+    }
+  }
+
+  @include respond(lg) {
+    &__filters {
+      grid-template-columns: minmax(0, 384fr) minmax(0, 264fr) repeat(2, minmax(0, 240fr));
+      gap: $u-space-5;
+      align-items: end;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: 40px;
+    }
+  }
+}
