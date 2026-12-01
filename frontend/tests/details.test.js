@@ -80,6 +80,8 @@ async function openDetails(t, search, respond, failedPaths = []) {
     "[data-quantity-minus]": { disabled: true },
     "[data-quantity-plus]": { disabled: true },
     "[data-quantity-value]": { textContent: "1" },
+    ".details-page__cart": { disabled: true },
+    "[data-details-cart-status]": {},
     "[data-main-image]": { textContent: "Image unavailable" },
     "[data-gallery-thumbnails]": { hidden: true },
   }).map(([selector, properties]) => [selector, Object.assign(new TestElement(), properties)]));

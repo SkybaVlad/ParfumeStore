@@ -19,7 +19,11 @@ Owner has confirmed the core business policies. Do not repeat these as unanswere
 9. **Admin Discount generic modal**: original visual says Create Discount and lists product/brand promos;
    owner rules forbid those features. Design adaptation should retain visual patterns, only two rule rows.
 
+## Resolved cart policy
+
+DEC-01 requires authentication for production Add to Cart. Guests who attempt to add an item return from Sign In to Product Details and explicitly confirm the add. The development-only mock cart remains separate.
+
 ## Out of scope
 Card payments, delivery fee/tariff calculations, delivery-carrier integration, coupons/seasonal
-discounts/brand promotions, guest checkout, review by non-purchaser, additional admin roles,
+discounts/brand promotions, production guest carts, localStorage cart fallback, post-login guest-cart merging, guest checkout, review by non-purchaser, additional admin roles,
 3+ simultaneous compared products, manual rescheduling of unavailable orders.

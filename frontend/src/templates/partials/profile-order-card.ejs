@@ -1,0 +1,37 @@
+<%
+const formatUah = (amount) => amount.toLocaleString("en-US").replaceAll(",", " ") + " ₴";
+const { details } = order;
+const summary = order.items.map((item) => details ? item.name : `${item.name} · ${item.volumeMl} ml`).join(" · ");
+%>
+<article class="profile-order" aria-labelledby="order-<%= order.id %>">
+  <header class="profile-order__header">
+    <h3 id="order-<%= order.id %>" class="profile-order__title">#<%= order.id %> · <time datetime="<%= order.datetime %>"><%= order.date %></time></h3>
+    <p class="profile-order__status profile-order__status--<%= order.status.toLowerCase() %> caption"><%= order.status %></p>
+  </header>
+  <div class="profile-order__summary">
+    <p class="profile__muted"><%= summary %></p>
+    <p><%= order.displayTotal ?? formatUah(order.totalUah) %></p>
+  </div>
+  <% if (order.action) { %>
+    <%- include("button", { label: order.action, variant: "secondary", disabled: true, extraClass: "profile__inactive profile-order__action" }) %>
+  <% } %>
+<% if (order.exampleDetail) { %>
+    <% const panelId = "order-" + order.id + "-details"; %>
+    <button type="button" class="button button--secondary profile-order__action" aria-expanded="false" aria-controls="<%= panelId %>" data-profile-order-disclosure="<%= order.id %>">View Order</button>
+    <%- include("profile-order-example-details", { detail: order.exampleDetail, panelId }) %>
+  <% } else if (order.exampleDetail === null) { %>
+    <p class="caption">Example order details are unavailable.</p>
+<% } %>  <% if (details) { %>
+    <h4 class="profile-order__details-title">Order Details</h4>
+    <ul class="profile-order__items">
+      <% for (const item of order.items) { %>
+        <li><%= item.name %> · <%= item.volumeMl %> ml · Qty <%= item.quantity %> — <%= formatUah(item.amountUah) %></li>
+      <% } %>
+    </ul>
+    <div class="profile-order__delivery profile__muted caption">
+      <p>Deliver to<br><%= details.recipient %><br><%= details.street %><br><%= details.locality %></p>
+      <p><%= details.deliveryMethod %> · <%= details.deliveryCharge %><br>Estimated arrival: <%= details.estimatedArrival %><br><%= details.maskedPayment %> · <%= details.paymentStatus %><br>Total: <%= formatUah(order.totalUah) %></p>
+    </div>
+    <p class="caption"><%= details.note %></p>
+  <% } %>
+</article>

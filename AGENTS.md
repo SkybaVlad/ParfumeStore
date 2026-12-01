@@ -8,6 +8,7 @@ repo checks; do not replace the stack with React/TypeScript/Tailwind.
 ## Read selectively before work
 - `docs/DECISIONS.md` — owner decisions (highest priority for business behavior).
 - `docs/REQUIREMENTS.md` — functions, roles and scope.
+- `docs/REVIEW_OVERLAY_HANDOFF.md` — authoritative desktop and mobile reference for review overlay work.
 - `docs/DESIGN_IMPLEMENTATION.md` and `design/FIGMA_SOURCE_2026-11-25.md` — Figma frames and tokens.
 - `docs/DATABASE.md`, `docs/NEON_CONNECTION.md` and `database/schema_final_proposal.sql` — proposed **new empty database** and owner-supplied Neon endpoint metadata.
 - `docs/API_CONTRACTS.md` — proposed FastAPI routes/contracts.
@@ -15,6 +16,8 @@ repo checks; do not replace the stack with React/TypeScript/Tailwind.
 - `docs/ROADMAP.md` — approved incremental sequence.
 - `docs/OPEN_ITEMS.md` — remaining decisions; do not invent policies.
 - `codex/START_HERE.md` — first-session prompt.
+- `docs/CHECKOUT_DESKTOP_MOBILE_HANDOFF.md` — authoritative desktop and mobile Checkout visual reference.
+- `docs/PROFILE_DESKTOP_MOBILE_HANDOFF.md` — authoritative desktop and mobile Profile visual reference.
 
 ## Hard invariants
 1. Checkout requires authentication. Backend obtains user ID from authenticated identity.

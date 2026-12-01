@@ -49,6 +49,9 @@ const photo = (slug) => "%BASE_URL%aroma/home/" + slug + ".jpg";
           </div>
           <%- include("button", { label: "Add to Cart", variant: "primary", extraClass: "details-page__cart", disabled: true }) %>
         </div>
+        <% if (devServer) { %>
+          <p data-details-cart-status role="status"></p>
+        <% } %>
       </div>
     </section>
 
@@ -71,11 +74,20 @@ const photo = (slug) => "%BASE_URL%aroma/home/" + slug + ".jpg";
       <div class="details-page__review-header">
         <div>
           <h2 id="customer-reviews">Customer reviews</h2>
-          <p class="details-page__caption">Reviews are unavailable in mock mode.</p>
+          <p class="details-page__caption"<% if (devServer) { %> data-details-reviews-unavailable<% } %>>Reviews are unavailable in mock mode.</p>
+          <% if (devServer) { %>
+            <p class="details-page__caption" id="review-preview-notice" hidden>Development simulation only. Reviews are neither saved nor approved by a server.</p>
+          <% } %>
         </div>
-        <%- include("button", { label: "Write a review", variant: "secondary", extraClass: "details-page__review-action", disabled: true }) %>
+        <%- include("button", { label: "Write a review", variant: "secondary", extraClass: "details-page__review-action" + (devServer ? " review-preview-trigger" : ""), disabled: true }) %>
       </div>
     </section>
+
+    <% if (devServer) { %>
+      <%- include("write-review-overlay", { previewOpen: false, perfumeName: "", fragranceType: "" }) %>
+      <%- include("review-submitted-overlay", { descriptionId: "review-preview-notice" }) %>
+      <script type="module" src="/src/js/pages/details-review-preview.js"></script>
+    <% } %>
 
     <section class="details-page__section details-page__recommendations" aria-labelledby="recommended-perfumes">
       <h2 id="recommended-perfumes">You may also love</h2>

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "AR1048",
+    "date": "9 November 2026",
+    "datetime": "2026-11-09",
+    "status": "Processing",
+    "totalUah": 9780,
+    "items": [
+      {
+        "name": "Golden Reverie",
+        "volumeMl": 50,
+        "quantity": 1,
+        "amountUah": 4890
+      },
+      {
+        "name": "Rose Veil",
+        "volumeMl": 50,
+        "quantity": 1,
+        "amountUah": 4890
+      }
+    ],
+    "details": {
+      "recipient": "Emily Carter",
+      "street": "18 Khreshchatyk Street, Apt 12",
+      "locality": "Kyiv, 01001, Ukraine",
+      "deliveryMethod": "Standard delivery",
+      "deliveryCharge": "Free",
+      "estimatedArrival": "12–13 November",
+      "maskedPayment": "Visa ending 4242",
+      "paymentStatus": "Paid",
+      "note": "Your order is being carefully prepared."
+    }
+  },
+  {
+    "id": "AR1034",
+    "date": "6 November 2026",
+    "datetime": "2026-11-06",
+    "status": "Shipped",
+    "totalUah": 5790,
+    "items": [
+      {
+        "name": "Santal Dusk",
+        "volumeMl": 50
+      }
+    ],
+    "action": "Track Order"
+  },
+  {
+    "id": "AR1021",
+    "date": "12 October 2026",
+    "datetime": "2026-10-12",
+    "status": "Delivered",
+    "totalUah": 4890,
+    "items": [
+      {
+        "name": "Golden Reverie",
+        "volumeMl": 50
+      }
+    ],
+    "action": "View Order"
+  },
+  {
+    "id": "AR1006",
+    "date": "28 September 2026",
+    "datetime": "2026-09-28",
+    "status": "Cancelled",
+    "totalUah": 3950,
+    "items": [
+      {
+        "name": "Citrus Muse",
+        "volumeMl": 50
+      }
+    ],
+    "action": "View Details"
+  }
+]

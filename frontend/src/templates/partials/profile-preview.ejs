@@ -1,0 +1,54 @@
+<%
+const fields = [
+  { id: "profile-first-name", label: "First name", type: "text", autocomplete: "given-name", value: "Emily", required: true },
+  { id: "profile-last-name", label: "Last name", type: "text", autocomplete: "family-name", value: "Carter", required: true },
+  { id: "profile-email", label: "Email address", type: "email", autocomplete: "email", value: "emily.carter@email.com", required: true },
+  { id: "profile-phone", label: "Phone number", type: "tel", autocomplete: "tel", value: "+380 67 123 45 67" },
+];
+%>
+<div class="profile__preview-controls" role="group" aria-label="Development preview controls">
+  <p class="profile__preview-note caption">Development-only preview · Sample data and inactive actions</p>
+  <button type="button" class="button button--secondary" aria-pressed="false" data-profile-order-example-toggle>Example order API response</button>
+</div>
+<p class="profile__greeting">Welcome back, Emily. Your fragrance story continues.</p>
+<div class="profile__layout">
+  <aside class="profile__account" aria-label="Customer overview">
+    <h2 class="profile__customer">Emily Carter</h2>
+    <p class="profile__muted caption">Member since September 2026</p>
+    <div class="profile__account-links">
+      <%- include("button", { label: "Personal Details", variant: "primary", href: "#personal-information", ariaLabel: "Personal Details", ariaCurrent: "location" }) %>
+      <%- include("button", { label: "Order History", variant: "ghost", href: "#order-history", ariaLabel: "Order History" }) %>
+      <%- include("button", { label: "Addresses", variant: "ghost", disabled: true, extraClass: "profile__inactive" }) %>
+    </div>
+    <%- include("button", { label: "Sign Out", variant: "ghost", disabled: true, extraClass: "profile__inactive" }) %>
+  </aside>
+  <div class="profile__content">
+    <section class="profile__personal" aria-labelledby="personal-information">
+      <h2 id="personal-information">Personal Information</h2>
+      <form class="profile__form" aria-describedby="profile-field-note" data-profile-preview-form novalidate>
+        <p class="profile__validation-status" role="status" data-profile-validation-status></p>
+        <template data-profile-error-template>
+          <p class="field-message field-message--error"></p>
+        </template>
+        <div class="profile__fields">
+          <% for (const field of fields) { %>
+            <%- include("form-field", { field }) %>
+          <% } %>
+        </div>
+        <p id="profile-field-note" class="profile__muted caption">We use these details for order updates and delivery.</p>
+        <%- include("button", { label: "Save Changes", variant: "primary", disabled: true, extraClass: "profile__inactive profile__save" }) %>
+      </form>
+    </section>
+    <section class="profile__history" aria-labelledby="order-history">
+      <h2 id="order-history">Order History</h2>
+      <template data-profile-order-example>
+        <% for (const order of profileOrderExamples) { %>
+          <%- include("profile-order-card", { order }) %>
+        <% } %>
+      </template>
+      <% for (const order of orders) { %>
+        <%- include("profile-order-card", { order }) %>
+      <% } %>
+    </section>
+  </div>
+</div>

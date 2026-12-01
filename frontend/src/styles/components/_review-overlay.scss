@@ -1,0 +1,158 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.review-overlay {
+  width: min(328px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: $u-space-2;
+  background: $u-color-bg;
+  color: $u-color-text;
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+
+  &[open]:not(:modal) {
+    position: static;
+  }
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  h2, p {
+    margin: 0;
+  }
+
+  .field > label {
+    color: $color-input-text;
+  }
+
+  &__content {
+    display: grid;
+    gap: $u-space-5;
+    padding: $u-space-5;
+  }
+
+  &__group {
+    display: grid;
+    gap: $u-space-2;
+  }
+
+  &__subtitle, &__caption {
+    color: $u-color-muted;
+  }
+
+  &__caption {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  &__error {
+    color: $color-error;
+  }
+
+  &__ratings {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: $u-space-2;
+  }
+
+  &__rating {
+    position: relative;
+    display: grid;
+    height: 48px;
+    background: $color-surface-alt;
+    color: $u-color-accent;
+    white-space: nowrap;
+  }
+
+  &__rating-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__rating-label {
+    display: grid;
+    place-items: center;
+  }
+
+  &__rating-input:focus-visible + &__rating-label {
+    outline: 2px solid $u-color-text;
+    outline-offset: 2px;
+  }
+
+  &__textarea {
+    width: 100%;
+    height: 144px;
+    padding: $u-space-4;
+    border: 1px solid $u-color-muted;
+    border-radius: $u-space-2;
+    background: $color-surface-alt;
+    color: inherit;
+    font: inherit;
+    resize: none;
+
+    &[aria-invalid="true"] {
+      border-color: $color-error;
+    }
+
+    &::placeholder {
+      color: $u-color-muted;
+      opacity: 1;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: $u-space-3;
+  }
+
+  &__button {
+    width: 100%;
+  }
+
+  @include respond(md) {
+    width: 640px;
+
+    &--submitted {
+      width: 560px;
+    }
+
+    &__content {
+      padding: 40px;
+    }
+
+    &__ratings {
+      grid-template-columns: repeat(5, 80px);
+      gap: $u-space-3;
+    }
+
+    &__rating {
+      height: 40px;
+    }
+
+    &__textarea {
+      height: 120px;
+    }
+
+    &__actions {
+      flex-direction: row;
+      justify-content: flex-end;
+      gap: $u-space-4;
+    }
+
+    &__button {
+      width: 213px;
+    }
+  }
+}

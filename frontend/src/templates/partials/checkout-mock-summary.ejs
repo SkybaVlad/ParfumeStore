@@ -1,0 +1,26 @@
+<section class="checkout-page__panel checkout-page__summary checkout-page__mock-summary"
+         id="checkout-mock-summary" aria-labelledby="checkout-mock-summary-title" hidden>
+  <h2 id="checkout-mock-summary-title">Mock cart summary</h2>
+  <p class="checkout-page__caption" data-checkout-mock-status role="status"></p>
+  <ul class="checkout-page__items" aria-label="Mock cart items" role="list" data-checkout-mock-items hidden></ul>
+  <dl class="checkout-page__totals" data-checkout-mock-totals hidden>
+    <div>
+      <dt>Estimated merchandise subtotal</dt>
+      <dd data-checkout-mock-subtotal></dd>
+    </div>
+  </dl>
+  <template data-checkout-mock-row>
+    <li class="checkout-page__item">
+      <img class="checkout-page__image" width="72" height="80" alt="" hidden>
+      <span class="checkout-page__image checkout-page__image-placeholder" data-image-placeholder>Image unavailable</span>
+      <div class="checkout-page__item-copy">
+        <p data-name></p>
+        <p class="checkout-page__caption" data-variant></p>
+        <p data-unit-price></p>
+        <p class="checkout-page__caption" data-availability></p>
+      </div>
+    </li>
+  </template>
+  <a class="checkout-page__return-to-cart" href="%BASE_URL%src/pages/cart.html#development-cart-preview">Back to Cart</a>
+  <%- include("button", { label: "Place Order", variant: "primary", disabled: true }) %>
+</section>
