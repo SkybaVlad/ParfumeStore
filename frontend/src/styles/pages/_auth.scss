@@ -1,0 +1,66 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+body:has(> .auth-page) {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+}
+
+.auth-page {
+  @include container(420px);
+  display: grid;
+  align-items: center;
+  padding-block: $u-space-5;
+  overflow-wrap: anywhere;
+
+  &__panel, &__form, &__intro, &__fields, &__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__panel, &__form { gap: $u-space-5; }
+  &__fields { gap: $u-space-4; }
+
+  &__intro, &__actions {
+    gap: $u-space-2;
+    text-align: center;
+  }
+
+  h1, p { margin: 0; }
+
+  &__intro p, &__actions p { color: $u-color-muted; }
+
+  &__fields {
+    .field { background: transparent; }
+    .field__input { min-width: 0; }
+    label { font-weight: 500; }
+  }
+
+  &__actions .button { min-height: 50px; }
+
+  &__actions .button--primary:disabled {
+    background: $u-color-text;
+    color: $u-color-bg;
+  }
+
+  &__alternate a {
+    color: $u-color-text;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  &--register &__panel,
+  &--register &__form { gap: $u-space-4; }
+
+  &--register &__fields { gap: $u-space-3; }
+
+  &--register .field-message {
+    gap: $u-space-1;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  &--register &__alternate a { color: $u-color-accent; }
+}

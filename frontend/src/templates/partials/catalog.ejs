@@ -35,7 +35,7 @@ const structuredData = {
 <script type="application/ld+json"><%- JSON.stringify(structuredData).replace(/</g, "\\u003c") %></script>
 <main class="catalog-page container">
   <header class="catalog-page__intro">
-    <h1 data-i18n="navigation.catalog"><%= t("navigation.catalog") %></h1>
+    <h1 data-i18n="catalog.heading"><%= t("catalog.heading") %></h1>
     <p data-i18n="catalog.intro"><%= t("catalog.intro") %></p>
   </header>
 
@@ -73,8 +73,8 @@ const structuredData = {
   </aside>
 
   <section class="catalog-page__results" aria-labelledby="catalog-results-title">
+    <h2 class="catalog-page__results-title" id="catalog-results-title" data-i18n="catalog.results"><%= t("catalog.results") %></h2>
     <div class="catalog-page__toolbar">
-      <h2 id="catalog-results-title" data-i18n="catalog.results"><%= t("catalog.results") %></h2>
       <p data-i18n="catalog.resultCount"><%= t("catalog.resultCount", { count: items.length }) %></p>
       <%- include("dropdown", { dropdown: {
         id: "catalog-sort", name: "sort", label: t("catalog.sort"), labelKey: "catalog.sort",
@@ -106,7 +106,7 @@ const structuredData = {
           : t(priceKey);
       %>
         <%- include("product-card", { product: {
-          id, name, brand, detailsUrl, price, priceKey,
+          id, name, brand, detailsUrl, price, priceKey, showCompare: true,
           volumes: availableVolumes.length
             ? availableVolumes.map((volume) => t("catalog.millilitres", { volume })).join(" · ")
             : t("catalog.volumesUnavailable"),
@@ -115,7 +115,7 @@ const structuredData = {
           imageAlt: t("productCard.imageAlt", { name }),
           imageAltKey: "productCard.imageAlt",
           imageWebpSrcset,
-          imageSizes: "min(1200px, calc(100vw - 32px))",
+          imageSizes: "(min-width: 1280px) 282px, (min-width: 768px) min(588px, calc((100vw - 56px) / 2)), calc(100vw - 32px)",
         } }) %>
       <% } %>
     </div>
@@ -129,7 +129,8 @@ const structuredData = {
         }) %>
       </li>
       <li>
-        <span aria-current="page" data-i18n="catalog.page"><%= t("catalog.page", { page: 1 }) %></span>
+        <span class="catalog-page__page-number" role="group" aria-current="page"
+          aria-label="<%= t("catalog.page", { page: 1 }) %>" data-i18n-aria-label="catalog.page"><span aria-hidden="true">1</span></span>
       </li>
       <li>
         <%- include("button", {

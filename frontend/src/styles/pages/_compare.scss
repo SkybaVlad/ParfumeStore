@@ -1,0 +1,147 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.compare-page {
+  --compare-attribute-width: 20%;
+  --compare-column-gutter: #{$u-space-4};
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $u-space-5;
+  padding-block: $u-space-5 40px;
+  overflow-wrap: anywhere;
+
+  &__intro, &__selection, &__perfume {
+    display: grid;
+    align-content: start;
+    gap: $u-space-2;
+
+    h1, h2, p { margin: 0; }
+  }
+
+  &__intro p, &__selection p, &__summary { color: $u-color-muted; }
+
+  &__overview {
+    @include row(2, var(--compare-column-gutter));
+  }
+
+  &__selection { grid-column: 1 / -1; }
+  &__perfume { grid-column: 1; }
+  &__perfume[data-compare-slot="2"] { grid-column: 2; }
+
+  &__change {
+    justify-self: start;
+    color: $u-color-accent;
+    text-decoration: underline;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 435 / 360;
+    object-fit: cover;
+  }
+
+  &__table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: start;
+
+    // Keep the table name and column headers available to assistive technology.
+    caption, thead {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tbody th {
+      color: $u-color-muted;
+      font-weight: 500;
+    }
+    th, td {
+      padding-inline: 0;
+      text-align: start;
+    }
+    tbody { border-block-end: 1px solid $color-disabled; }
+    tbody tr { border-block-start: 1px solid $color-disabled; }
+    tfoot td { padding-block-start: $u-space-4; }
+  }
+
+  &__details { width: 100%; min-height: 50px; }
+
+  @include respond(md) {
+    padding-block: 40px 56px;
+
+    &__overview {
+      grid-template-columns: var(--compare-attribute-width) repeat(2, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    &__selection { grid-column: 1; }
+
+    &__perfume {
+      grid-column: 2;
+      padding-inline-start: var(--compare-column-gutter);
+
+      &[data-compare-slot="2"] { grid-column: 3; }
+    }
+
+    &__table {
+      th, td { padding-block: $u-space-4; }
+      td:not(:first-child) { padding-inline-start: var(--compare-column-gutter); }
+      tbody tr { height: 65px; }
+    }
+
+    &__attribute-column { width: var(--compare-attribute-width); }
+  }
+
+  @include respond(lg) {
+    --compare-attribute-width: 23.5%;
+    --compare-column-gutter: #{$u-space-5};
+
+    row-gap: 0;
+    padding-block-start: 0;
+
+    &__intro {
+      min-height: 164px;
+      align-content: center;
+    }
+
+    &__overview { min-height: 502px; }
+    &__table tfoot td { padding-block: 40px $u-space-4; }
+  }
+}
+
+// Stack the attribute labels above their product values at narrow widths.
+.compare-page__table {
+  display: block;
+
+  tbody, tfoot { display: block; }
+
+  @include respond(md) {
+    display: table;
+    tbody { display: table-row-group; }
+    tfoot { display: table-footer-group; }
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $u-space-2 var(--compare-column-gutter);
+
+    @include respond(md) { display: table-row; }
+  }
+
+  tbody tr { padding-block: $u-space-3; }
+  tr > th:first-child { grid-column: 1 / -1; }
+
+  tfoot td:first-child {
+    display: none;
+
+    @include respond(md) { display: table-cell; }
+  }
+}

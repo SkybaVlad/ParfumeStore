@@ -1,14 +1,21 @@
-<main class="auth-page">
+<main class="auth-page<%= page === "register" ? " auth-page--register" : "" %>">
   <section class="auth-page__panel" aria-labelledby="<%= page %>-title">
     <div class="auth-page__intro">
       <h1 id="<%= page %>-title" data-i18n="<%= titleKey %>"><%= t(titleKey) %></h1>
-      <p data-i18n="<%= introKey %>"><%= t(introKey) %></p>
+      <% if (typeof introKey !== "undefined") { %>
+        <p data-i18n="<%= introKey %>"><%= t(introKey) %></p>
+      <% } %>
     </div>
 
     <form class="auth-page__form" method="post" aria-labelledby="<%= page %>-title" aria-describedby="<%= page %>-status">
       <div class="auth-page__fields">
         <% for (const field of fields) { %>
-          <%- include("form-field", { field: { ...field, label: t(field.labelKey), required: true } }) %>
+          <%- include("form-field", { field: {
+            ...field,
+            label: t(field.labelKey),
+            placeholder: field.placeholderKey ? t(field.placeholderKey) : field.placeholder,
+            required: true,
+          } }) %>
         <% } %>
       </div>
 

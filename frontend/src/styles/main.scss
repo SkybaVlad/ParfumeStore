@@ -4,6 +4,7 @@
 @use "abstracts/mixins";
 @use "base/reset";
 @use "base/typography";
+@use "themes/aroma";
 @use "layout/grid";
 @use "layout/header";
 @use "layout/footer";
@@ -14,3 +15,9 @@
 @use "pages/home";
 @use "pages/components";
 @use "pages/details";
+@use "pages/catalog";
+@use "pages/compare";
+@use "pages/auth";
+@use "base/utilities";
+@use "base/motion";
+@use "base/print";

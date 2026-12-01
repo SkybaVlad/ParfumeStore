@@ -4,3 +4,7 @@
 @function rem($px, $base: 16) {
   @return math.div($px, $base) * 1rem;
 }
+
+@function tracking($spacing, $font-size) {
+  @return math.div($spacing, $font-size) * 1em;
+}

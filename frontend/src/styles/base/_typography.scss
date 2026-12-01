@@ -1,5 +1,6 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
+@use "../abstracts/functions" as *;
 
 @font-face {
   font-family: Inter;
@@ -18,14 +19,12 @@
 }
 
 h1, h2, h3 {
-  font-family: $font-display;
-  line-height: 1.2;
-  font-weight: 400;
+  @include display-type();
 }
 h1 { font-size: 32px; }
 h2 { font-size: 26px; }
 h3 { font-size: 20px; font-weight: 500; }
-.caption { font-size: 13px; }
+.caption { font-size: rem(13); }
 
 @include respond(md) {
   h1 { font-size: 40px; }

@@ -1,8 +1,26 @@
 // _mixins.scss
-@mixin container($max: 1200px) {
-  width: calc(100% - 32px);
+@use "variables" as *;
+
+@mixin container($max: 1200px, $gutter: $u-space-4) {
+  width: calc(100% - 2 * $gutter);
   max-width: $max;
   margin-inline: auto;
+}
+
+@mixin row($columns: 1, $gutter: $u-space-5) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: $gutter;
+}
+
+@mixin col($span: 1) {
+  grid-column: span $span;
+}
+
+@mixin display-type($weight: 400) {
+  font-family: $font-display;
+  line-height: 1.2;
+  font-weight: $weight;
 }
 
 @mixin flex-center($gap: 8px) {
