@@ -44,16 +44,6 @@
         } }) %>
       </div>
     </section>
-    <section id="lab-rating-demo" hidden>
-      <h2>Lab 4 rating demo</h2>
-      <%- include("dropdown", { dropdown: {
-        id: "lab-rating", name: "lab-rating", label: "Choose a demo rating", disabled: true,
-        extraClass: "component-preview__dropdown",
-        options: [["", "Choose a rating"], ...[1, 2, 3, 4, 5].map((rating) => [rating, rating])],
-      } }) %>
-      <p id="lab-rating-score" aria-live="polite">Loading demo rating…</p>
-      <p id="lab-rating-error" class="field-message field-message--error" aria-live="polite"></p>
-    </section>
     <section>
       <h2>Product cards and prices</h2>
       <div class="component-preview__cards" data-preview-cards>
