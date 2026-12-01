@@ -6,6 +6,29 @@
   min-height: 488px;
   background: $u-color-bg;
 
+  &--with-compare { position: relative; }
+
+  &__compare {
+    position: absolute;
+    inset-block-start: $u-space-3;
+    inset-inline-end: $u-space-3;
+    display: grid;
+    place-items: center;
+    inline-size: 36px;
+    block-size: 36px;
+    padding: 0;
+    border: 1px solid $color-disabled;
+    border-radius: 50%;
+    background: $u-color-bg;
+    color: $u-color-text;
+
+    &[aria-pressed="true"] {
+      border-color: $u-color-text;
+      background: $u-color-text;
+      color: $u-color-bg;
+    }
+  }
+
   &__image { width: 100%; height: 300px; object-fit: cover; }
   &__info { display: grid; gap: 8px; padding: 12px; }
   &__meta {

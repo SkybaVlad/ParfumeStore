@@ -19,6 +19,7 @@
 
   @supports (appearance: base-select) {
     &__select, &__select::picker(select) { appearance: base-select; }
+    &__select { align-items: center; }
     &__select::picker-icon, &__option::checkmark { display: none; }
 
     &__select::picker(select) {
