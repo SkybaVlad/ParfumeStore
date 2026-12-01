@@ -17,16 +17,16 @@
     alternatePage: "signin",
     alternateLinkKey: "auth.signin.submit",
     fields: [
-      { id: "register-name", name: "name", type: "text", autocomplete: "name",
+      { id: "register-name", name: "name", type: "text", autocomplete: "name", maxLength: 120,
         labelKey: "auth.fullName", placeholderKey: "auth.register.namePlaceholder" },
-      { id: "register-email", name: "email", type: "email", autocomplete: "email",
+      { id: "register-email", name: "email", type: "email", autocomplete: "email", maxLength: 254,
         labelKey: "auth.email", placeholderKey: "auth.register.emailPlaceholder" },
       {
-        id: "register-password", type: "password", autocomplete: "new-password",
+        id: "register-password", type: "password", autocomplete: "new-password", minLength: 8, maxLength: 128,
         labelKey: "auth.password", placeholderKey: "auth.register.passwordPlaceholder",
         message: { id: "register-password-help", state: "helper", text: t("auth.register.passwordHelp"), textKey: "auth.register.passwordHelp" },
       },
-      { id: "register-confirm-password", type: "password", autocomplete: "new-password",
+      { id: "register-confirm-password", type: "password", autocomplete: "new-password", maxLength: 128,
         labelKey: "auth.confirmPassword", placeholderKey: "auth.register.confirmPasswordPlaceholder" },
     ],
   }) %>

@@ -41,6 +41,10 @@ function validate(field, index) {
     message = requiredMessages[index];
   } else if (field.validity.typeMismatch) {
     message = "Enter a valid email address.";
+  } else if (field.minLength >= 0 && field.value.length < field.minLength) {
+    message = `Enter at least ${field.minLength} characters.`;
+  } else if (field.maxLength >= 0 && field.value.length > field.maxLength) {
+    message = `Enter no more than ${field.maxLength} characters.`;
   } else if (field === confirmPassword && field.value !== password.value) {
     message = "Passwords do not match.";
   }
