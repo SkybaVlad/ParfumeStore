@@ -12,17 +12,17 @@ npm ci
 npm run dev:vite
 ```
 
-The storefront runs at http://localhost:5173 and json-server at
-http://localhost:5174. See the [mock API documentation](./api/API_MAP.md).
+The storefront runs at http://localhost:5173. Lab 4 requires the local
+json-server at http://localhost:5174 for product data and registration.
+`dev:vite` starts both processes using `api/db.json` and the catalog middleware.
 
 ## Public API settings
 
 Mock mode is the default and uses `http://localhost:5174`. For a local
 override, copy `.env.example` to `.env.local` and set `VITE_API_MODE`
 (`mock` or `fastapi`) and `VITE_API_BASE_URL`, then restart Vite or
-rebuild for preview. FastAPI mode uses the current origin when no URL is
-set. The `ItemService` scaffold receives the HTTP client and API mode
-for future catalog calls.
+rebuild for preview. Use `mock` for the Lab 4 flows. FastAPI mode uses the
+current origin when no URL is set.
 
 Vite includes these public settings in the browser bundle. Keep passwords,
 database URLs, and other private settings in the backend environment.
@@ -49,7 +49,6 @@ Golden Reverie journey at 360px and 1440px.
 ## Production build
 
 ```sh
-npm run lint
 npm run build:vite
 npm run preview:vite
 ```
@@ -63,7 +62,7 @@ Preview runs at http://localhost:4173. To run the Lab 4 mock API alongside
 preview, start json-server in a second terminal from this directory.
 
 ```sh
-npx json-server --watch api/db.json --routes api/routes.json --port 5174
+npx json-server --watch api/db.json --routes api/routes.json --middlewares api/catalog.cjs --port 5174
 ```
 
 ---
@@ -130,10 +129,26 @@ Run `npm run lint` and `npm run build:vite` before submission. Use
 Pages preview. A published URL has yet to be verified.
 
 ## LAB 4 – JS + API (json-server)
-- axios-based API client, list + filters + search + sort.
-- Pagination (buttons or infinite scroll).
-- Form with validation; localStorage cache.
-- (+) Optional: hash-router; debounce search; optimistic UI for likes.
+
+- **Home** loads featured perfumes from the mock API and links to product details.
+- **Catalog** uses Axios, `ItemService`, `ListView`, and `Paginator` for debounced
+  search, brand/volume/price filters, price sorting, and 12-item pages. It restores
+  search and navigation state from the URL with `#/list` and `#/item/<id>` routes.
+  Catalog responses are cached in memory for 30 seconds.
+- **Compare** stores up to two distinct selections in localStorage and fetches
+  their data for a side-by-side comparison.
+- **Registration** validates required fields, email format, field lengths, and
+  password confirmation. It posts only the name and email to
+  `/registration_requests` in json-server.
+- **Sign In** validates required fields and email format and displays an
+  unavailable message on valid submission.
+
+Home, Catalog, and Compare show loading, empty, and error states with a retry
+action on API failure.
+
+**Live preview for submission** · [Add runnable preview URL here]
+
+The preview needs a mock API reachable from the browser.
 
 ---
 
