@@ -39,10 +39,28 @@ body:has(> .auth-page) {
 
   &__actions .button { min-height: 50px; }
 
+  &__actions .button--primary:disabled {
+    background: $u-color-text;
+    color: $u-color-bg;
+  }
+
   &__alternate a {
     color: $u-color-text;
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 0.18em;
   }
+
+  &--register &__panel,
+  &--register &__form { gap: $u-space-4; }
+
+  &--register &__fields { gap: $u-space-3; }
+
+  &--register .field-message {
+    gap: $u-space-1;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  &--register &__alternate a { color: $u-color-accent; }
 }
