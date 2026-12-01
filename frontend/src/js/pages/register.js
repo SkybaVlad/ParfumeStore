@@ -1,5 +1,10 @@
+import messages from "../../i18n/en.json";
+import { RegistrationService } from "../services/registration-service.js";
+
 const form = document.querySelector(".auth-page--register .auth-page__form");
-const { name: fullName, email, password, confirmPassword } = form.elements;
+const { name: fullName, email } = form.elements;
+const password = document.getElementById("register-password");
+const confirmPassword = document.getElementById("register-confirm-password");
 const fields = [fullName, email, password, confirmPassword];
 const requiredMessages = [
   "Enter your full name.",
@@ -8,7 +13,9 @@ const requiredMessages = [
   "Re-enter your password.",
 ];
 const status = document.getElementById("register-status");
-const unavailableMessage = status.textContent;
+const submitButton = form.querySelector('button[type="submit"]');
+const registration = new RegistrationService();
+let saving = false;
 
 fullName.pattern = ".*\\S.*";
 status.textContent = "";
@@ -53,8 +60,15 @@ function validate(field, index) {
 }
 
 fields.forEach((field, index) => {
-  field.addEventListener("blur", () => validate(field, index));
+  field.addEventListener("blur", () => {
+    if (!saving) {
+      validate(field, index);
+    }
+  });
   field.addEventListener("input", () => {
+    if (saving) {
+      return;
+    }
     status.textContent = "";
     if (field.hasAttribute("aria-invalid")) {
       validate(field, index);
@@ -65,8 +79,19 @@ fields.forEach((field, index) => {
   });
 });
 
-form.addEventListener("submit", (event) => {
+function setSaving(pending) {
+  saving = pending;
+  submitButton.disabled = pending;
+  for (const field of fields) {
+    field.readOnly = pending;
+  }
+}
+
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (saving) {
+    return;
+  }
   const results = fields.map(validate);
   const firstInvalid = results.indexOf(false);
   if (firstInvalid !== -1) {
@@ -74,9 +99,19 @@ form.addEventListener("submit", (event) => {
     fields[firstInvalid].focus();
     return;
   }
-  status.textContent = unavailableMessage;
+  setSaving(true);
+  status.textContent = messages["auth.register.saving"];
+  try {
+    await registration.saveRequest(fullName.value.trim(), email.value);
+    form.reset();
+    status.textContent = messages["auth.register.saved"];
+  } catch {
+    status.textContent = messages["auth.register.saveError"];
+  } finally {
+    setSaving(false);
+  }
 });
 
 // Use native validity states with inline feedback in place of browser popups.
 form.noValidate = true;
-form.querySelector('button[type="submit"]').disabled = false;
+submitButton.disabled = false;

@@ -10,6 +10,7 @@
   gap: $u-space-5;
   padding-block: $u-space-5 40px;
   overflow-wrap: anywhere;
+  & [hidden] { display: none; }
 
   &__intro, &__selection, &__perfume {
     display: grid;

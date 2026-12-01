@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev:vite": "concurrently \"vite\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
+    "dev:vite": "concurrently \"vite\" \"json-server --watch api/db.json --routes api/routes.json --middlewares api/catalog.cjs --port 5174\"",
     "build:vite": "eslint . && vite build",
     "preview:vite": "vite preview",
     "lint": "eslint ."
