@@ -1,0 +1,38 @@
+<% const summaryId = changedPreview ? "checkout-changed-quote" : "checkout-quote-summary"; %>
+<section class="checkout-page__panel checkout-page__summary checkout-page__quote-summary"
+         id="<%= summaryId %>" aria-labelledby="<%= summaryId %>-title" hidden>
+  <h2 id="<%= summaryId %>-title"<% if (changedPreview) { %> tabindex="-1" aria-describedby="checkout-change-notice"<% } %>><%= changedPreview ? "Example QUOTE_CHANGED" : "Example server quote" %></h2>
+  <% if (changedPreview) { %>
+    <p class="checkout-page__caption" id="checkout-change-notice">Development fixture only. Prices or discounts changed. Review the updated total before acknowledging it. This demo places no order and reserves no stock.</p>
+    <dl class="checkout-page__totals" data-checkout-change-amounts hidden>
+      <div><dt>Previously reviewed total</dt><dd data-checkout-previous-total></dd></div>
+      <div><dt>Updated total</dt><dd data-checkout-updated-total></dd></div>
+    </dl>
+  <% } else { %>
+    <p class="checkout-page__caption">Development fixture only. This quote uses sample data.</p>
+  <% } %>
+  <p class="checkout-page__caption" data-checkout-quote-status role="status" hidden></p>
+  <ul class="checkout-page__items" aria-label="Quoted items" role="list" data-checkout-quote-items hidden></ul>
+  <dl class="checkout-page__totals" data-checkout-quote-totals hidden></dl>
+  <template data-checkout-quote-item>
+    <li class="checkout-page__item">
+      <img class="checkout-page__image" width="72" height="80" alt="" hidden>
+      <span class="checkout-page__image checkout-page__image-placeholder">Image unavailable</span>
+      <div class="checkout-page__item-copy">
+        <p data-name></p>
+        <p class="checkout-page__caption" data-variant></p>
+        <p data-unit-price></p>
+        <p data-line-subtotal></p>
+        <p class="checkout-page__caption" data-availability></p>
+      </div>
+    </li>
+  </template>
+  <% if (changedPreview) { %>
+    <label class="checkout-page__quote-acknowledgement">
+      <input type="checkbox" data-checkout-quote-ack disabled>
+      <span>I understand the updated total</span>
+    </label>
+    <p class="checkout-page__caption" data-checkout-ack-status role="status" aria-atomic="true"></p>
+  <% } %>
+  <%- include("button", { label: "Place Order", variant: "primary", disabled: true }) %>
+</section>

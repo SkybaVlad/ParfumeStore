@@ -17,6 +17,7 @@ repo checks; do not replace the stack with React/TypeScript/Tailwind.
 - `docs/OPEN_ITEMS.md` — remaining decisions; do not invent policies.
 - `codex/START_HERE.md` — first-session prompt.
 - `docs/CHECKOUT_DESKTOP_MOBILE_HANDOFF.md` — authoritative desktop and mobile Checkout visual reference.
+- `docs/PROFILE_DESKTOP_MOBILE_HANDOFF.md` — authoritative desktop and mobile Profile visual reference.
 
 ## Hard invariants
 1. Checkout requires authentication. Backend obtains user ID from authenticated identity.

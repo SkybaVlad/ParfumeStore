@@ -21,6 +21,13 @@ function validatedLines(lines) {
 
 // Temporary storage for the development demonstration only.
 // Authentication and production cart persistence belong to FastAPI.
+class MockCartReadError extends Error {
+  constructor(reason, cause) {
+    super(reason === "access" ? "Could not access mock cart storage." : "Invalid saved mock cart.", { cause });
+    this.reason = reason;
+  }
+}
+
 export class MockCartStorage {
   // Null means no usable snapshot. An empty array represents a saved empty cart.
   load({ strict = false } = {}) {
@@ -28,12 +35,21 @@ export class MockCartStorage {
       return null;
     }
 
+    let raw;
     try {
-      const raw = globalThis.sessionStorage.getItem(STORAGE_KEY);
+      raw = globalThis.sessionStorage.getItem(STORAGE_KEY);
+    } catch (error) {
+      if (strict) {
+        throw new MockCartReadError("access", error);
+      }
+      return null;
+    }
+
+    try {
       return raw === null ? null : validatedLines(JSON.parse(raw));
     } catch (error) {
       if (strict) {
-        throw error;
+        throw new MockCartReadError("invalid", error);
       }
       return null;
     }

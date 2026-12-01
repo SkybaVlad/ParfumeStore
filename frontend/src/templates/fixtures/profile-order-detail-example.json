@@ -1,0 +1,41 @@
+{
+  "order_id": "9007199254741094",
+  "placed_at": "2026-11-09T22:30:00Z",
+  "order_status": "processing",
+  "currency": "UAH",
+  "items": [
+    {
+      "product_name_at_purchase": "Golden Reverie",
+      "volume_ml_at_purchase": 50,
+      "quantity": 2,
+      "unit_price_at_purchase": "4500.00",
+      "line_subtotal": "9000.00"
+    }
+  ],
+  "totals": {
+    "subtotal": "9000.00",
+    "discount_amount": "900.00",
+    "total_order_price": "8100.00"
+  },
+  "recipient": {
+    "receiver_full_name": "Sample Order Recipient"
+  },
+  "delivery": {
+    "delivery_address": "18 Example Street, Apt 12, Kyiv, 01001, Ukraine",
+    "delivery_company": "Example Carrier",
+    "delivery_method": "Standard delivery",
+    "requested_delivery_date": "2026-11-12"
+  },
+  "payment": {
+    "payment_method": "pay_on_delivery",
+    "payment_status": "unpaid"
+  },
+  "discounts": [
+    {
+      "strategy_at_purchase": "vip_customer",
+      "percent_at_purchase": "10.00",
+      "calculation_base": "9000.00",
+      "applied_amount": "900.00"
+    }
+  ]
+}

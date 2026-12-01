@@ -1,0 +1,188 @@
+@use "../abstracts/variables" as *;
+
+.profile {
+  width: min(1200px, 100% - 32px);
+  margin-inline: auto;
+  padding-block: 24px 40px;
+  overflow-wrap: anywhere;
+
+  :where(h1, h2, h3, h4, p, ul) { margin: 0; }
+
+  &__preview-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+  }
+
+  &__preview-note {
+    color: $u-color-muted;
+    margin-block: 4px 0;
+  }
+
+  &__greeting,
+  &__unavailable {
+    margin-block-start: 12px;
+    color: $u-color-muted;
+  }
+
+  &__layout {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+    margin-block-start: 24px;
+  }
+
+  &__account,
+  &__personal {
+    display: grid;
+    gap: 20px;
+    padding: 24px 16px;
+    background: $color-surface-alt;
+  }
+
+  &__account { gap: 12px; }
+  &__account-links { display: none; }
+  &__customer { font-size: 20px; font-weight: 500; }
+  &__muted { color: $u-color-muted; }
+
+  &__content,
+  &__form,
+  &__fields,
+  &__history {
+    display: grid;
+    min-width: 0;
+  }
+
+  &__content { gap: 32px; }
+  &__form,
+  &__history { gap: 20px; }
+  &__fields { gap: 16px; }
+
+  &__validation-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__inactive.button:disabled {
+    color: $u-color-text;
+
+    &.button--primary {
+      color: $u-color-bg;
+      background: $u-color-text;
+    }
+
+    &.button--secondary { border-color: $u-color-text; }
+  }
+}
+
+.profile-order {
+  display: grid;
+  gap: 16px;
+  padding: 24px 16px;
+  background: $color-surface-alt;
+
+  &__header,
+  &__summary,
+  &__delivery {
+    display: grid;
+    align-items: start;
+  }
+
+  &__header { gap: 12px; }
+  &__summary { gap: 8px; }
+  &__delivery { gap: 24px; }
+
+  &__title {
+    font: inherit;
+  }
+
+  &__status {
+    width: 130px;
+    max-width: 100%;
+    padding: 8px;
+    background: $u-color-bg;
+
+    &--processing { color: $u-color-accent; }
+    &--cancelled { color: $color-error; }
+  }
+
+  &__details-title {
+    font: 500 20px / 1.2 $font-display;
+  }
+
+  &__details:not([hidden]) {
+    display: grid;
+    gap: 16px;
+  }
+
+  &__details h5,
+  &__totals,
+  &__totals dd { margin: 0; }
+
+  &__totals > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+  }
+
+  &__items {
+    padding: 0;
+    list-style: none;
+  }
+}
+
+@media (width < 768px) {
+  .profile__fields > :nth-child(3) { margin-block-start: 4px; }
+  .profile-order__action { min-height: 50px; }
+}
+
+@media (min-width: 768px) {
+  .profile {
+    padding-block: 40px 64px;
+
+    &__layout { margin-block-start: 32px; }
+
+    &__account,
+    &__personal { padding: 24px; }
+
+    &__customer { font-size: 22px; }
+    &__save { width: 213px; }
+
+    &__fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 24px;
+    }
+  }
+
+  .profile-order {
+    padding: 24px;
+
+    &__header,
+    &__summary {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 24px;
+    }
+    &__delivery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    &__details-title { font-size: 22px; }
+    &__action { width: 180px; }
+  }
+}
+
+@media (min-width: 1024px) {
+  .profile {
+    &__layout {
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 48px;
+    }
+
+    &__account-links {
+      display: grid;
+      gap: 12px;
+    }
+  }
+}

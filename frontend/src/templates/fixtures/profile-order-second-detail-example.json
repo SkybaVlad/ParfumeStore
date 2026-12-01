@@ -1,0 +1,34 @@
+{
+  "order_id": "9007199254741093",
+  "placed_at": "2026-11-08T09:15:00Z",
+  "order_status": "delivered",
+  "currency": "UAH",
+  "items": [
+    {
+      "product_name_at_purchase": "Santal Dusk",
+      "volume_ml_at_purchase": 50,
+      "quantity": 1,
+      "unit_price_at_purchase": "5790.00",
+      "line_subtotal": "5790.00"
+    }
+  ],
+  "totals": {
+    "subtotal": "5790.00",
+    "discount_amount": "0.00",
+    "total_order_price": "5790.00"
+  },
+  "recipient": {
+    "receiver_full_name": "Second Example Recipient"
+  },
+  "delivery": {
+    "delivery_address": "24 Example Avenue, Kyiv, 01002, Ukraine",
+    "delivery_company": "Example Carrier",
+    "delivery_method": "Standard delivery",
+    "requested_delivery_date": "2026-11-09"
+  },
+  "payment": {
+    "payment_method": "pay_on_delivery",
+    "payment_status": "paid_on_receipt"
+  },
+  "discounts": []
+}

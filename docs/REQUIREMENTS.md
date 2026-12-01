@@ -52,13 +52,23 @@ The current Write a Review → Review Submitted interaction is a clearly labeled
 
 ### Checkout / order
 - `FR-ORD-01`: unauthenticated checkout sends to sign-in/register then resumes intended flow.
-- `FR-ORD-02`: backend validates variants, quantities, availability, current prices, delivery inputs.
-- `FR-ORD-03`: lock variant inventory in a database transaction, reject insufficient stock atomically.
+- `FR-ORD-02`: backend validates variants, quantities, availability, current prices, delivery inputs, and applicable discounts.
+- `FR-ORD-03`: lock variant inventory and revalidate stock, current prices, and discounts in the order creation transaction. Reject insufficient stock atomically.
 - `FR-ORD-04`: return structured 409 with `OUT_OF_STOCK`, product/variant identifier and user-friendly message.
 - `FR-ORD-05`: no guest, no card fields; payment method fixed to pay-on-delivery; no delivery-price arithmetic.
 - `FR-ORD-06`: persist item price/name/volume snapshots, two discount snapshots and order status history.
 - `FR-ORD-07`: customer can cancel own processing order; stock restored once, with race-safe status check.
 - `FR-ORD-08`: stale/retried order creation should not double-purchase (optional client request ID).
+- `FR-ORD-09`: authenticated checkout obtains a read-only quote for the account cart before Place Order. The quote reserves no stock and guarantees no future price. Empty or blocked carts show their blocking reasons and prevent ordering.
+- `FR-ORD-10`: submit the explicitly reviewed quote revision. If the server returns `409 QUOTE_CHANGED`, show the refreshed quote and changed amounts. Require a separate explicit customer confirmation before retrying with the refreshed revision. The rejected attempt creates no order.
+- `FR-ORD-11`: render the same server-provided quote amounts and discount breakdown on desktop and mobile. Static Figma example amounts serve only as visual references.
+
+### Production Order History (DEC-18)
+- `FR-HIST-01`: require authentication and scope storefront order reads to the caller's own account.
+- `FR-HIST-02`: show purchase-time item snapshots and authoritative saved order amounts. Later edits to Profile, products, addresses, prices, or discounts must leave historical recipient, shipping, payment, and monetary data unchanged.
+- `FR-HIST-03`: list orders newest first by placement time and descending order ID, with cursor pagination. Use the existing order ID as the customer-visible reference and show order dates in `Europe/Kyiv`.
+- `FR-HIST-04`: start with every production card collapsed. View Order and View Details open accessible, keyboard-operable read-only details inline in the selected card and expose the expanded state to assistive technology. At most one card is expanded.
+- `FR-HIST-05`: show saved pay-on-delivery information. Track Order remains unavailable until a real source and destination exist. The four AR-prefixed development fixtures, including the initially open first card, remain visual reference data only.
 
 ### Discounts
 - `FR-DISC-01`: config has exactly VIP and large-order policies; initial rates 10%, 5%, threshold 15000 UAH.

@@ -24,6 +24,14 @@
     color: $u-color-muted;
   }
 
+  &__validation-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
   &__hint {
     color: $u-color-text;
   }
@@ -73,6 +81,57 @@
   &__summary {
     gap: 20px;
     padding-block: 24px;
+  }
+
+  &__summary[hidden],
+  &__summary [hidden] {
+    display: none;
+  }
+
+  &__summary-switches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $u-space-2;
+  }
+
+  &__summary-switch {
+    justify-self: start;
+    padding: 4px 8px;
+    border: 1px solid currentcolor;
+    border-radius: 8px;
+    background: $u-color-bg;
+    color: $u-color-text;
+
+    &[aria-pressed="true"] {
+      background: $u-color-text;
+      color: $u-color-bg;
+    }
+  }
+
+  &__mock-summary, &__quote-summary {
+    overflow-wrap: anywhere;
+
+    dd {
+      text-align: end;
+    }
+  }
+
+  &__quote-acknowledgement {
+    display: flex;
+    align-items: baseline;
+    gap: $u-space-2;
+  }
+
+  &__return-to-cart {
+    justify-self: start;
+    text-decoration: underline;
+  }
+
+  &__image-placeholder {
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    text-align: center;
   }
 
   &__items {

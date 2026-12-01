@@ -18,6 +18,8 @@
 | DEC-14 | Navigation | Admin can switch from Admin Panel to regular Store and back, under same account. |
 | DEC-15 | Stack | Team-operated PostgreSQL and FastAPI backend; HTML/SCSS/vanilla JS existing frontend conventions. |
 | DEC-16 | Design | Updated Figma handoff includes desktop/mobile admin Products, Orders, Discounts and Reports screens. |
+| DEC-17 | Checkout quote | Authenticated read-only quote, followed by explicit reconfirmation if payable amounts change. |
+| DEC-18 | Order History | Authenticated historical reads, cursor pagination, and accessible inline details. |
 
 ## Production review access (DEC-06)
 
@@ -34,6 +36,20 @@ The current Write a Review → Review Submitted interaction remains a clearly la
 Production Add to Cart requires an authenticated customer. Guests may browse perfumes, select variants, and adjust the displayed quantity on Product Details. A guest attempting Add to Cart is directed to Sign In with a validated same-origin return destination restricted to Product Details. After sign-in, the customer must explicitly confirm Add to Cart before any cart write.
 
 FastAPI authenticates every production cart endpoint and derives ownership from the current account. PostgreSQL persists the account cart. Guests cannot access account carts. Production has no guest cart, localStorage fallback, or post-login guest-cart merging. The development-only mock cart stays isolated from production. Checkout requires authentication and payment remains pay on delivery.
+
+## Checkout quote and reconfirmation (DEC-17)
+
+- Authenticated `GET /api/checkout/quote` returns current checkout amounts for the account cart with an ISO 8601 `quoted_at` timestamp and an opaque `quote_revision`. The quote is read-only, reserves no stock, and guarantees no future prices.
+- Empty and blocked carts return HTTP 200 with a structured state and `final_total: null`. Only a ready quote can be submitted for order placement.
+- Customers explicitly review the quote before submitting its revision to `POST /api/orders`. If authoritative payable amounts change, return HTTP `409 QUOTE_CHANGED` with a refreshed quote and create no order. Show the changed amounts and require a separate explicit confirmation before retrying with the refreshed revision.
+- Order creation revalidates stock, prices, and discounts transactionally. Payment remains due upon receipt, and delivery fees stay out of scope. Desktop and mobile use the same authoritative amounts.
+
+## Production Order History (DEC-18)
+
+- Customers read their own historical orders through the authenticated list and detail routes. Use the existing `customer_order.order_id` as the customer-visible reference without an AR prefix. Read from saved order, item, and discount snapshots.
+- Sort by `placed_at DESC, order_id DESC`. The list uses opaque, account-bound cursor pagination with a default limit of 20 and a maximum of 100. Serialize timestamps as ISO 8601 UTC and display storefront order dates in `Europe/Kyiv`.
+- Production cards start collapsed. View Order and View Details open accessible, read-only details inline in the selected card, with at most one card expanded. Track Order remains unavailable until an actual tracking source and destination exist.
+- The development-only Figma preview retains all four AR-prefixed reference orders and the initially expanded first card. Its reference payment and delivery content stays within the fixture. Production uses saved pay-on-delivery data.
 
 ## Calculation contract (implementation convention, clearly specified)
 1. `subtotal = sum(unit_price * quantity)` of items before discounts (UAH, 2-decimal money).

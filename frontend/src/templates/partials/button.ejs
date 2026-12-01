@@ -3,7 +3,7 @@ const classes = ["button", "button--" + variant, typeof extraClass === "undefine
   .filter(Boolean).join(" ");
 %>
 <% if (typeof href !== "undefined") { %>
-  <a class="<%= classes %>" href="<%= href %>" aria-label="<%= ariaLabel %>"><%= label %></a>
+  <a class="<%= classes %>" href="<%= href %>" aria-label="<%= ariaLabel %>"<% if (typeof ariaCurrent !== "undefined") { %> aria-current="<%= ariaCurrent %>"<% } %>><%= label %></a>
 <% } else { %>
   <button type="button" class="<%= classes %>"<% if (typeof ariaLabel !== "undefined") { %> aria-label="<%= ariaLabel %>"<% } %><% if (disabled) { %> disabled<% } %>><%= label %></button>
 <% } %>

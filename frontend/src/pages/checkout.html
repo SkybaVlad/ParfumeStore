@@ -16,10 +16,19 @@
       </nav>
       <% if (devServer) { %>
         <p class="checkout-page__caption">Development preview only. Sample customer information and Figma reference prices.</p>
+        <div class="checkout-page__summary-switches" role="group" aria-label="Development summary preview">
+          <button class="checkout-page__summary-switch" type="button" aria-pressed="false"
+                  aria-controls="checkout-mock-summary" data-checkout-summary-switch hidden>Mock cart summary</button>
+          <button class="checkout-page__summary-switch" type="button" aria-pressed="false"
+                  aria-controls="checkout-quote-summary" data-checkout-quote-switch>Example server quote</button>
+          <button class="checkout-page__summary-switch" type="button" aria-pressed="false"
+                  aria-controls="checkout-changed-quote" data-checkout-change-switch>Example QUOTE_CHANGED</button>
+        </div>
       <% } %>
     </div>
     <% if (devServer) { %>
       <%- include("checkout-preview") %>
+      <script type="module" src="/src/js/pages/checkout-preview.js"></script>
     <% } else { %>
       <p>Checkout is currently unavailable.</p>
     <% } %>

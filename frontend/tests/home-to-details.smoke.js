@@ -10,7 +10,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath, URL } from "node:url";
 import jsonServer from "json-server";
 import { build, createServer, preview } from "vite";
-import config from "../vite.config.js";
+import config, { readProfileOrderDetail } from "../vite.config.js";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), "utf8"));
@@ -697,7 +697,7 @@ async function verifyCheckoutPreview({ send, evaluate, events }, url, width, blo
       contact: bounds(panel("contact")),
       payment: bounds(panel("payment")),
       summary: bounds(".checkout-page__summary"),
-      headings: [...doc.querySelectorAll(".checkout-page h2")].map((heading) => heading.textContent),
+      headings: [...doc.querySelectorAll(".checkout-page h2")].filter((heading) => heading.checkVisibility()).map((heading) => heading.textContent),
       fields: [...doc.querySelectorAll(".checkout-page .field__input")].map((input) => [input.id, input.value]),
       nameRow: [bounds("#checkout-first-name"), bounds("#checkout-last-name")],
       postcode: [
@@ -767,6 +767,49 @@ async function verifyCheckoutPreview({ send, evaluate, events }, url, width, blo
     (new URL(params.request.url).pathname.startsWith("/api/") || params.request.method === "POST")), []);
 }
 
+async function verifyCheckoutMethodAccessibility({ send, evaluate }, width) {
+  const { nodes } = await send("Accessibility.getFullAXTree");
+  const byId = new Map(nodes.map((node) => [node.nodeId, node]));
+  const descendants = (node) => [node, ...(node.childIds ?? []).flatMap((id) => descendants(byId.get(id)))];
+
+  for (const [sectionName, groupName, method, qualifier] of [
+    ["3. Delivery method", "Selected delivery method", "Simple delivery", width === 1440 ? "Complimentary" : "Free"],
+    ["4. Payment method", "Selected payment method", "Pay on delivery", null],
+  ]) {
+    const region = nodes.find(({ role, name }) => role?.value === "region" && name?.value === sectionName);
+    assert(region, sectionName);
+    const group = descendants(region).find(({ role, name }) => role?.value === "group" && name?.value === groupName);
+    assert(group, groupName);
+    const children = descendants(group).filter((node) => !node.ignored);
+    const text = children.filter(({ role }) => role?.value === "StaticText").map(({ name }) => name.value).join(" ");
+    assert(text.includes(method), text);
+    if (qualifier) {
+      assert(text.includes(qualifier), text);
+      assert(!text.includes(width === 1440 ? "Free" : "Complimentary"), text);
+    }
+    assert(!text.includes("?"), text);
+    assert(children.every(({ properties }) =>
+      !properties?.some(({ name, value }) => name === "focusable" && value.value)));
+  }
+
+  if (width === 360) {
+    await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+    try {
+      await evaluate(() => globalThis.document.getElementById("checkout-country").focus());
+      for (const type of ["keyDown", "keyUp"]) {
+        await send("Input.dispatchKeyEvent", { type, key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+      }
+      assert(await evaluate(() => {
+        const doc = globalThis.document;
+        const active = doc.activeElement;
+        return active.id !== "checkout-country" && active.closest(".checkout-page__panels") === null;
+      }), "Tab must leave the field panels after Country");
+    } finally {
+      await send("Emulation.setFocusEmulationEnabled", { enabled: false });
+    }
+  }
+}
+
 async function verifyCheckoutEditing({ send, evaluate, events }, url) {
   const resize = (width) => send("Emulation.setDeviceMetricsOverride", {
     width, height: 900, deviceScaleFactor: 1, mobile: false,
@@ -786,12 +829,12 @@ async function verifyCheckoutEditing({ send, evaluate, events }, url) {
     ["apartment", "text", "shipping address-line2", "Apartment 7"],
     ["city", "text", "shipping address-level2", "Lviv"],
     ["postcode", "text", "shipping postal-code", "79000"],
-    ["country", "text", "shipping country-name", "Ukraine"],
+    ["country", "text", "shipping country-name", "Poland"],
   ];
   const state = () => evaluate(() => {
     const doc = globalThis.document;
     return {
-      values: [...doc.querySelectorAll(".checkout-page input")].map((input) => input.value),
+      values: [...doc.querySelectorAll(".checkout-page__panels input")].map((input) => input.value),
       disabled: doc.querySelector(".checkout-page__summary button").disabled,
       overflow: doc.documentElement.scrollWidth > globalThis.innerWidth,
     };
@@ -804,8 +847,13 @@ async function verifyCheckoutEditing({ send, evaluate, events }, url) {
   assert.deepEqual(await evaluate(() => {
     const doc = globalThis.document;
     const postcode = doc.getElementById("checkout-postcode");
-    return [postcode.value, postcode.getAttribute("aria-invalid"), doc.getElementById("checkout-apartment").required];
-  }), ["", "true", false]);
+    const apartment = doc.getElementById("checkout-apartment");
+    return [postcode.value, postcode.validity.valueMissing, postcode.getAttribute("aria-invalid"), apartment.required];
+  }), ["", true, "true", false]);
+
+  await send("Browser.grantPermissions", {
+    origin: new URL(url).origin, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"],
+  });
 
   const edited = [];
   for (const [index, [id, type, autocomplete, value]] of fields.entries()) {
@@ -821,15 +869,12 @@ async function verifyCheckoutEditing({ send, evaluate, events }, url) {
     await press("Backspace", "Backspace", 8);
     assert.equal((await state()).values[index], "");
 
-    // A synthetic paste tests event handling without writing to the system clipboard.
-    assert.equal(await evaluate((value) => {
-      const clipboardData = new globalThis.DataTransfer();
-      clipboardData.setData("text/plain", value);
-      return globalThis.document.activeElement.dispatchEvent(new globalThis.ClipboardEvent("paste", {
-        clipboardData, bubbles: true, cancelable: true,
-      }));
-    }, value), true);
-    await send("Input.insertText", { text: value });
+    await evaluate((value) => globalThis.navigator.clipboard.writeText(value), value);
+    await send("Input.dispatchKeyEvent", {
+      type: "rawKeyDown", key: "v", code: "KeyV", windowsVirtualKeyCode: 86, commands: ["Paste"],
+    });
+    await send("Input.dispatchKeyEvent", { type: "keyUp", key: "v", code: "KeyV", windowsVirtualKeyCode: 86 });
+    await until(async () => (await state()).values[index] === value, "clipboard paste into " + id);
     const current = await state();
     assert.equal(current.values[index], value);
     assert.equal(current.disabled, true);
@@ -849,6 +894,920 @@ async function verifyCheckoutEditing({ send, evaluate, events }, url) {
     (new URL(params.request.url).pathname.startsWith("/api/") || params.request.method === "POST")), []);
 }
 
+async function verifyCheckoutValidation({ send, evaluate, events }, url) {
+  await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 900, deviceScaleFactor: 1, mobile: false });
+  events.length = 0;
+  assert.equal((await send("Page.navigate", { url })).errorText, undefined);
+  await until(() => evaluate((url) => globalThis.location.href === url &&
+    globalThis.document.readyState === "complete", url), "the Checkout validation preview");
+
+  const edit = (name, value) => evaluate((name, value) => {
+    const input = globalThis.document.getElementById("checkout-" + name);
+    input.focus();
+    input.value = value;
+    input.dispatchEvent(new globalThis.Event("input", { bubbles: true }));
+  }, name, value);
+  const blur = () => evaluate(() => globalThis.document.querySelector(".checkout-page__caption a").focus());
+  const error = (name) => evaluate((name) => {
+    const doc = globalThis.document;
+    const input = doc.getElementById("checkout-" + name);
+    const id = input.getAttribute("aria-describedby");
+    const message = doc.getElementById(input.id + "-error");
+    return [input.getAttribute("aria-invalid"), id, message?.textContent.trim() ?? null];
+  }, name);
+  const noError = [null, null, null];
+  const requiredError = (name) => ["true", "checkout-" + name + "-error", "Required"];
+
+  assert.deepEqual(await error("postcode"), requiredError("postcode"));
+  await edit("postcode", " 79000 ");
+  assert.deepEqual(await error("postcode"), noError);
+  await edit("postcode", "");
+  assert.deepEqual(await error("postcode"), requiredError("postcode"));
+  await edit("postcode", "79000");
+  await edit("postcode", "   ");
+  assert.deepEqual(await error("postcode"), requiredError("postcode"));
+
+  const required = ["email", "phone", "first-name", "last-name", "street", "city", "country"];
+  for (const name of required) {
+    assert.deepEqual(await error(name), noError);
+    await edit(name, "   ");
+    assert.deepEqual(await error(name), noError);
+    await blur();
+    assert.deepEqual(await error(name), requiredError(name));
+  }
+  assert.equal(await evaluate(() => globalThis.document.querySelector('[role="status"]').textContent), "Country: Required");
+  await edit("apartment", "");
+  await blur();
+  assert.deepEqual(await error("apartment"), noError);
+
+  await edit("email", "example");
+  assert.deepEqual(await error("email"), noError);
+  assert.equal(await evaluate(() => globalThis.document.activeElement.validity.typeMismatch), true);
+  await edit("email", "dev@example.test");
+  for (const width of [360, 768, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
+    const layout = await evaluate(() => {
+      const doc = globalThis.document;
+      const get = (selector) => doc.querySelector(selector);
+      const bounds = (element) => element.getBoundingClientRect();
+      const controls = [...doc.querySelectorAll("[data-checkout-preview] label, [data-checkout-preview] input")];
+      const errors = [...doc.querySelectorAll("[data-checkout-preview] .field-message--error")];
+      const overlaps = errors.some((message) => {
+        const a = bounds(message);
+        return [...controls, ...errors.filter((other) => other !== message)].some((element) => {
+          const b = bounds(element);
+          return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        });
+      });
+      return {
+        errors: errors.length,
+        overlaps,
+        overflow: doc.documentElement.scrollWidth > globalThis.innerWidth,
+        emailFocused: doc.activeElement === get("#checkout-email"),
+        email: get("#checkout-email").value,
+        postcode: get("#checkout-postcode").value,
+        disabled: get(".checkout-page__summary button").disabled,
+      };
+    });
+    assert.deepEqual(layout, {
+      errors: 7, overlaps: false, overflow: false, emailFocused: true,
+      email: "dev@example.test", postcode: "   ", disabled: true,
+    });
+    assert.deepEqual(await error("postcode"), requiredError("postcode"));
+    assert.deepEqual(await error("country"), requiredError("country"));
+  }
+
+  for (const name of required.filter((name) => name !== "email")) {
+    await edit(name, "Example");
+    assert.deepEqual(await error(name), noError);
+  }
+  await edit("postcode", "79000");
+  await blur();
+  assert.deepEqual(await evaluate(() => {
+    const doc = globalThis.document;
+    return [
+      doc.querySelectorAll("[data-checkout-preview] [aria-invalid]").length,
+      [...doc.querySelectorAll("[data-checkout-preview] input")].every((input) => input.validity.valid),
+      doc.querySelector(".checkout-page__summary button").disabled,
+    ];
+  }), [0, true, true]);
+  assert.deepEqual(events.filter(({ method, params }) => method === "Network.requestWillBeSent" &&
+    (new URL(params.request.url).pathname.startsWith("/api/") || params.request.method === "POST")), []);
+}
+
+async function verifyMockCheckoutSummary({ send, evaluate, events }, url, setStockResponse) {
+  const key = "aroma:mock:cart:v1";
+  const lines = [
+    { productId: "golden-reverie", variantId: "golden-reverie-50ml", quantity: 2 },
+    { productId: "golden-reverie", variantId: "golden-reverie-2ml", quantity: 1 },
+  ];
+  const raw = JSON.stringify(lines);
+  await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 900, deviceScaleFactor: 1, mobile: false });
+  assert.equal((await send("Page.navigate", { url })).errorText, undefined);
+  await until(() => evaluate((url) => globalThis.location.href === url &&
+    globalThis.document.querySelector("[data-checkout-summary-switch]")?.checkVisibility(), url), "the mock summary switch");
+
+  await evaluate((key, raw) => globalThis.sessionStorage.setItem(key, raw), key, raw);
+  const tick = () => evaluate(() => globalThis.document.querySelector("[data-checkout-summary-switch]").click());
+  const state = () => evaluate(() => {
+    const doc = globalThis.document;
+    const summary = doc.getElementById("checkout-mock-summary");
+    const reference = doc.querySelector("[data-checkout-reference-summary]");
+    const visible = (element) => element.checkVisibility();
+    return {
+      active: visible(summary),
+      reference: visible(reference),
+      rows: [...summary.querySelectorAll("[data-variant-id]")].map((row) => [
+        row.dataset.variantId, ...[...row.querySelectorAll("[data-name], [data-variant], [data-unit-price], [data-availability]")]
+          .map((field) => field.textContent), visible(row.querySelector("[data-image-placeholder]")),
+      ]),
+      totals: [...summary.querySelectorAll("dt")].filter(visible).map((label) => label.textContent),
+      subtotal: summary.querySelector("[data-checkout-mock-subtotal]").textContent,
+      status: summary.querySelector("[data-checkout-mock-status]").textContent,
+      buttonDisabled: summary.querySelector("button").disabled,
+      form: [doc.getElementById("checkout-email").value, doc.getElementById("checkout-postcode").getAttribute("aria-invalid")],
+      back: summary.querySelector("a").hash,
+      referenceDelivery: visible(doc.querySelector("[data-checkout-reference-delivery]")),
+      overflows: doc.documentElement.scrollWidth > globalThis.innerWidth,
+    };
+  });
+  const waitFor = (predicate, label) => until(async () => predicate(await state()), label);
+  assert.equal((await state()).reference, true);
+  await evaluate(() => {
+    globalThis.document.getElementById("checkout-email").value = "mock-summary@example.test";
+  });
+
+  events.length = 0;
+  await tick();
+  await waitFor((value) => value.rows.length === 2, "both mock cart variants");
+  await until(() => evaluate(() => [...globalThis.document.querySelectorAll("#checkout-mock-summary img")]
+    .every((image) => image.naturalWidth > 0)), "mock cart images");
+  const expected = {
+    active: true, reference: false, rows: [
+      [lines[0].variantId, "Golden Reverie", "50 ml \u00b7 Qty 2", "\u20b44,890.00 each", "In stock", false],
+      [lines[1].variantId, "Golden Reverie", "2 ml \u00b7 Qty 1", "\u20b4290.00 each", "In stock", false],
+    ],
+    totals: ["Estimated merchandise subtotal"], subtotal: "\u20b410,070.00", status: "",
+    buttonDisabled: true, form: ["mock-summary@example.test", "true"],
+    back: "#development-cart-preview", referenceDelivery: false, overflows: false,
+  };
+  for (const width of [360, 768, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
+    assert.deepEqual(await state(), expected, width + "px");
+  }
+  assert.equal(await evaluate((key) => globalThis.sessionStorage.getItem(key), key), raw);
+
+  await tick();
+  assert.equal((await state()).reference, true);
+  setStockResponse("summary-edge-cases");
+  try {
+    await tick();
+    await waitFor((value) => value.status === "Subtotal unavailable", "unknown price");
+    const edge = await state();
+    assert.deepEqual(edge.rows, [
+      [lines[0].variantId, "<b>Golden Reverie</b>", "50 ml \u00b7 Qty 2", "\u20b44,890.00 each", "This size is no longer available.", true],
+      [lines[1].variantId, "<b>Golden Reverie</b>", "2 ml \u00b7 Qty 1", "Unit price unavailable", "Availability could not be confirmed.", true],
+    ]);
+    assert.deepEqual(edge.totals, []);
+    assert.equal(await evaluate(() => globalThis.document.querySelector("#checkout-mock-summary [data-name] b")), null);
+  } finally {
+    await tick();
+    setStockResponse("failed");
+  }
+  try {
+    await tick();
+    await waitFor((value) => value.status === "Subtotal unavailable", "failed product lookup");
+    assert((await state()).rows.every((row) => row[4] === "Could not load item details." && row[5]));
+  } finally {
+    await tick();
+    setStockResponse(null);
+  }
+
+  await send("Network.setCacheDisabled", { cacheDisabled: true });
+  await send("Network.setBlockedURLs", { urls: ["*/aroma/home/golden-reverie*.jpg"] });
+  try {
+    await tick();
+    await waitFor((value) => value.rows.length === 2 && value.rows.every((row) => row[5]), "image request fallback");
+  } finally {
+    await tick();
+    await send("Network.setBlockedURLs", { urls: [] });
+    await send("Network.setCacheDisabled", { cacheDisabled: false });
+  }
+
+  for (const [value, message] of [
+    ["[]", "The saved mock cart is empty."],
+    [null, "No saved mock cart was found."],
+    ["{", "The saved mock cart is invalid."],
+    ["[{}]", "The saved mock cart is invalid."],
+  ]) {
+    await evaluate((key, value) => {
+      const storage = globalThis.sessionStorage;
+      if (value === null) {
+        storage.removeItem(key);
+      } else {
+        storage.setItem(key, value);
+      }
+    }, key, value);
+    const requests = events.length;
+    await tick();
+    const result = await state();
+    assert.equal(result.status, message);
+    assert.deepEqual(result.rows, []);
+    assert.deepEqual(result.totals, []);
+    assert.equal(await evaluate((key) => globalThis.sessionStorage.getItem(key), key), value);
+    assert(!events.slice(requests).some(({ method, params }) => method === "Network.requestWillBeSent" &&
+      new URL(params.request.url).pathname === "/aroma_products"));
+    await tick();
+  }
+  await evaluate(() => {
+    Object.defineProperty(globalThis, "sessionStorage", {
+      configurable: true, get: () => { throw new globalThis.DOMException("Blocked", "SecurityError"); },
+    });
+  });
+  try {
+    await tick();
+    assert.equal((await state()).status, "Mock cart storage is inaccessible.");
+    assert.deepEqual((await state()).rows, []);
+  } finally {
+    await evaluate(() => { delete globalThis.sessionStorage; });
+  }
+  const requests = events.filter(({ method }) => method === "Network.requestWillBeSent").map(({ params }) => params.request);
+  assert(requests.some(({ url }) => new URL(url).pathname === "/aroma_products"));
+  assert(requests.every(({ method, url }) => method === "GET" && !new URL(url).pathname.startsWith("/api/")));
+}
+
+async function verifyExampleCheckoutQuote({ send, evaluate, events }, url) {
+  await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 900, deviceScaleFactor: 1, mobile: false });
+  assert.equal((await send("Page.navigate", { url })).errorText, undefined);
+  await until(() => evaluate((url) => globalThis.location.href === url &&
+    globalThis.document.readyState === "complete", url), "the example checkout quote preview");
+
+  const state = () => evaluate(() => {
+    const doc = globalThis.document;
+    const get = (selector) => doc.querySelector(selector);
+    const summary = get("#checkout-quote-summary");
+    return {
+      visible: [get("[data-checkout-reference-summary]"), get("#checkout-mock-summary"), summary]
+        .map((element) => element.checkVisibility()),
+      toggles: ["[data-checkout-summary-switch]", "[data-checkout-quote-switch]"]
+        .map((selector) => get(selector).getAttribute("aria-pressed")),
+      disabled: [...doc.querySelectorAll(".checkout-page__summary button")].every((button) => button.disabled),
+      rows: [...summary.querySelectorAll("[data-variant-id]")].map((row) => [
+        row.dataset.variantId, ...[...row.querySelectorAll("[data-name], [data-variant], [data-unit-price], [data-line-subtotal], [data-availability]")]
+          .map((element) => element.textContent),
+      ]),
+      amounts: [...summary.querySelectorAll("dt, dd")].map((element) => element.textContent),
+      status: get("[data-checkout-quote-status]").textContent,
+      fixtureNotice: summary.innerText.includes("Development fixture only."),
+      exposesRevision: summary.innerText.includes("qr_7vA"),
+      postcode: [get("#checkout-postcode").value, get("#checkout-postcode").getAttribute("aria-invalid")],
+      email: get("#checkout-email").value,
+      payment: get('[aria-labelledby="checkout-payment"] .checkout-page__selected').innerText.trim(),
+      delivery: get('[aria-labelledby="checkout-delivery"] .checkout-page__selected').innerText.trim(),
+      overflow: doc.documentElement.scrollWidth > globalThis.innerWidth,
+    };
+  });
+  const toggle = (selector) => evaluate((selector) => globalThis.document.querySelector(selector).click(), selector);
+  const quoteToggle = "[data-checkout-quote-switch]";
+  const mockToggle = "[data-checkout-summary-switch]";
+  assert.deepEqual((await state()).visible, [true, false, false]);
+  await evaluate(() => { globalThis.document.getElementById("checkout-email").value = "quote-test@example.test"; });
+  events.length = 0;
+  await toggle(quoteToggle);
+
+  const expected = {
+    visible: [false, false, true], toggles: ["false", "true"], disabled: true,
+    rows: [["9007199254740995", "Golden Reverie", "50 ml \u00b7 Qty 2", "\u20b410,000.00 each",
+      "Line subtotal: \u20b420,000.00", "In stock"]],
+    amounts: ["Merchandise subtotal", "\u20b420,000.00", "VIP discount (10.00%)", "\u20b42,000.00",
+      "Large-order discount (5.00%)", "\u20b4900.00", "Final total", "\u20b417,100.00"],
+    status: "", fixtureNotice: true, exposesRevision: false, postcode: ["", "true"],
+    email: "quote-test@example.test", payment: "\u25cf Pay on delivery", delivery: "\u25cf Simple delivery", overflow: false,
+  };
+  for (const width of [360, 768, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
+    assert.deepEqual(await state(), expected, width + "px");
+  }
+  await until(() => evaluate(() => {
+    const image = globalThis.document.querySelector("#checkout-quote-summary img");
+    return image.naturalWidth > 0 && image.alt === "Golden Reverie bottle";
+  }), "the example quote image");
+  assert(!events.some(({ method, params }) => method === "Network.requestWillBeSent" &&
+    new URL(params.request.url).pathname === "/aroma_products"));
+
+  await toggle(mockToggle);
+  assert.deepEqual((await state()).visible, [false, true, false]);
+  await toggle(quoteToggle);
+  assert.deepEqual((await state()).visible, [false, false, true]);
+  const render = (...args) => evaluate(async (args) => {
+    const { renderCheckoutQuote } = await import("/src/js/pages/checkout-quote-preview.js");
+    const summary = globalThis.document.getElementById("checkout-quote-summary");
+    return renderCheckoutQuote(summary, ...args);
+  }, args);
+
+  const ready = await render();
+  assert.equal(ready.quoted_at, "2026-12-01T10:00:00Z");
+  assert.equal(ready.quote_revision, "qr_7vA");
+  const empty = {
+    ...ready, status: "empty", items: [], merchandise_subtotal: "0.00", discounts: [], final_total: null,
+    blockers: [{ code: "EMPTY_CART", message: "Your cart is empty.", details: {} }],
+  };
+  assert.equal((await render(empty)).orderable, false);
+  let result = await state();
+  assert.equal(result.status, "Your cart is empty.");
+  assert.deepEqual(result.rows, []);
+  assert.deepEqual(result.amounts, ["Merchandise subtotal", "\u20b40.00"]);
+  assert.equal(result.disabled, true);
+
+  const line = ready.items[0];
+  const blocked = {
+    ...ready, status: "blocked",
+    items: [{ ...line, product: { ...line.product, image: null }, unit_price: null, line_subtotal: null,
+      availability: { status: "out_of_stock", available_quantity: 0 } }],
+    merchandise_subtotal: null, discounts: [], final_total: null,
+    blockers: [{ code: "OUT_OF_STOCK", message: "Golden Reverie is out of stock.", details: {
+      product_id: line.product_id, variant_id: line.variant_id, requested_quantity: line.quantity, available_quantity: 0,
+    } }],
+  };
+  assert.equal((await render(blocked)).orderable, false);
+  result = await state();
+  assert.equal(result.status, "Golden Reverie is out of stock.");
+  assert.deepEqual(result.rows[0].slice(-3), ["Unit price unavailable", "Line subtotal unavailable", "Out of stock"]);
+  assert.deepEqual(result.amounts, ["Merchandise subtotal", "Unavailable"]);
+  assert.equal(result.disabled, true);
+  assert(await evaluate(() => globalThis.document.querySelector("#checkout-quote-summary .checkout-page__image-placeholder").checkVisibility()));
+
+  for (const invalid of [null, { ...ready, status: "unknown" }, { ...ready, final_total: "0.00" }]) {
+    assert.equal(await render(invalid), null);
+    result = await state();
+    assert.equal(result.status, "Example quote unavailable.");
+    assert.deepEqual(result.rows, []);
+    assert.deepEqual(result.amounts, []);
+    assert.equal(result.disabled, true);
+  }
+  await toggle(quoteToggle);
+  result = await state();
+  assert.deepEqual(result.visible, [true, false, false]);
+  assert.equal(result.email, "quote-test@example.test");
+  assert.deepEqual(result.postcode, ["", "true"]);
+  assert.deepEqual(events.filter(({ method, params }) => method === "Network.requestWillBeSent" &&
+    (new URL(params.request.url).pathname.startsWith("/api/") || params.request.method !== "GET")), []);
+}
+
+async function verifyChangedCheckoutQuote({ send, evaluate, click, events }, url) {
+  await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 900, deviceScaleFactor: 1, mobile: false });
+  assert.equal((await send("Page.navigate", { url })).errorText, undefined);
+  await until(() => evaluate((url) => globalThis.location.href === url &&
+    globalThis.document.readyState === "complete", url), "the changed checkout quote preview");
+
+  const toggle = "[data-checkout-change-switch]";
+  const acknowledgement = "[data-checkout-quote-ack]";
+  const state = () => evaluate(() => {
+    const doc = globalThis.document;
+    const get = (selector) => doc.querySelector(selector);
+    const panel = get("#checkout-changed-quote");
+    const checkbox = get("[data-checkout-quote-ack]");
+    return {
+      shown: panel.checkVisibility(),
+      pressed: get("[data-checkout-change-switch]").getAttribute("aria-pressed"),
+      checked: checkbox.checked,
+      disabled: checkbox.disabled,
+      labelled: checkbox.labels[0].textContent.trim(),
+      status: get("[data-checkout-ack-status]").textContent,
+      live: get("[data-checkout-ack-status]").getAttribute("role"),
+      quoteStatus: panel.querySelector("[data-checkout-quote-status]").textContent,
+      comparison: [...panel.querySelectorAll("[data-checkout-change-amounts] dd")].map((item) => item.textContent),
+      totals: [...panel.querySelectorAll("[data-checkout-quote-totals] dt, [data-checkout-quote-totals] dd")]
+        .map((item) => item.textContent),
+      placeOrderDisabled: [...doc.querySelectorAll(".checkout-page__summary button")].every((button) => button.disabled),
+      email: get("#checkout-email").value,
+      postcode: [get("#checkout-postcode").value, get("#checkout-postcode").getAttribute("aria-invalid")],
+      overflow: doc.documentElement.scrollWidth > globalThis.innerWidth,
+      revisionVisible: panel.innerText.includes("qr_2pK"),
+    };
+  });
+
+  assert.equal((await state()).shown, false);
+  await evaluate(() => { globalThis.document.getElementById("checkout-email").value = "changed-quote@example.test"; });
+  events.length = 0;
+  await click(toggle);
+  const opened = await state();
+  assert.deepEqual(opened, {
+    shown: true, pressed: "true", checked: false, disabled: false, labelled: "I understand the updated total",
+    status: "Review the updated total and acknowledge it to complete this example.", live: "status", quoteStatus: "",
+    comparison: ["\u20b417,100.00", "\u20b418,810.00"],
+    totals: ["Merchandise subtotal", "\u20b422,000.00", "VIP discount (10.00%)", "\u20b42,200.00",
+      "Large-order discount (5.00%)", "\u20b4990.00", "Final total", "\u20b418,810.00"],
+    placeOrderDisabled: true, email: "changed-quote@example.test", postcode: ["", "true"], overflow: false,
+    revisionVisible: false,
+  });
+  assert(await evaluate(() => globalThis.document.activeElement.id === "checkout-changed-quote-title"));
+  for (const width of [360, 768, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
+    assert.deepEqual(await state(), opened, width + "px");
+  }
+  await click(acknowledgement);
+  let result = await state();
+  assert.equal(result.checked, true);
+  assert.equal(result.placeOrderDisabled, true);
+  assert.match(result.status, /acknowledged in this fixture.*No order was placed.*no stock was reserved/);
+
+  await click(toggle);
+  assert.equal((await state()).shown, false);
+  await click(toggle);
+  assert.deepEqual(await state(), opened);
+  const press = async (key, code, windowsVirtualKeyCode) => {
+    for (const type of ["keyDown", "keyUp"]) {
+      await send("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode });
+    }
+  };
+  await press("Tab", "Tab", 9);
+  assert.deepEqual(await evaluate(() => {
+    const input = globalThis.document.querySelector("[data-checkout-quote-ack]");
+    return [globalThis.document.activeElement === input, input.matches(":focus-visible"),
+      globalThis.getComputedStyle(input).outlineStyle];
+  }), [true, true, "solid"]);
+  await press(" ", "Space", 32);
+  result = await state();
+  assert.equal(result.checked, true);
+  assert.equal(result.placeOrderDisabled, true);
+  assert.match(result.status, /acknowledged in this fixture/);
+
+  const render = (...args) => evaluate(async (args) => {
+    const { renderChangedCheckoutQuote } = await import("/src/js/pages/checkout-quote-changed-preview.js");
+    return renderChangedCheckoutQuote(globalThis.document.getElementById("checkout-changed-quote"), ...args);
+  }, args);
+  const ready = await render();
+  assert.equal(ready.quote_revision, "qr_2pK");
+  const envelope = (quote) => ({ error: {
+    code: "QUOTE_CHANGED", message: "Review your updated quote.", details: { quote },
+  } });
+  const line = ready.items[0];
+  const empty = { ...ready, status: "empty", items: [], merchandise_subtotal: "0.00", final_total: null, discounts: [],
+    blockers: [{ code: "EMPTY_CART", message: "Your cart is empty.", details: {} }] };
+  const blocked = { ...ready, status: "blocked", final_total: null, discounts: [],
+    items: [{ ...line, availability: { status: "out_of_stock", available_quantity: 0 } }],
+    blockers: [{ code: "OUT_OF_STOCK", message: "Golden Reverie is out of stock.", details: {
+      product_id: line.product_id, variant_id: line.variant_id, requested_quantity: line.quantity, available_quantity: 0,
+    } }],
+  };
+  for (const [response, quoteStatus, totalRows] of [
+    [null, "Example quote unavailable.", []],
+    [{ error: { code: "QUOTE_CHANGED", details: { quote: ready } } }, "Example quote unavailable.", []],
+    [{ error: { code: "OUT_OF_STOCK", message: "Out of stock.", details: { quote: ready } } }, "Example quote unavailable.", []],
+    [envelope(undefined), "Example quote unavailable.", []],
+    [envelope({ ...ready, final_total: "0.00" }), "Example quote unavailable.", []],
+    [envelope(empty), "Your cart is empty.", ["Merchandise subtotal", "\u20b40.00"]],
+    [envelope(blocked), "Golden Reverie is out of stock.", ["Merchandise subtotal", "\u20b422,000.00"]],
+  ]) {
+    const refreshed = await render(response);
+    assert(!refreshed?.orderable);
+    result = await state();
+    assert.deepEqual(result.comparison, ["\u20b417,100.00", "Unavailable"]);
+    assert.deepEqual(result.totals, totalRows);
+    assert.equal(result.quoteStatus, quoteStatus);
+    assert.equal(result.disabled, true);
+    assert.equal(result.checked, false);
+    assert.equal(result.placeOrderDisabled, true);
+    assert.equal(result.email, opened.email);
+    assert.deepEqual(result.postcode, opened.postcode);
+  }
+  assert.deepEqual(events.filter(({ method, params }) => method === "Network.requestWillBeSent" &&
+    (new URL(params.request.url).pathname.startsWith("/api/") || params.request.method !== "GET")), []);
+}
+
+async function verifyProfileFormState({ send, evaluate, click, events }, url, width) {
+  await send("Emulation.setDeviceMetricsOverride", { width, height: 800, deviceScaleFactor: 1, mobile: false });
+  await send("Page.navigate", { url });
+  await until(() => evaluate(() => globalThis.document.querySelector("[data-profile-preview-form]")?.dataset.profileDirty === "false"),
+    "Profile form state initialized");
+
+  const initial = ["Emily", "Carter", "emily.carter@email.com", "+380 67 123 45 67"];
+  const edited = ["Emma", "Smith", "emma@example.com", "+380 50 111 22 33"];
+  async function checkState(values) {
+    const actual = await evaluate(() => {
+      const form = globalThis.document.querySelector("[data-profile-preview-form]");
+      return {
+        fields: [...form.querySelectorAll("input")].map((field) => [field.defaultValue, field.value, field.dataset.profileDirty]),
+        dirty: form.dataset.profileDirty,
+      };
+    });
+    assert.deepEqual(actual, {
+      fields: values.map((value, index) => [initial[index], value, String(value !== initial[index])]),
+      dirty: String(values.some((value, index) => value !== initial[index])),
+    });
+  }
+
+  async function edit(index, value) {
+    await evaluate((index) => {
+      const field = globalThis.document.querySelectorAll("[data-profile-preview-form] input")[index];
+      field.focus();
+      field.select();
+    }, index);
+    await send("Input.insertText", { text: value });
+  }
+
+  const layout = await evaluate(async () => {
+    const doc = globalThis.document;
+    await doc.fonts.ready;
+    const fields = [...doc.querySelectorAll("[data-profile-preview-form] input")];
+    const footer = doc.querySelector("footer");
+    footer.scrollIntoView({ block: "end" });
+    const footerRect = footer.getBoundingClientRect();
+    const heading = doc.getElementById("order-history");
+    const firstCard = doc.querySelector(".profile__history .profile-order");
+    const rect = (element) => element.getBoundingClientRect();
+    const rowGap = (before, after) => rect(after).top - rect(before).bottom;
+    const columnGap = (before, after) => rect(after).left - rect(before).right;
+    const controls = [...doc.querySelectorAll(".profile__account .button")].filter((button) => button.checkVisibility());
+    const sidebarGaps = controls.slice(1).map((button, index) => rowGap(controls[index], button));
+    const rowSpacing = [".profile-order__header", ".profile-order__summary"].map((selector) => {
+      const row = firstCard.querySelector(selector);
+      const [first, second] = row.children;
+      return globalThis.innerWidth >= 768
+        ? [globalThis.getComputedStyle(row).columnGap, columnGap(first, second)]
+        : [rowGap(first, second), rect(second).left - rect(first).left];
+    });
+    const toggle = doc.querySelector("[data-profile-order-example-toggle]");
+    return {
+      historyGap: rowGap(heading, firstCard),
+      sidebarGaps,
+      rowSpacing,
+      devControls: toggle.closest('[role="group"]')?.getAttribute("aria-label"),
+      toggleInHistory: doc.querySelector(".profile__history").contains(toggle),
+      columns: new Set(fields.map((field) => field.getBoundingClientRect().left)).size,
+      labels: fields.map((field) => [field.labels[0].textContent, field.type, field.autocomplete, field.readOnly]),
+      cards: doc.querySelectorAll(".profile-order").length,
+      detailsVisible: doc.querySelector(".profile-order__details-title").getBoundingClientRect().height > 0,
+      footerVisible: footerRect.top >= 0 && footerRect.bottom <= globalThis.innerHeight + 1,
+      overflow: doc.documentElement.scrollWidth > doc.documentElement.clientWidth,
+    };
+  });
+  const { historyGap, sidebarGaps, rowSpacing, devControls, toggleInHistory, ...coreLayout } = layout;
+  assert.equal(historyGap, 20);
+  assert.deepEqual(sidebarGaps, width === 1440 ? [12, 12, 12] : []);
+  if (width === 360) {
+    assert.deepEqual(rowSpacing, [[12, 0], [8, 0]]);
+  } else {
+    for (const [cssGap, measuredGap] of rowSpacing) {
+      assert.equal(cssGap, "24px");
+      assert(measuredGap >= 24);
+    }
+  }
+  assert.equal(devControls, "Development preview controls");
+  assert.equal(toggleInHistory, false);
+  assert.deepEqual(coreLayout, {
+    columns: width === 360 ? 1 : 2,
+    labels: [
+      ["First name", "text", "given-name", false],
+      ["Last name", "text", "family-name", false],
+      ["Email address", "email", "email", false],
+      ["Phone number", "tel", "tel", false],
+    ],
+    cards: 4, detailsVisible: true, footerVisible: true, overflow: false,
+  });
+
+  const history = () => evaluate(() => [...globalThis.document.querySelectorAll(".profile__history .profile-order")]
+    .map((card) => card.outerHTML));
+  const originalHistory = await history();
+  assert.deepEqual(await evaluate(() => {
+    const doc = globalThis.document;
+    return [...doc.querySelectorAll(".profile-order")].map((card) => {
+      const title = card.querySelector(".profile-order__title");
+      const badge = card.querySelector(".profile-order__status");
+      const action = card.querySelector(".profile-order__action");
+      return [
+        title.textContent,
+        title.querySelector("time").dateTime,
+        badge.textContent,
+        badge.classList.contains("profile-order__status--" + badge.textContent.toLowerCase()),
+        [...card.querySelector(".profile-order__summary").children].map((line) => line.textContent),
+        card.querySelector(".profile-order__details-title")?.checkVisibility() ?? false,
+        action ? [action.textContent, action.disabled, action.type] : null,
+      ];
+    });
+  }), [
+    ["#AR1048 \u00b7 9 November 2026", "2026-11-09", "Processing", true,
+      ["Golden Reverie \u00b7 Rose Veil", "9 780 \u20b4"], true, null],
+    ["#AR1034 \u00b7 6 November 2026", "2026-11-06", "Shipped", true,
+      ["Santal Dusk \u00b7 50 ml", "5 790 \u20b4"], false, ["Track Order", true, "button"]],
+    ["#AR1021 \u00b7 12 October 2026", "2026-10-12", "Delivered", true,
+      ["Golden Reverie \u00b7 50 ml", "4 890 \u20b4"], false, ["View Order", true, "button"]],
+    ["#AR1006 \u00b7 28 September 2026", "2026-09-28", "Cancelled", true,
+      ["Citrus Muse \u00b7 50 ml", "3 950 \u20b4"], false, ["View Details", true, "button"]],
+  ]);
+  assert.deepEqual(await evaluate(() => {
+    const card = globalThis.document.querySelector(".profile-order");
+    return {
+      items: [...card.querySelectorAll(".profile-order__items li")].map((item) => item.textContent),
+      delivery: [...card.querySelectorAll(".profile-order__delivery p")].map((block) =>
+        [...block.childNodes].filter((node) => node.nodeType === 3).map((line) => line.textContent)),
+      note: card.lastElementChild.textContent,
+    };
+  }), {
+    items: [
+      "Golden Reverie \u00b7 50 ml \u00b7 Qty 1 \u2014 4 890 \u20b4",
+      "Rose Veil \u00b7 50 ml \u00b7 Qty 1 \u2014 4 890 \u20b4",
+    ],
+    delivery: [
+      ["Deliver to", "Emily Carter", "18 Khreshchatyk Street, Apt 12", "Kyiv, 01001, Ukraine"],
+      ["Standard delivery \u00b7 Free", "Estimated arrival: 12\u201313 November", "Visa ending 4242 \u00b7 Paid", "Total: 9 780 \u20b4"],
+    ],
+    note: "Your order is being carefully prepared.",
+  });
+  events.length = 0;
+  await checkState(initial);
+  for (const [index, value] of edited.entries()) {
+    await edit(index, value);
+    await checkState(initial.map((original, field) => field === index ? value : original));
+    await edit(index, initial[index]);
+    await checkState(initial);
+  }
+  for (const [index, value] of edited.entries()) {
+    await edit(index, value);
+  }
+  await checkState(edited);
+  assert.deepEqual(await history(), originalHistory);
+
+  for (const [index, value] of initial.entries()) {
+    await edit(index, value);
+  }
+
+  const blur = () => evaluate(() => globalThis.document.activeElement.blur());
+  const expectError = async (index, message = null) => {
+    assert.deepEqual(await evaluate((index) => {
+      const doc = globalThis.document;
+      const field = doc.querySelectorAll("[data-profile-preview-form] input")[index];
+      const id = field.getAttribute("aria-describedby");
+      return [field.getAttribute("aria-invalid"), doc.getElementById(id)?.textContent ?? null];
+    }, index), [message ? "true" : null, message]);
+  };
+  for (const [index, message] of [
+    [0, "Enter your first name."],
+    [1, "Enter your last name."],
+    [2, "Enter your email address."],
+  ]) {
+    await edit(index, "   ");
+    await expectError(index);
+    await blur();
+    await expectError(index, message);
+    await edit(index, initial[index]);
+    await expectError(index);
+  }
+
+  const unicodeName = "\u{10400}".repeat(113);
+  await edit(0, "  " + unicodeName + "  ");
+  await blur();
+  await expectError(0);
+  await checkState(["  " + unicodeName + "  ", ...initial.slice(1)]);
+  await edit(0, unicodeName + "x");
+  await blur();
+  const groupError = "First and last name together must be 120 characters or fewer.";
+  await expectError(0, groupError);
+  await expectError(1, groupError);
+  assert.equal(await evaluate(() =>
+    globalThis.document.querySelector("[data-profile-validation-status]").textContent), groupError);
+  await verifyViewport(evaluate, width);
+  await edit(1, "Smith");
+  await expectError(0);
+  await expectError(1);
+  await edit(0, "  Anne-Marie O\u2019Neil  ");
+  await blur();
+  await expectError(0);
+  await edit(0, initial[0]);
+  await edit(1, initial[1]);
+
+  const email = [63, 63, 63, 61].map((length) => "a".repeat(length)).join(".");
+  await edit(2, "name@");
+  await blur();
+  await expectError(2, "Enter a valid email address.");
+  await edit(2, "a@" + email);
+  await expectError(2, "Email address must be 254 characters or fewer.");
+  await edit(2, "a@" + email.slice(0, -1));
+  await expectError(2);
+  await edit(2, initial[2]);
+
+  await edit(3, "1".repeat(33));
+  await blur();
+  await expectError(3, "Phone number must be 32 characters or fewer.");
+  await edit(3, "1".repeat(32));
+  await expectError(3);
+  await edit(3, " ");
+  await send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "Backspace", windowsVirtualKeyCode: 8 });
+  await blur();
+  await expectError(3);
+  assert.equal(await evaluate(() => globalThis.document.getElementById("profile-phone").value), "");
+  await edit(3, initial[3]);
+  await checkState(initial);
+
+  await evaluate(() => {
+    const form = globalThis.document.querySelector("[data-profile-preview-form]");
+    form.querySelector("input").focus();
+    form.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        form.dataset.enterPrevented = String(event.defaultPrevented);
+      }
+    });
+  });
+  await send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+  await send("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+  assert.equal(await evaluate(() =>
+    globalThis.document.querySelector("[data-profile-preview-form]").dataset.enterPrevented), "true");
+
+  const saveResult = await evaluate(() => {
+    const form = globalThis.document.querySelector("[data-profile-preview-form]");
+    const save = form.querySelector(".profile__save");
+    const submissions = [];
+    form.addEventListener("submit", (event) => submissions.push(event.defaultPrevented));
+    const content = form.textContent;
+    save.click();
+    const clickSubmitted = submissions.length > 0;
+    form.requestSubmit();
+    return [save.type, save.disabled, clickSubmitted, submissions, form.textContent === content];
+  });
+  assert.deepEqual(saveResult, ["button", true, false, [true], true]);
+  for (const [index, value] of initial.entries()) {
+    await edit(index, value);
+  }
+  await checkState(initial);
+  assert.deepEqual(await history(), originalHistory);
+  const toggleState = () => evaluate(() =>
+    globalThis.document.querySelector("[data-profile-order-example-toggle]").getAttribute("aria-pressed"));
+  const toggleExample = async () => {
+    await evaluate(() => globalThis.document.querySelector("[data-profile-order-example-toggle]").focus());
+    await send("Input.dispatchKeyEvent", { type: "rawKeyDown", key: " ", code: "Space", windowsVirtualKeyCode: 32 });
+    await send("Input.dispatchKeyEvent", { type: "keyUp", key: " ", code: "Space", windowsVirtualKeyCode: 32 });
+  };
+  const tab = async (modifiers = 0) => {
+    for (const type of ["keyDown", "keyUp"]) {
+      await send("Input.dispatchKeyEvent", { type, key: "Tab", code: "Tab", windowsVirtualKeyCode: 9, modifiers });
+    }
+  };
+  await evaluate(() => globalThis.document.querySelector("[data-profile-order-example-toggle]").focus());
+  await tab();
+  assert.equal(await evaluate(() => globalThis.document.activeElement.matches("[data-profile-order-example-toggle]")), false);
+  await tab(8);
+  assert.equal(await evaluate(() => globalThis.document.activeElement.matches("[data-profile-order-example-toggle]")), true);
+  assert.equal(await toggleState(), "false");
+  await edit(0, "Emma");
+  await edit(2, "name@");
+  await blur();
+  const editedForm = ["Emma", initial[1], "name@", initial[3]];
+  await expectError(2, "Enter a valid email address.");
+  await toggleExample();
+  assert.equal(await toggleState(), "true");
+
+  const example = await evaluate(async () => {
+    const doc = globalThis.document;
+    await doc.fonts.ready;
+    const cards = doc.querySelectorAll(".profile__history .profile-order");
+    const card = cards[0];
+    const title = card.querySelector(".profile-order__title");
+    const badge = card.querySelector(".profile-order__status");
+    const footer = doc.querySelector("footer");
+    footer.scrollIntoView({ block: "end" });
+    const footerRect = footer.getBoundingClientRect();
+    return {
+      cards: cards.length,
+      title: title.textContent,
+      dateTime: title.querySelector("time").dateTime,
+      label: card.getAttribute("aria-labelledby") === title.id,
+      badge: badge.textContent,
+      processingStyle: badge.classList.contains("profile-order__status--processing"),
+      summary: [...card.querySelector(".profile-order__summary").children].map((line) => line.textContent),
+      action: card.querySelector("[data-profile-order-disclosure]").textContent,
+      overflow: doc.documentElement.scrollWidth > doc.documentElement.clientWidth,
+      footerVisible: footerRect.top >= 0 && footerRect.bottom <= globalThis.innerHeight + 1,
+    };
+  });
+  assert.deepEqual(example, {
+    cards: 2,
+    title: "#9007199254741094 \u00b7 10 November 2026",
+    dateTime: "2026-11-09T22:30:00Z",
+    label: true,
+    badge: "Processing",
+    processingStyle: true,
+    summary: ["Golden Reverie \u00b7 50 ml", "8 100.00 \u20b4"],
+    action: "View Order",
+    overflow: false,
+    footerVisible: true,
+  });
+  const firstId = "9007199254741094";
+  const secondId = "9007199254741093";
+  const selectorFor = (id) => '[data-profile-order-disclosure="' + id + '"]';
+  const disclosureSelector = selectorFor(firstId);
+  const disclosureState = () => evaluate(() => {
+    const doc = globalThis.document;
+    return [...doc.querySelectorAll("[data-profile-order-disclosure]")].map((button) => {
+      const id = button.dataset.profileOrderDisclosure;
+      const panel = doc.getElementById(button.getAttribute("aria-controls"));
+      return [id, button.getAttribute("aria-expanded"), panel.hidden, panel.checkVisibility(),
+        doc.activeElement === button, panel.id === "order-" + id + "-details",
+        button.closest(".profile-order").contains(panel),
+        panel.getAttribute("aria-labelledby") === panel.querySelector("h4").id];
+    });
+  });
+  const expectOpen = async (expandedId, focusedId) => {
+    assert.deepEqual(await disclosureState(), [firstId, secondId].map((id) => [
+      id, String(id === expandedId), id !== expandedId, id === expandedId, id === focusedId, true, true, true,
+    ]));
+  };
+  const focusDisclosure = (id) => evaluate((selector) => globalThis.document.querySelector(selector).focus(), selectorFor(id));
+  const pressDisclosure = async (key, code, windowsVirtualKeyCode, inputText) => {
+    await send("Input.dispatchKeyEvent", { type: "keyDown", key, code, windowsVirtualKeyCode, text: inputText });
+    await send("Input.dispatchKeyEvent", { type: "keyUp", key, code, windowsVirtualKeyCode });
+  };
+  await expectOpen(null, null);
+  await click(disclosureSelector);
+  await expectOpen(firstId, firstId);
+  await focusDisclosure(secondId);
+  await pressDisclosure("Enter", "Enter", 13, "\r");
+  await expectOpen(secondId, secondId);
+  await pressDisclosure(" ", "Space", 32, " ");
+  await expectOpen(null, secondId);
+  await click(selectorFor(secondId));
+  await expectOpen(secondId, secondId);
+  const secondDetails = await evaluate((selector) => {
+    const doc = globalThis.document;
+    const button = doc.querySelector(selector);
+    const panel = doc.getElementById(button.getAttribute("aria-controls"));
+    const card = button.closest(".profile-order");
+    return { title: card.querySelector(".profile-order__title").textContent,
+      status: card.querySelector(".profile-order__status").textContent,
+      lines: panel.innerText.split("\n").map((line) => line.trim()).filter(Boolean) };
+  }, selectorFor(secondId));
+  assert.deepEqual(secondDetails, {
+    title: "#9007199254741093 \u00b7 8 November 2026",
+    status: "Delivered",
+    lines: [
+      "Order Details", "Santal Dusk \u00b7 50 ml \u00b7 Qty 1",
+      "Unit price: 5 790.00 \u20b4 \u00b7 Line subtotal: 5 790.00 \u20b4",
+      "Deliver to", "Second Example Recipient", "24 Example Avenue, Kyiv, 01002, Ukraine",
+      "Delivery company: Example Carrier", "Delivery method: Standard delivery",
+      "Requested delivery date: 2026-11-09", "Payment method: Pay on delivery", "Payment status: Paid on receipt",
+      "Subtotal", "5 790.00 \u20b4", "Discount amount", "0.00 \u20b4", "Total", "5 790.00 \u20b4",
+    ],
+  });
+  await focusDisclosure(firstId);
+  await pressDisclosure(" ", "Space", 32, " ");
+  await expectOpen(firstId, firstId);
+  await pressDisclosure("Enter", "Enter", 13, "\r");
+  await expectOpen(null, firstId);
+  await click(disclosureSelector);
+  await expectOpen(firstId, firstId);
+
+  const expanded = await evaluate((selector) => {
+    const doc = globalThis.document;
+    const button = doc.querySelector(selector);
+    const panel = doc.getElementById(button.getAttribute("aria-controls"));
+    const footer = doc.querySelector("footer");
+    footer.scrollIntoView({ block: "end" });
+    const rect = footer.getBoundingClientRect();
+    return {
+      id: panel.id,
+      lines: panel.innerText.split("\n").map((line) => line.trim()).filter(Boolean),
+      overflow: doc.documentElement.scrollWidth > doc.documentElement.clientWidth,
+      footerVisible: rect.top >= 0 && rect.bottom <= globalThis.innerHeight + 1,
+    };
+  }, disclosureSelector);
+  assert.deepEqual(expanded, {
+    id: "order-9007199254741094-details",
+    lines: [
+      "Order Details",
+      "Golden Reverie \u00b7 50 ml \u00b7 Qty 2",
+      "Unit price: 4 500.00 \u20b4 \u00b7 Line subtotal: 9 000.00 \u20b4",
+      "Deliver to", "Sample Order Recipient", "18 Example Street, Apt 12, Kyiv, 01001, Ukraine",
+      "Delivery company: Example Carrier", "Delivery method: Standard delivery",
+      "Requested delivery date: 2026-11-12", "Payment method: Pay on delivery", "Payment status: Unpaid",
+      "Applied discounts", "VIP customer \u00b7 10.00%",
+      "Calculation base: 9 000.00 \u20b4 \u00b7 Applied amount: 900.00 \u20b4",
+      "Subtotal", "9 000.00 \u20b4", "Discount amount", "900.00 \u20b4", "Total", "8 100.00 \u20b4",
+    ],
+    overflow: false,
+    footerVisible: true,
+  });
+  await checkState(editedForm);
+  await expectError(2, "Enter a valid email address.");
+  await toggleExample();
+  assert.equal(await toggleState(), "false");
+  assert.deepEqual(await history(), originalHistory);
+  await checkState(editedForm);
+  await expectError(2, "Enter a valid email address.");
+
+  await toggleExample();
+  await expectOpen(firstId, null);
+  await focusDisclosure(secondId);
+  await pressDisclosure("Enter", "Enter", 13, "\r");
+  await expectOpen(secondId, secondId);
+  await checkState(editedForm);
+  await expectError(2, "Enter a valid email address.");
+  await toggleExample();
+  assert.deepEqual(await history(), originalHistory);
+
+  assert.deepEqual(events.filter(({ method, params }) => method === "Network.requestWillBeSent" &&
+    (["Document", "XHR", "Fetch"].includes(params.type) || params.request.method !== "GET")), []);
+}
+
 test("Store previews work across mobile and desktop widths", { timeout: 60000 }, async (t) => {
   const temp = mkdtempSync(join(tmpdir(), "aroma-smoke-"));
   const mock = jsonServer.create();
@@ -865,6 +1824,14 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
     if (request.path === "/aroma_products" && request.query.id === golden.id) {
       if (stockResponse === "missing") {
         response.json([{ ...golden, variants: golden.variants.filter((variant) => variant.volume_ml !== 2) }]);
+        return;
+      }
+      if (stockResponse === "summary-edge-cases") {
+        response.json([{
+          ...golden, name: "<b>Golden Reverie</b>", images: [],
+          variants: golden.variants.map((variant) => variant.volume_ml === 50
+            ? { ...variant, is_active: false } : { ...variant, price: null }),
+        }]);
         return;
       }
       if (stockResponse === "failed") {
@@ -894,6 +1861,23 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
   t.after(() => vite.close());
   await vite.listen();
   const home = "http://127.0.0.1:" + vite.httpServer.address().port + "/";
+
+  await t.test("Profile order detail fixture fails closed for invalid or mismatched data", () => {
+    const { orders: [order, second] } = readJson("src/templates/fixtures/profile-order-list-example.json");
+    const detail = readProfileOrderDetail(order.order_id);
+    const secondDetail = readProfileOrderDetail(second.order_id);
+    assert.equal(detail.order_id, order.order_id);
+    assert.equal(secondDetail.order_id, second.order_id);
+    assert.equal(readProfileOrderDetail(order.order_id, () => JSON.stringify(secondDetail)), null);
+    assert.equal(readProfileOrderDetail(second.order_id, () => JSON.stringify(detail)), null);
+    assert.equal(readProfileOrderDetail(second.order_id, () => JSON.stringify({ ...secondDetail, recipient: null })), null);
+    assert.equal(readProfileOrderDetail("9007199254741095"), null);
+    assert.equal(readProfileOrderDetail(order.order_id, () => "{"), null);
+    assert.equal(readProfileOrderDetail(order.order_id, () => JSON.stringify(order)), null);
+    assert.equal(readProfileOrderDetail(order.order_id, () => {
+      throw new Error("Fixture missing");
+    }), null);
+  });
 
   const { send, evaluate, click, events } = await browserSession(t, temp);
   const productLink = '.home-page__grid a[href$="?id=golden-reverie"]';
@@ -952,6 +1936,11 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
       await verifyReviewValidation({ send, evaluate, click }, new URL("src/pages/components.html", home).href, width);
     });
   }
+  for (const width of [360, 768, 1440]) {
+    await t.test(width + "px Profile preview validates edits locally and preserves history", async () => {
+      await verifyProfileFormState({ send, evaluate, click, events }, new URL("src/pages/profile.html", home).href, width);
+    });
+  }
   for (const [width, slug, subtitle, concentration] of [
     [360, "golden-reverie", "Golden Reverie"],
     [768, "rose-veil", "Rose Veil"],
@@ -996,10 +1985,27 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
     for (const width of [360, 768, 1440]) {
       await t.test(width + "px Checkout preview shows the reference layout without submitting", async () => {
         await verifyCheckoutPreview({ send, evaluate, events }, checkoutUrl, width);
+        await verifyCheckoutMethodAccessibility({ send, evaluate }, width);
       });
     }
     await t.test("Checkout preview edits all fields and retains values across focus and viewport changes", async () => {
       await verifyCheckoutEditing({ send, evaluate, events }, checkoutUrl);
+    });
+    await t.test("Checkout validates required fields without enabling Place Order", async (subtest) => {
+      await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+      subtest.after(() => send("Emulation.setFocusEmulationEnabled", { enabled: false }));
+      await verifyCheckoutValidation({ send, evaluate, events }, checkoutUrl);
+    });
+    await t.test("development mock Checkout reads and displays the saved cart without mutations", async () => {
+      await verifyMockCheckoutSummary({ send, evaluate, events }, checkoutUrl, (value) => { stockResponse = value; });
+    });
+    await t.test("example checkout quote renders ready, empty, blocked and invalid states without submitting", async () => {
+      await verifyExampleCheckoutQuote({ send, evaluate, events }, checkoutUrl);
+    });
+    await t.test("changed quote requires explicit fixture acknowledgement and rejects unpayable quotes", async (subtest) => {
+      await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+      subtest.after(() => send("Emulation.setFocusEmulationEnabled", { enabled: false }));
+      await verifyChangedCheckoutQuote({ send, evaluate, click, events }, checkoutUrl);
     });
     await t.test("Checkout image fallbacks retain size and descriptive text", async () => {
       await send("Network.setCacheDisabled", { cacheDisabled: true });
@@ -1031,6 +2037,14 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
     await server.listen();
     const origin = "http://127.0.0.1:" + server.httpServer.address().port;
     await verifyIsolatedCartMode({ send, evaluate, events }, origin, false);
+    await send("Emulation.setScrollbarsHidden", { hidden: true });
+    try {
+      await verifyCheckoutPreview({ send, evaluate, events }, new URL("src/pages/checkout.html", origin).href, 360);
+      assert.equal(await evaluate(() =>
+        globalThis.document.querySelector("[data-checkout-summary-switch]").checkVisibility()), false);
+    } finally {
+      await send("Emulation.setScrollbarsHidden", { hidden: false });
+    }
   });
 
   await t.test("build rejects NODE_ENV=development before writing output", async () => {
@@ -1084,11 +2098,18 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
       assert.doesNotMatch(readFileSync(join(outDir, file), "utf8"),
         /Review overlay previews|review-rating-preview|review-rating-error|review-display-name-error|component-preview__open-review|review-overlay__cancel|review-preview-notice|Development simulation only|review-overlay__back|details-review-preview|review-preview-trigger/, file);
     }
+    const profileHtml = readFileSync(join(outDir, "src/pages/profile.html"), "utf8");
+    assert.match(profileHtml, /Account details, order history, and account actions are unavailable/);
+    assert.equal(readdirSync(outDir, { recursive: true }).some((file) => /profile-order-(?:list|detail|second-detail)-example\.json$/.test(file)), false);
+    for (const file of previewArtifacts) {
+      assert.doesNotMatch(readFileSync(join(outDir, file), "utf8"),
+        /profile-preview\.js|profile-order-(?:list|detail|second-detail)-example\.json|data-profile-order-disclosure|Development preview controls|Sample Order Recipient|Second Example Recipient|9007199254741093|data-profile-order-example|Example order API response|9007199254741094|order-history-display-adapter|data-profile-preview-form|data-profile-validation-status|profileDirty|Emily Carter|AR1048|AR1034|AR1021|AR1006|Visa ending 4242|profile-orders\.json|18 Khreshchatyk Street|Your order is being carefully prepared|emily\.carter@email\.com|\+380 67 123 45 67/, file);
+    }
     const checkoutHtml = readFileSync(join(outDir, "src/pages/checkout.html"), "utf8");
     assert.match(checkoutHtml, /Checkout is currently unavailable/);
     for (const file of previewArtifacts) {
       assert.doesNotMatch(readFileSync(join(outDir, file), "utf8"),
-        /emily\.carter@email\.com|Khreshchatyk Street|Apartment 12|67 123 45 67|checkout-postcode-error|9 780|Figma reference prices|Place Order/, file);
+        /emily\.carter@email\.com|Khreshchatyk Street|Apartment 12|67 123 45 67|checkout-postcode-error|Selected delivery method|Selected payment method|data-checkout-preview|data-checkout-required-message|data-checkout-summary-switch|checkout-(?:mock-summary|preview)\.js|checkout-mock-summary|Mock cart summary|Loading mock cart|checkout-quote-(?:summary|preview|display-adapter)|Example server quote|checkout-changed-quote|checkout-quote-changed-preview|QUOTE_CHANGED|qr_2pK|18810\.00|qr_7vA|17100\.00|9 780|Figma reference prices|Place Order/, file);
     }
     const server = await preview({
       ...production, preview: { host: "127.0.0.1", port: 0, open: false },
