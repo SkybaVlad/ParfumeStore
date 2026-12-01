@@ -10,6 +10,7 @@
   gap: $u-space-5;
   padding-block: $u-space-5 40px;
   overflow-wrap: anywhere;
+  & [hidden] { display: none; }
 
   &__intro, &__selection, &__perfume {
     display: grid;
@@ -25,8 +26,12 @@
     @include row(2, var(--compare-column-gutter));
   }
 
-  &__selection { grid-column: 1 / -1; }
-  &__perfume { grid-column: 1; }
+  &__selection { grid-column: 1 / -1; grid-row: 1; }
+  &__perfume {
+    grid-column: 1;
+    grid-row: 2 / span 5;
+    grid-template-rows: subgrid;
+  }
   &__perfume[data-compare-slot="2"] { grid-column: 2; }
 
   &__change {
@@ -35,13 +40,31 @@
     text-decoration: underline;
   }
 
+  &__media {
+    display: grid;
+    aspect-ratio: 435 / 360;
+    background: $color-surface-alt;
+
+    picture, .compare-page__placeholder { grid-area: 1 / 1; }
+    picture { min-height: 0; }
+    picture:not([hidden]) + .compare-page__placeholder { display: none; }
+  }
+
+  &__placeholder {
+    align-self: center;
+    padding: $u-space-2;
+    color: $u-color-muted;
+    text-align: center;
+  }
+
   &__image {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 435 / 360;
+    height: 100%;
     object-fit: cover;
   }
+
+  &__remove { margin-block-start: $u-space-2; }
 
   &__table {
     width: 100%;
@@ -81,10 +104,11 @@
       gap: 0;
     }
 
-    &__selection { grid-column: 1; }
+    &__selection { grid-column: 1; grid-row: 1 / span 5; }
 
     &__perfume {
       grid-column: 2;
+      grid-row: 1 / span 5;
       padding-inline-start: var(--compare-column-gutter);
 
       &[data-compare-slot="2"] { grid-column: 3; }
@@ -112,6 +136,7 @@
     }
 
     &__overview { min-height: 502px; }
+    [data-compare-table] { margin-block-start: $u-space-5; }
     &__table tfoot td { padding-block: 40px $u-space-4; }
   }
 }

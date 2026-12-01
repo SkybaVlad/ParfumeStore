@@ -1,43 +1,13 @@
-<%
-const assetUrl = (path) => "%BASE_URL%" + path;
-const currency = new Intl.NumberFormat("en", {
-  style: "currency", currency: "UAH", currencyDisplay: "narrowSymbol",
-});
-const items = products.map((product) => ({
-  ...product,
-  detailsUrl: "%BASE_URL%src/pages/details.html?id=" + encodeURIComponent(product.id),
-  availableVariants: Array.isArray(product.variants) ? product.variants.filter((variant) =>
-    variant?.is_active === true &&
-    typeof variant.id === "string" && variant.id.trim() &&
-    Number.isInteger(variant.volume_ml) && variant.volume_ml > 0 &&
-    typeof variant.price === "string" && /^\d+\.\d{2}$/.test(variant.price) &&
-    Number.isInteger(variant.quantity_in_stock) && variant.quantity_in_stock > 0
-  ) : [],
-}));
-const brands = [...new Set(items.map(({ brand }) => brand))].sort();
-const volumeOptions = (variants) => [...new Set(variants.map(({ volume_ml }) => volume_ml))]
-  .sort((a, b) => a - b);
-const volumes = volumeOptions(items.flatMap(({ availableVariants }) => availableVariants));
-const option = (value, key) => [value, t(key), key];
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": items.map(({ id, name, brand, images, description, detailsUrl }) => ({
-    "@type": "Product",
-    productID: id,
-    name,
-    brand: { "@type": "Brand", name: brand },
-    image: images.map(assetUrl),
-    description,
-    url: detailsUrl,
-  })),
-};
-%>
-<script type="application/ld+json"><%- JSON.stringify(structuredData).replace(/</g, "\\u003c") %></script>
+<% const option = (value, key) => [value, t(key), key]; %>
 <main class="catalog-page container">
   <header class="catalog-page__intro">
     <h1 data-i18n="catalog.heading"><%= t("catalog.heading") %></h1>
     <p data-i18n="catalog.intro"><%= t("catalog.intro") %></p>
   </header>
+  <p>
+    <a href="%BASE_URL%src/pages/compare.html"><%= t("compare.heading") %></a>
+    <span data-compare-status role="status"></span>
+  </p>
 
   <aside class="catalog-page__filters" aria-label="<%= t("catalog.filters") %>" data-i18n-aria-label="catalog.filters">
     <div class="catalog-page__search" role="search">
@@ -49,7 +19,7 @@ const structuredData = {
     </div>
     <%- include("dropdown", { dropdown: {
       id: "catalog-brand", name: "brand", label: t("catalog.brand"), labelKey: "catalog.brand",
-      options: [option("", "catalog.allBrands"), ...brands.map((brand) => [brand, brand])],
+      options: [option("", "catalog.allBrands")],
     } }) %>
     <%- include("dropdown", { dropdown: {
       id: "catalog-price", name: "priceRange", label: t("catalog.priceRange"), labelKey: "catalog.priceRange",
@@ -65,17 +35,14 @@ const structuredData = {
     } }) %>
     <%- include("dropdown", { dropdown: {
       id: "catalog-volume", name: "volume", label: t("catalog.volume"), labelKey: "catalog.volume",
-      options: [
-        option("", "catalog.allVolumes"),
-        ...volumes.map((volume) => [volume, t("catalog.millilitres", { volume }), "catalog.millilitres"]),
-      ],
+      options: [option("", "catalog.allVolumes")],
     } }) %>
   </aside>
 
   <section class="catalog-page__results" aria-labelledby="catalog-results-title">
     <h2 class="catalog-page__results-title" id="catalog-results-title" data-i18n="catalog.results"><%= t("catalog.results") %></h2>
     <div class="catalog-page__toolbar">
-      <p data-i18n="catalog.resultCount"><%= t("catalog.resultCount", { count: items.length }) %></p>
+      <p data-catalog-status role="status"><%= t("catalog.loading") %></p>
       <%- include("dropdown", { dropdown: {
         id: "catalog-sort", name: "sort", label: t("catalog.sort"), labelKey: "catalog.sort",
         options: [
@@ -86,39 +53,15 @@ const structuredData = {
       } }) %>
     </div>
 
-    <div class="catalog-page__grid">
-      <% for (const { id, name, brand, images, detailsUrl, availableVariants } of items) {
-        const image = images[0];
-        const imageWebpSrcset = image && [360, 720, 1024]
-          .map((width) => [image.replace(/\.jpg$/i, "-" + width + ".webp"), width])
-          .filter(([path]) => path !== image && hasPublicAsset(path))
-          .map(([path, width]) => assetUrl(path) + " " + width + "w")
-          .join(", ");
-        const availableVolumes = volumeOptions(availableVariants);
-        const preferred = availableVariants.find(({ volume_ml }) => volume_ml === 50)
-          ?? availableVariants.find(({ volume_ml }) => volume_ml === availableVolumes[0]);
-        const priceKey = preferred ? "catalog.variantPrice" : "catalog.priceUnavailable";
-        const price = preferred
-          ? t(priceKey, {
-            price: currency.format(preferred.price),
-            volume: t("catalog.millilitres", { volume: preferred.volume_ml }),
-          })
-          : t(priceKey);
-      %>
-        <%- include("product-card", { product: {
-          id, name, brand, detailsUrl, price, priceKey, showCompare: true,
-          volumes: availableVolumes.length
-            ? availableVolumes.map((volume) => t("catalog.millilitres", { volume })).join(" · ")
-            : t("catalog.volumesUnavailable"),
-          volumesKey: availableVolumes.length ? undefined : "catalog.volumesUnavailable",
-          image: image && assetUrl(image),
-          imageAlt: t("productCard.imageAlt", { name }),
-          imageAltKey: "productCard.imageAlt",
-          imageWebpSrcset,
-          imageSizes: "(min-width: 1280px) 282px, (min-width: 768px) min(588px, calc((100vw - 56px) / 2)), calc(100vw - 32px)",
-        } }) %>
-      <% } %>
+    <div data-catalog-retry hidden>
+      <%- include("button", { label: t("catalog.retry"), labelKey: "catalog.retry", variant: "secondary", disabled: false }) %>
     </div>
+    <div class="catalog-page__grid" data-catalog-grid aria-busy="true"></div>
+    <template id="catalog-product-card">
+      <%- include("product-card", { product: {
+        name: "", brand: "", volumes: "", price: "", detailsUrl: "#", showCompare: true,
+      } }) %>
+    </template>
   </section>
 
   <nav class="catalog-page__pagination" aria-label="<%= t("catalog.pagination") %>" data-i18n-aria-label="catalog.pagination">
@@ -130,7 +73,7 @@ const structuredData = {
       </li>
       <li>
         <span class="catalog-page__page-number" role="group" aria-current="page"
-          aria-label="<%= t("catalog.page", { page: 1 }) %>" data-i18n-aria-label="catalog.page"><span aria-hidden="true">1</span></span>
+          aria-label="<%= t("catalog.page", { page: 1 }) %>"><span aria-hidden="true">1</span></span>
       </li>
       <li>
         <%- include("button", {
