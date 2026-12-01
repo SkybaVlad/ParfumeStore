@@ -12,6 +12,7 @@
     <h1>AROMA Components</h1>
     <section>
       <h2>Buttons</h2>
+      <p>Style samples only. These buttons have no assigned action.</p>
       <div class="component-preview__group">
         <% for (const [variant, label] of [["primary", "Primary"], ["secondary", "Secondary"], ["ghost", "Ghost"]]) { %>
           <% for (const disabled of [false, true]) { %>
@@ -56,7 +57,7 @@
           name: "Golden Reverie",
           volumes: "1 ml · 30 ml · 50 ml",
           price: "3 912 ₴",
-          detailsUrl: "./details.html",
+          detailsUrl: "./details.html?id=golden-reverie",
         };
         %>
         <%- include("product-card", { product }) %>

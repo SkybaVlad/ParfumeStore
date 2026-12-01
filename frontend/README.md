@@ -55,8 +55,8 @@ npm run preview:vite
 
 The build runs ESLint 9 before Vite and writes to `dist/`. The root entry
 is `dist/index.html`. The entries under `src/pages/` retain their paths in
-the output, including `dist/src/pages/catalog.html`. Several pages are
-currently HTML placeholders.
+the output, including `dist/src/pages/catalog.html`. Lab 4 registration
+writes are available through `npm run dev:vite` in mock mode.
 
 Preview runs at http://localhost:4173. To run the Lab 4 mock API alongside
 preview, start json-server in a second terminal from this directory.

@@ -55,7 +55,7 @@ test("resolves distinct variants in input order with one request per product", a
 test("distinguishes a missing product and missing variant and leaves prices unknown", async () => {
   const { adapter } = mockAdapter();
   const missingProduct = { ...bottle, productId: "missing", variantId: "missing-50ml" };
-  const missingVariant = { ...bottle, productId: rose.id, variantId: "rose-veil-50ml" };
+  const missingVariant = { ...bottle, productId: rose.id, variantId: "missing-variant" };
   const snapshot = await adapter.fromMock([missingProduct, missingVariant]);
   assert.deepEqual(snapshot.items.map(({ productId, variantId, quantity }) =>
     ({ productId, variantId, quantity })), [missingProduct, missingVariant]);

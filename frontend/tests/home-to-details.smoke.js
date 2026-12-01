@@ -9,6 +9,7 @@ import test from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath, URL } from "node:url";
 import jsonServer from "json-server";
+import catalogMiddleware from "../api/catalog.cjs";
 import { build, createServer, preview } from "vite";
 import config, { readProfileOrderDetail } from "../vite.config.js";
 
@@ -657,7 +658,12 @@ async function verifyReviewSignInReturn({ send, evaluate, events }, home, candid
   assert.equal((await send("Page.navigate", { url: destination.href })).errorText, undefined);
   await until(() => evaluate((url, productName) => {
     const doc = globalThis.document;
-    return globalThis.location.href === url && doc.readyState === "complete" &&
+    const current = new URL(globalThis.location.href);
+    // Catalog initializes the Lab 4 list hash on load.
+    if (!productName && current.hash === "#/list") {
+      current.hash = "";
+    }
+    return current.href === url && doc.readyState === "complete" &&
       (!productName || (doc.querySelector("#perfume-name")?.textContent === productName &&
         doc.querySelector("[data-details-content]")?.hidden === false));
   }, destination.href, productName), "the validated review return destination");
@@ -1467,6 +1473,26 @@ async function verifyProfileFormState({ send, evaluate, click, events }, url, wi
     cards: 4, detailsVisible: true, footerVisible: true, overflow: false,
   });
 
+  assert.deepEqual(await evaluate(() => {
+    const doc = globalThis.document;
+    return ["Sign Out", "Addresses"].map((label) => {
+      const button = [...doc.querySelectorAll(".profile__account button")].find((item) => item.textContent === label);
+      const note = doc.getElementById(button.getAttribute("aria-describedby"));
+      return [button.disabled, button.checkVisibility(), note?.checkVisibility()];
+    });
+  }), [[true, true, true], [true, width === 1440, width === 1440]]);
+
+  if (width === 1440) {
+    assert.equal(await evaluate(() => globalThis.document.querySelector('a[href="#personal-information"]').getAttribute("aria-current")), "location");
+    for (const target of ["order-history", "personal-information"]) {
+      await click('a[href="#' + target + '"]');
+      assert.deepEqual(await evaluate(() => [
+        globalThis.location.hash,
+        ...["personal-information", "order-history"].map((id) => globalThis.document.getElementById(id).checkVisibility()),
+      ]), ["#" + target, true, true]);
+    }
+  }
+
   const history = () => evaluate(() => [...globalThis.document.querySelectorAll(".profile__history .profile-order")]
     .map((card) => card.outerHTML));
   const originalHistory = await history();
@@ -1808,7 +1834,165 @@ async function verifyProfileFormState({ send, evaluate, click, events }, url, wi
     (["Document", "XHR", "Fetch"].includes(params.type) || params.request.method !== "GET")), []);
 }
 
-test("Store previews work across mobile and desktop widths", { timeout: 60000 }, async (t) => {
+async function verifyRouteMatrix({ send, evaluate, events }, origin) {
+  const routes = new Map([
+    ["/", "[data-featured-grid] .product-card"],
+    ["/src/pages/catalog.html", "[data-catalog-grid] .product-card"],
+    ["/src/pages/details.html?id=golden-reverie", "[data-details-content]:not([hidden])"],
+    ["/src/pages/cart.html", "#cart-title"],
+    ["/src/pages/compare.html", "[data-compare-count]"],
+    ["/src/pages/checkout.html", "#checkout-title"],
+    ["/src/pages/profile.html", ".profile h1"],
+    ["/src/pages/register.html", "#register-status"],
+    ["/src/pages/signin.html", "#signin-status"],
+    ["/src/pages/components.html", "main"],
+  ]);
+  for (const width of [360, 768, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
+    for (const [path, ready] of routes) {
+      events.length = 0;
+      const url = new URL(path, origin);
+      assert.equal((await send("Page.navigate", { url: url.href })).errorText, undefined);
+      const label = width + "px " + path;
+      await until(() => evaluate((path, ready) => {
+        const doc = globalThis.document;
+        return globalThis.location.pathname + globalThis.location.search === path &&
+          doc.readyState === "complete" && Boolean(doc.querySelector(ready));
+      }, path, ready), label);
+      const page = await evaluate(async () => {
+        const doc = globalThis.document;
+        await doc.fonts.ready;
+        const ids = [...doc.querySelectorAll("[id]")].map(({ id }) => id);
+        return {
+          duplicateIds: ids.filter((id, index) => ids.indexOf(id) !== index),
+          overflow: doc.documentElement.scrollWidth > doc.documentElement.clientWidth,
+          shell: Boolean(doc.querySelector("header a")),
+          font: [...doc.fonts].some(({ status }) => status === "loaded"),
+          footer: Boolean(doc.querySelector("footer")),
+        };
+      });
+      assert.deepEqual(page, {
+        duplicateIds: [], overflow: false, shell: true, font: true,
+        footer: !/\/(signin|register)\.html$/.test(path),
+      }, label);
+      const errors = events.filter(({ method, params }) =>
+        method === "Runtime.exceptionThrown" ||
+        (method === "Runtime.consoleAPICalled" && params.type === "error") ||
+        (method === "Log.entryAdded" && params.entry.level === "error") ||
+        (method === "Network.responseReceived" && params.response.status >= 400) ||
+        (method === "Network.loadingFailed" && !params.canceled));
+      assert.deepEqual(errors.map(({ method, params }) =>
+        params.response?.url ?? params.entry?.text ?? params.errorText ?? method), [], label);
+    }
+  }
+}
+
+async function verifyComponentLinks({ send, evaluate, click }, origin) {
+  await send("Page.navigate", { url: new URL("src/pages/components.html", origin).href });
+  await until(() => evaluate(() => globalThis.document.querySelectorAll(".component-preview__cards .product-card__action").length === 2),
+    "both Components product examples");
+  for (const position of [1, 2]) {
+    await click(".component-preview__cards .product-card:nth-child(" + position + ") .product-card__action");
+    await until(() => evaluate(() => globalThis.location.search === "?id=golden-reverie" &&
+      globalThis.document.querySelector("#perfume-name")?.textContent === "Golden Reverie"),
+    "Golden Reverie from Components");
+    await send("Page.navigate", { url: new URL("src/pages/components.html", origin).href });
+    await until(() => evaluate(() => globalThis.location.pathname.endsWith("/components.html") &&
+      globalThis.document.querySelectorAll(".component-preview__cards .product-card__action").length === 2),
+    "Components after navigation");
+  }
+}
+
+async function verifyLab4Navigation({ send, evaluate, click }, home, apiOrigin) {
+  const countCards = (count) => globalThis.document.querySelectorAll("[data-catalog-grid] .product-card").length === count;
+  await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await send("Page.navigate", { url: home });
+  await until(() => evaluate(() => globalThis.document.readyState === "complete" &&
+    Boolean(globalThis.document.querySelector(".home-page__cta"))), "Home Shop Now");
+  await click(".home-page__cta");
+  await until(() => evaluate(countCards, 12), "the first Catalog page");
+  await click(".catalog-page__pagination li:last-child button");
+  await until(() => evaluate(() => new URL(globalThis.location.href).searchParams.get("page") === "2" &&
+    globalThis.document.querySelectorAll("[data-catalog-grid] .product-card").length === 12), "Catalog pagination");
+  await click(".catalog-page__pagination li:first-child button");
+  await until(() => evaluate(countCards, 12), "the restored Catalog page");
+  for (const id of ["golden-reverie", "rose-veil"]) {
+    await click('[data-catalog-grid] [data-product-id="' + id + '"] .product-card__compare');
+  }
+  await click('header a[href$="/compare.html"]');
+  await until(() => evaluate(() => globalThis.document.querySelector("[data-compare-table]")?.checkVisibility()),
+    "two selected products in Compare");
+  assert.deepEqual(await evaluate(() => [...globalThis.document.querySelectorAll(".compare-page__table thead th")]
+    .slice(1).map(({ textContent }) => textContent)), ["Golden Reverie", "Rose Veil"]);
+  await click('header a[href$="/catalog.html"]');
+  await until(() => evaluate(countCards, 12), "Catalog from Compare");
+  await click('header a[href$="/compare.html"]');
+  await until(() => evaluate(() => globalThis.document.querySelector("[data-compare-table]")?.checkVisibility()),
+    "comparison preserved across navigation");
+  await click(".compare-page__details");
+  await until(() => evaluate(() => globalThis.location.search === "?id=golden-reverie" &&
+    globalThis.document.querySelector("#perfume-name")?.textContent === "Golden Reverie"), "Details from Compare");
+  await click('header a[href$="/catalog.html"]');
+  await until(() => evaluate(countCards, 12), "Catalog from Details");
+  await evaluate(() => {
+    const search = globalThis.document.getElementById("catalog-search");
+    search.value = "Golden Reverie";
+    search.dispatchEvent(new globalThis.Event("input", { bubbles: true }));
+  });
+  await until(() => evaluate(countCards, 1), "the filtered Catalog result");
+  await evaluate(() => {
+    const doc = globalThis.document;
+    for (const [id, value] of [["catalog-volume", "2"], ["catalog-price", "0-1000"]]) {
+      const select = doc.getElementById(id);
+      select.value = value;
+      select.dispatchEvent(new globalThis.Event("change", { bubbles: true }));
+    }
+  });
+  await until(() => evaluate(() => globalThis.document.querySelector("[data-catalog-grid] .price")?.textContent.includes("290")),
+    "Catalog displays the variant matching both volume and price");
+  await click('[data-catalog-grid] [data-product-id="golden-reverie"] .product-card__action');
+  await until(() => evaluate(() => globalThis.location.search === "?id=golden-reverie" &&
+    globalThis.document.querySelector("#perfume-name")?.textContent === "Golden Reverie"),
+  "Details from Catalog");
+
+  await send("Page.navigate", { url: new URL("src/pages/signin.html", home).href });
+  await until(() => evaluate(() => {
+    const doc = globalThis.document;
+    return doc.readyState === "complete" && Boolean(doc.querySelector("#signin-status")?.closest("form").noValidate);
+  }), "Sign In");
+  await evaluate(() => {
+    const doc = globalThis.document;
+    const form = doc.querySelector("form");
+    form.elements.email.value = "browser-audit@example.test";
+    form.elements.password.value = "fixture-password";
+    form.requestSubmit();
+  });
+  assert.match(await evaluate(() => globalThis.document.getElementById("signin-status").textContent), /unavailable/i);
+  await evaluate(() => globalThis.document.querySelector('a[href$="/register.html"]').click());
+  await until(() => evaluate(() => {
+    const status = globalThis.document.querySelector("#register-status");
+    return Boolean(status?.closest("form").noValidate);
+  }), "Registration from Sign In");
+  await evaluate(() => globalThis.document.querySelector("form").requestSubmit());
+  assert.equal(await evaluate(() => globalThis.document.activeElement.getAttribute("aria-invalid")), "true");
+  await evaluate(() => {
+    const form = globalThis.document.querySelector("form");
+    form.elements.name.value = "Browser Audit";
+    form.elements.email.value = "browser-audit@example.test";
+    form.querySelectorAll('input[type="password"]').forEach((input) => { input.value = "fixture-password"; });
+    form.requestSubmit();
+  });
+  await until(async () => {
+    const response = await globalThis.fetch(apiOrigin + "/registration_requests");
+    const [record] = await response.json();
+    return record;
+  }, "Registration request recorded by json-server");
+  const [record] = await (await globalThis.fetch(apiOrigin + "/registration_requests")).json();
+  assert.deepEqual(Object.keys(record).sort(), ["email", "full_name", "id"]);
+  assert.equal(record.email, "browser-audit@example.test");
+}
+
+test("Store previews work across mobile and desktop widths", { timeout: 120000 }, async (t) => {
   const temp = mkdtempSync(join(tmpdir(), "aroma-smoke-"));
   const mock = jsonServer.create();
   mock.use(jsonServer.defaults({ logger: false }));
@@ -1846,7 +2030,10 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
     }
     next();
   });
-  mock.use(jsonServer.router(database));
+  const mockRouter = jsonServer.router(database);
+  mock.db = mockRouter.db;
+  mock.use(catalogMiddleware);
+  mock.use(mockRouter);
   const mockServer = mock.listen(0, "127.0.0.1");
   t.after(() => new Promise((resolve) => mockServer.close(resolve)));
   await once(mockServer, "listening");
@@ -2021,11 +2208,22 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
     await send("Emulation.setScrollbarsHidden", { hidden: false });
   }
 
+  await t.test("every development route loads at all three viewport widths", () => verifyRouteMatrix({ send, evaluate, events }, home));
+
   assert(methods.length > 0);
   assert(methods.every((method) => method === "GET"), "Mock inventory requests must be read-only");
   const response = await globalThis.fetch(apiOrigin + "/aroma_products?id=golden-reverie");
   const [current] = await response.json();
   assert.deepEqual(current.variants, initialVariants);
+
+  await t.test("Components example links open the matching perfume", () => verifyComponentLinks({ send, evaluate, click }, home));
+
+  if (env.AROMA_AUDIT_DEV_ORIGIN) {
+    await t.test("documented development startup serves all registered routes", () =>
+      verifyRouteMatrix({ send, evaluate, events }, env.AROMA_AUDIT_DEV_ORIGIN));
+  }
+
+  await t.test("Lab 4 navigation and Registration use json-server", () => verifyLab4Navigation({ send, evaluate, click }, home, apiOrigin));
 
   await t.test("FastAPI development mode isolates mock cart storage and requests", async (subtest) => {
     env.VITE_API_MODE = "fastapi";
@@ -2088,13 +2286,23 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
     const assets = readdirSync(outDir, { recursive: true }).filter((file) => /\.m?js$/.test(file));
     assert(assets.length > 0, "Production build must emit JavaScript");
     for (const file of assets) {
+      assert.doesNotMatch(readFileSync(join(outDir, file), "utf8"), /\/registration_requests/, file);
+    }
+    for (const file of assets) {
       assert.doesNotMatch(readFileSync(join(outDir, file), "utf8"),
         /mock-cart-(?:handoff|storage)|aroma:mock:cart:v1|Checking mock cart availability|Could not save the mock cart/,
         file);
     }
     const previewArtifacts = readdirSync(outDir, { recursive: true })
       .filter((file) => /\.(html|js|map)$/.test(file));
+    for (const file of previewArtifacts.filter((path) => path.endsWith(".map"))) {
+      const map = JSON.parse(readFileSync(join(outDir, file), "utf8"));
+      assert(!map.sourcesContent?.some((source) => typeof source === "string"), file);
+    }
     for (const file of previewArtifacts) {
+      assert.doesNotMatch(readFileSync(join(outDir, file), "utf8"),
+        /setupMockAdd|mock-cart-(?:handoff|storage)|aroma:mock:cart:v1|Checking mock cart availability/,
+        file);
       assert.doesNotMatch(readFileSync(join(outDir, file), "utf8"),
         /Review overlay previews|review-rating-preview|review-rating-error|review-display-name-error|component-preview__open-review|review-overlay__cancel|review-preview-notice|Development simulation only|review-overlay__back|details-review-preview|review-preview-trigger/, file);
     }
@@ -2116,7 +2324,23 @@ test("Store previews work across mobile and desktop widths", { timeout: 60000 },
     });
     subtest.after(() => new Promise((resolve) => server.httpServer.close(resolve)));
     const origin = "http://127.0.0.1:" + server.httpServer.address().port;
+    await verifyRouteMatrix({ send, evaluate, events }, origin);
+    await verifyComponentLinks({ send, evaluate, click }, origin);
     await verifyIsolatedCartMode({ send, evaluate, events }, origin, true);
+    await send("Page.navigate", { url: new URL("src/pages/register.html", origin).href });
+    await until(() => evaluate(() => globalThis.document.getElementById("register-status")?.closest("form").noValidate),
+      "production Registration validation ready");
+    events.length = 0;
+    await evaluate(() => {
+      const form = globalThis.document.querySelector("form");
+      form.elements.name.value = "Browser Audit";
+      form.elements.email.value = "browser-audit@example.test";
+      form.querySelectorAll('input[type="password"]').forEach((input) => { input.value = "fixture-password"; });
+      form.requestSubmit();
+    });
+    assert.match(await evaluate(() => globalThis.document.getElementById("register-status").textContent), /unavailable/i);
+    assert.equal(events.some(({ method, params }) =>
+      method === "Network.requestWillBeSent" && params.request.method === "POST"), false);
   });
 });
 

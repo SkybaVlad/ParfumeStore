@@ -18,9 +18,11 @@ const fields = [
     <div class="profile__account-links">
       <%- include("button", { label: "Personal Details", variant: "primary", href: "#personal-information", ariaLabel: "Personal Details", ariaCurrent: "location" }) %>
       <%- include("button", { label: "Order History", variant: "ghost", href: "#order-history", ariaLabel: "Order History" }) %>
-      <%- include("button", { label: "Addresses", variant: "ghost", disabled: true, extraClass: "profile__inactive" }) %>
+      <%- include("button", { label: "Addresses", describedBy: "addresses-note", variant: "ghost", disabled: true, extraClass: "profile__inactive" }) %>
     </div>
-    <%- include("button", { label: "Sign Out", variant: "ghost", disabled: true, extraClass: "profile__inactive" }) %>
+    <%- include("button", { label: "Sign Out", describedBy: "sign-out-note", variant: "ghost", disabled: true, extraClass: "profile__inactive" }) %>
+    <p id="sign-out-note" class="profile__muted caption">Sign Out is unavailable until account sessions are supported.</p>
+    <p id="addresses-note" class="profile__account-links profile__muted caption">Address management is unavailable.</p>
   </aside>
   <div class="profile__content">
     <section class="profile__personal" aria-labelledby="personal-information">

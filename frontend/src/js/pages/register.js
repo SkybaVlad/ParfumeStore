@@ -1,5 +1,4 @@
 import messages from "../../i18n/en.json";
-import { RegistrationService } from "../services/registration-service.js";
 
 const form = document.querySelector(".auth-page--register .auth-page__form");
 const { name: fullName, email } = form.elements;
@@ -14,11 +13,20 @@ const requiredMessages = [
 ];
 const status = document.getElementById("register-status");
 const submitButton = form.querySelector('button[type="submit"]');
-const registration = new RegistrationService();
+let registration = null;
+if (import.meta.env.DEV) {
+  const { apiSettings } = await import("../api/http.js");
+  if (apiSettings.mode === "mock") {
+    const { RegistrationService } = await import("../services/registration-service.js");
+    registration = new RegistrationService();
+  }
+}
 let saving = false;
 
 fullName.pattern = ".*\\S.*";
-status.textContent = "";
+if (registration) {
+  status.textContent = "";
+}
 status.setAttribute("role", "status");
 
 const feedback = fields.map((field) => {
@@ -73,7 +81,9 @@ fields.forEach((field, index) => {
     if (saving) {
       return;
     }
-    status.textContent = "";
+    if (registration) {
+      status.textContent = "";
+    }
     if (field.hasAttribute("aria-invalid")) {
       validate(field, index);
     }
@@ -99,8 +109,13 @@ form.addEventListener("submit", async (event) => {
   const results = fields.map(validate);
   const firstInvalid = results.indexOf(false);
   if (firstInvalid !== -1) {
-    status.textContent = "";
+    if (registration) {
+      status.textContent = "";
+    }
     fields[firstInvalid].focus();
+    return;
+  }
+  if (!registration) {
     return;
   }
   setSaving(true);

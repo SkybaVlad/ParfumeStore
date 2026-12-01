@@ -5,7 +5,7 @@ const textKey = typeof labelKey === "undefined" ? "" : labelKey;
 const accessibleKey = typeof ariaLabelKey === "undefined" ? "" : ariaLabelKey;
 %>
 <% if (typeof href !== "undefined") { %>
-  <a class="<%= classes %>" href="<%= href %>" aria-label="<%= ariaLabel %>"<% if (textKey) { %> data-i18n="<%= textKey %>"<% } %><% if (accessibleKey) { %> data-i18n-aria-label="<%= accessibleKey %>"<% } %>><%= label %></a>
+  <a class="<%= classes %>" href="<%= href %>" aria-label="<%= ariaLabel %>"<% if (typeof ariaCurrent !== "undefined") { %> aria-current="<%= ariaCurrent %>"<% } %><% if (textKey) { %> data-i18n="<%= textKey %>"<% } %><% if (accessibleKey) { %> data-i18n-aria-label="<%= accessibleKey %>"<% } %>><%= label %></a>
 <% } else { %>
-  <button type="<%= typeof type === "undefined" ? "button" : type %>" class="<%= classes %>"<% if (disabled) { %> disabled<% } %><% if (textKey) { %> data-i18n="<%= textKey %>"<% } %>><%= label %></button>
+  <button type="<%= typeof type === "undefined" ? "button" : type %>" class="<%= classes %>"<% if (disabled) { %> disabled<% } %><% if (typeof describedBy !== 'undefined') { %> aria-describedby="<%= describedBy %>"<% } %><% if (textKey) { %> data-i18n="<%= textKey %>"<% } %>><%= label %></button>
 <% } %>
