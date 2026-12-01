@@ -1,5 +1,8 @@
 {
   "registration_requests": [],
+  "aroma_lab_ratings": [
+    { "id": 1, "rating": 4 }
+  ],
   "aroma_products": [
     {
       "id": "golden-reverie",
