@@ -58,32 +58,34 @@ async function loadImage(product) {
 async function selectFeatured() {
   const pictured = [];
   const unpictured = [];
-  let page = 1;
-  while (pictured.length < limit) {
-    const result = await service.listMockCatalog({ sort: "featured", page });
-    const entries = result.items.filter(({ product }) =>
+  const products = (await service.listMockPerfumes()).filter((product) =>
       typeof product?.id === "string" && product.id.length <= 100 &&
       /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.id) &&
       typeof product.name === "string" && product.name.trim()
-    );
-    const images = await Promise.all(entries.map(({ product }) => loadImage(product)));
-    entries.forEach((entry, index) => {
-      const image = images[index];
-      if (image) {
-        pictured.push({ ...entry, image });
-      } else if (unpictured.length < limit) {
-        unpictured.push(entry);
-      }
-    });
-    if (result.page !== page || page * result.pageSize >= result.total) {
+  );
+  for (const product of products) {
+    const image = await loadImage(product);
+    if (image) {
+      pictured.push({ product, image });
+    } else if (unpictured.length < limit) {
+      unpictured.push({ product });
+    }
+    if (pictured.length === limit) {
       break;
     }
-    page += 1;
   }
   return pictured.concat(unpictured).slice(0, limit);
 }
 
-function createCard({ product, preferred, image }) {
+function createCard({ product, image }) {
+  const variants = Array.isArray(product.variants) ? product.variants : [];
+  const available = variants.filter((variant) =>
+    variant?.is_active === true &&
+    Number.isInteger(variant.volume_ml) && variant.volume_ml > 0 &&
+    Number.isInteger(variant.quantity_in_stock) && variant.quantity_in_stock > 0 &&
+    typeof variant.price === "string" && /^\d+\.\d{2}$/.test(variant.price)
+  ).sort((a, b) => a.volume_ml - b.volume_ml);
+  const preferred = available.find(({ volume_ml }) => volume_ml === 50) ?? available[0];
   const card = template.content.firstElementChild.cloneNode(true);
   card.dataset.productId = product.id;
   card.querySelector(".product-card__name").textContent = product.name;
@@ -96,7 +98,7 @@ function createCard({ product, preferred, image }) {
     : messages["catalog.priceUnavailable"];
 
   const link = card.querySelector(".product-card__action");
-  const url = new URL(link.href);
+  const url = new URL(link.getAttribute("href"), document.baseURI);
   url.searchParams.set("id", product.id);
   link.href = url.href;
   link.setAttribute("aria-label", translate("productCard.viewDetailsFor", { name: product.name }));
