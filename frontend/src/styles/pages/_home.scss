@@ -25,7 +25,7 @@
   &__copy h1, &__copy p, &__featured h2 { margin: 0; }
 
   &__eyebrow {
-    color: $color-primary-hover;
+    color: $u-color-accent;
     font-size: 13px;
     letter-spacing: tracking(2.08px, 13px);
     text-transform: uppercase;
@@ -50,7 +50,7 @@
   &__featured {
     padding-block: $u-space-2 40px;
 
-    .product-card__meta, .product-card__volumes { color: $color-primary-hover; }
+    .product-card__volumes { color: $color-primary-hover; }
   }
 
   &__grid {
