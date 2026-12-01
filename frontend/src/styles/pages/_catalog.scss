@@ -6,13 +6,13 @@
   gap: $u-space-5;
   padding-block: $u-space-5 40px;
 
-  &__intro, &__filters, &__toolbar, &__grid, &__page-list {
+  &__intro, &__filters, &__toolbar, &__grid {
     display: grid;
   }
 
   &__intro, &__toolbar { gap: $u-space-2; }
 
-  &__intro h1, &__intro p, &__toolbar h2, &__toolbar p { margin: 0; }
+  &__intro h1, &__intro p, &__results-title, &__toolbar p { margin: 0; }
   &__intro p, &__toolbar p { color: $u-color-muted; }
 
   &__filters {
@@ -24,6 +24,14 @@
   &__search .field { background: transparent; }
   &__search .field__input::placeholder { color: $u-color-muted; }
   &__toolbar .dropdown { margin-block-start: $u-space-2; }
+
+  &__results-title {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 
   &__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -47,20 +55,25 @@
   }
 
   &__page-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: $u-space-2;
+    @include flex-center($u-space-2);
+    justify-content: center;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
 
-    li:has([aria-current="page"]) {
-      grid-area: 1 / 1 / 2 / -1;
-      display: grid;
-      place-items: center;
-      min-height: 48px;
+  &__page-number {
+    display: grid;
+    place-items: center;
+    min-inline-size: 40px;
+    min-block-size: 40px;
+    padding-inline: $u-space-2;
+    border-radius: 8px;
+
+    &[aria-current="page"] {
+      background: $u-color-text;
+      color: $u-color-bg;
     }
-
-    .button { width: 100%; }
   }
 
   @include respond(md) {
@@ -74,17 +87,11 @@
       align-items: center;
 
       .dropdown {
-        grid-area: 1 / 2 / 3 / 3;
         margin: 0;
       }
     }
 
-    &__page-list {
-      @include flex-center($u-space-4);
-      justify-content: center;
-
-      li:has([aria-current="page"]) { padding-inline: $u-space-4; }
-    }
+    &__page-list { gap: $u-space-4; }
   }
 
   @include respond(lg) {
