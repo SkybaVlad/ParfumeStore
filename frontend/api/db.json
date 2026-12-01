@@ -45,7 +45,27 @@
         "top": "Lychee, pink pepper",
         "heart": "Rose, peony",
         "base": "White musk, cedarwood"
-      }
+      },
+      "variants": [
+        {
+          "id": "rose-veil-30ml",
+          "sku": "DEV-LAB4-ROSE-VEIL-030",
+          "volume_ml": 30,
+          "price": "2590.00",
+          "quantity_in_stock": 7,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "rose-veil-50ml",
+          "sku": "DEV-LAB4-ROSE-VEIL-050",
+          "volume_ml": 50,
+          "price": "3690.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        }
+      ]
     },
     {
       "id": "midnight-oud",
@@ -53,6 +73,26 @@
       "brand": "AROMA",
       "images": [
         "aroma/home/midnight-oud.jpg"
+      ],
+      "variants": [
+        {
+          "id": "midnight-oud-50ml",
+          "sku": "DEV-LAB4-MIDNIGHT-OUD-050",
+          "volume_ml": 50,
+          "price": "6490.00",
+          "quantity_in_stock": 0,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "midnight-oud-100ml",
+          "sku": "DEV-LAB4-MIDNIGHT-OUD-100",
+          "volume_ml": 100,
+          "price": "8990.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        }
       ]
     },
     {
@@ -61,6 +101,2060 @@
       "brand": "AROMA",
       "images": [
         "aroma/home/neroli-bloom.jpg"
+      ],
+      "variants": [
+        {
+          "id": "neroli-bloom-50ml",
+          "sku": "DEV-LAB4-NEROLI-BLOOM-050",
+          "volume_ml": 50,
+          "price": "3190.00",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "neroli-bloom-100ml",
+          "sku": "DEV-LAB4-NEROLI-BLOOM-100",
+          "volume_ml": 100,
+          "price": "4790.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "salted-vetiver",
+      "name": "Salted Vetiver",
+      "brand": "Cedar & Coast",
+      "notes": {
+        "top": "Grapefruit, sea salt",
+        "heart": "Clary sage, violet leaf",
+        "base": "Vetiver, cedar"
+      },
+      "variants": [
+        {
+          "id": "salted-vetiver-50ml",
+          "sku": "DEV-LAB4-SALTED-VETIVER-050",
+          "volume_ml": 50,
+          "price": "2450.00",
+          "quantity_in_stock": 14,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "salted-vetiver-100ml",
+          "sku": "DEV-LAB4-SALTED-VETIVER-100",
+          "volume_ml": 100,
+          "price": "3750.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "dune-cypress",
+      "name": "Dune Cypress",
+      "brand": "Cedar & Coast",
+      "notes": {
+        "top": "Lemon peel, juniper",
+        "heart": "Cypress, lavender",
+        "base": "Dry cedar, musk"
+      },
+      "variants": [
+        {
+          "id": "dune-cypress-30ml",
+          "sku": "DEV-LAB4-DUNE-CYPRESS-030",
+          "volume_ml": 30,
+          "price": "1590.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "dune-cypress-50ml",
+          "sku": "DEV-LAB4-DUNE-CYPRESS-050",
+          "volume_ml": 50,
+          "price": "2290.00",
+          "quantity_in_stock": 11,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "driftwood-tea",
+      "name": "Driftwood Tea",
+      "brand": "Cedar & Coast",
+      "notes": {
+        "top": "Yuzu, mint",
+        "heart": "Green tea, sage",
+        "base": "Driftwood, white musk"
+      },
+      "variants": [
+        {
+          "id": "driftwood-tea-10ml",
+          "sku": "DEV-LAB4-DRIFTWOOD-TEA-010",
+          "volume_ml": 10,
+          "price": "690.00",
+          "quantity_in_stock": 15,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "driftwood-tea-50ml",
+          "sku": "DEV-LAB4-DRIFTWOOD-TEA-050",
+          "volume_ml": 50,
+          "price": "1999.99",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "pacific-fig",
+      "name": "Pacific Fig",
+      "brand": "Cedar & Coast",
+      "notes": {
+        "top": "Fig leaf, lime",
+        "heart": "Fig, coconut milk",
+        "base": "Sandalwood, amber"
+      },
+      "variants": [
+        {
+          "id": "pacific-fig-30ml",
+          "sku": "DEV-LAB4-PACIFIC-FIG-030",
+          "volume_ml": 30,
+          "price": "1850.00",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "pacific-fig-75ml",
+          "sku": "DEV-LAB4-PACIFIC-FIG-075",
+          "volume_ml": 75,
+          "price": "3390.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "suede-iris",
+      "name": "Suede Iris",
+      "brand": "Atelier Serein",
+      "notes": {
+        "top": "Pink pepper, bergamot",
+        "heart": "Orris, violet",
+        "base": "Suede, tonka bean"
+      },
+      "variants": [
+        {
+          "id": "suede-iris-50ml",
+          "sku": "DEV-LAB4-SUEDE-IRIS-050",
+          "volume_ml": 50,
+          "price": "4990.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "suede-iris-100ml",
+          "sku": "DEV-LAB4-SUEDE-IRIS-100",
+          "volume_ml": 100,
+          "price": "7490.00",
+          "quantity_in_stock": 3,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "black-tea-amber",
+      "name": "Black Tea Amber",
+      "brand": "Atelier Serein",
+      "notes": {
+        "top": "Cardamom, orange peel",
+        "heart": "Black tea, cinnamon",
+        "base": "Benzoin, labdanum"
+      },
+      "variants": [
+        {
+          "id": "black-tea-amber-50ml",
+          "sku": "DEV-LAB4-BLACK-TEA-AMBER-050",
+          "volume_ml": 50,
+          "price": "4290.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "black-tea-amber-100ml",
+          "sku": "DEV-LAB4-BLACK-TEA-AMBER-100",
+          "volume_ml": 100,
+          "price": "6590.00",
+          "quantity_in_stock": 7,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "saffron-library",
+      "name": "Saffron Library",
+      "brand": "Atelier Serein",
+      "notes": {
+        "top": "Saffron, black pepper",
+        "heart": "Papyrus, rose",
+        "base": "Leather, cedar"
+      },
+      "variants": [
+        {
+          "id": "saffron-library-50ml",
+          "sku": "DEV-LAB4-SAFFRON-LIBRARY-050",
+          "volume_ml": 50,
+          "price": "6999.99",
+          "quantity_in_stock": 5,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "saffron-library-75ml",
+          "sku": "DEV-LAB4-SAFFRON-LIBRARY-075",
+          "volume_ml": 75,
+          "price": "9250.00",
+          "quantity_in_stock": 2,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "orris-reserve",
+      "name": "Orris Reserve",
+      "brand": "Atelier Serein",
+      "notes": {
+        "top": "Bergamot, carrot seed",
+        "heart": "Orris butter, iris",
+        "base": "Sandalwood, vanilla"
+      },
+      "variants": [
+        {
+          "id": "orris-reserve-50ml",
+          "sku": "DEV-LAB4-ORRIS-RESERVE-050",
+          "volume_ml": 50,
+          "price": "10000.00",
+          "quantity_in_stock": 3,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "apricot-chypre",
+      "name": "Apricot Chypre",
+      "brand": "Maison Almere",
+      "notes": {
+        "top": "Apricot, bergamot",
+        "heart": "Osmanthus, jasmine",
+        "base": "Oakmoss, patchouli"
+      },
+      "variants": [
+        {
+          "id": "apricot-chypre-50ml",
+          "sku": "DEV-LAB4-APRICOT-CHYPRE-050",
+          "volume_ml": 50,
+          "price": "3999.99",
+          "quantity_in_stock": 11,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "apricot-chypre-100ml",
+          "sku": "DEV-LAB4-APRICOT-CHYPRE-100",
+          "volume_ml": 100,
+          "price": "5890.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "white-peony",
+      "name": "White Peony",
+      "brand": "Maison Almere",
+      "notes": {
+        "top": "Pear, freesia",
+        "heart": "Peony, rose water",
+        "base": "White musk, cedar"
+      },
+      "variants": [
+        {
+          "id": "white-peony-30ml",
+          "sku": "DEV-LAB4-WHITE-PEONY-030",
+          "volume_ml": 30,
+          "price": "1690.00",
+          "quantity_in_stock": 13,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "white-peony-50ml",
+          "sku": "DEV-LAB4-WHITE-PEONY-050",
+          "volume_ml": 50,
+          "price": "2490.00",
+          "quantity_in_stock": 18,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "plum-taffeta",
+      "name": "Plum Taffeta",
+      "brand": "Maison Almere",
+      "notes": {
+        "top": "Plum, pink pepper",
+        "heart": "Rose, violet",
+        "base": "Amber, cashmere wood"
+      },
+      "variants": [
+        {
+          "id": "plum-taffeta-50ml",
+          "sku": "DEV-LAB4-PLUM-TAFFETA-050",
+          "volume_ml": 50,
+          "price": "3490.00",
+          "quantity_in_stock": 7,
+          "is_active": false,
+          "version": 1
+        },
+        {
+          "id": "plum-taffeta-100ml",
+          "sku": "DEV-LAB4-PLUM-TAFFETA-100",
+          "volume_ml": 100,
+          "price": "4990.00",
+          "quantity_in_stock": 3,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "orange-blossom-silk",
+      "name": "Orange Blossom Silk",
+      "brand": "Maison Almere",
+      "notes": {
+        "top": "Petitgrain, mandarin",
+        "heart": "Orange blossom, jasmine",
+        "base": "Benzoin, musk"
+      },
+      "variants": [
+        {
+          "id": "orange-blossom-silk-1ml",
+          "sku": "DEV-LAB4-ORANGE-BLOSSOM-SILK-001",
+          "volume_ml": 1,
+          "price": "160.00",
+          "quantity_in_stock": 21,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "orange-blossom-silk-50ml",
+          "sku": "DEV-LAB4-ORANGE-BLOSSOM-SILK-050",
+          "volume_ml": 50,
+          "price": "2890.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "rain-garden",
+      "name": "Rain Garden",
+      "brand": "Juniper House",
+      "notes": {
+        "top": "Cucumber, lime",
+        "heart": "Cyclamen, green tea",
+        "base": "Musk, moss"
+      },
+      "variants": [
+        {
+          "id": "rain-garden-15ml",
+          "sku": "DEV-LAB4-RAIN-GARDEN-015",
+          "volume_ml": 15,
+          "price": "790.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "rain-garden-50ml",
+          "sku": "DEV-LAB4-RAIN-GARDEN-050",
+          "volume_ml": 50,
+          "price": "2000.00",
+          "quantity_in_stock": 15,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "basil-terrace",
+      "name": "Basil Terrace",
+      "brand": "Juniper House",
+      "notes": {
+        "top": "Basil, lemon zest",
+        "heart": "Neroli, verbena",
+        "base": "Vetiver, white musk"
+      },
+      "variants": [
+        {
+          "id": "basil-terrace-50ml",
+          "sku": "DEV-LAB4-BASIL-TERRACE-050",
+          "volume_ml": 50,
+          "price": "1790.00",
+          "quantity_in_stock": 20,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "basil-terrace-100ml",
+          "sku": "DEV-LAB4-BASIL-TERRACE-100",
+          "volume_ml": 100,
+          "price": "2690.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "pear-orchard",
+      "name": "Pear Orchard",
+      "brand": "Juniper House",
+      "notes": {
+        "top": "Pear, green apple",
+        "heart": "Freesia, magnolia",
+        "base": "Musk, blond woods"
+      },
+      "variants": [
+        {
+          "id": "pear-orchard-30ml",
+          "sku": "DEV-LAB4-PEAR-ORCHARD-030",
+          "volume_ml": 30,
+          "price": "1000.00",
+          "quantity_in_stock": 17,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "pear-orchard-50ml",
+          "sku": "DEV-LAB4-PEAR-ORCHARD-050",
+          "volume_ml": 50,
+          "price": "1590.00",
+          "quantity_in_stock": 16,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "winter-juniper",
+      "name": "Winter Juniper",
+      "brand": "Juniper House",
+      "notes": {
+        "top": "Juniper berry, pepper",
+        "heart": "Pine needle, lavender",
+        "base": "Balsam fir, cedar"
+      },
+      "variants": [
+        {
+          "id": "winter-juniper-30ml",
+          "sku": "DEV-LAB4-WINTER-JUNIPER-030",
+          "volume_ml": 30,
+          "price": "1490.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "winter-juniper-100ml",
+          "sku": "DEV-LAB4-WINTER-JUNIPER-100",
+          "volume_ml": 100,
+          "price": "3290.00",
+          "quantity_in_stock": 5,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "cocoa-tonka",
+      "name": "Cocoa Tonka",
+      "brand": "Velvet Vale",
+      "notes": {
+        "top": "Cacao nib, cinnamon",
+        "heart": "Tonka bean, heliotrope",
+        "base": "Vanilla, benzoin"
+      },
+      "variants": [
+        {
+          "id": "cocoa-tonka-50ml",
+          "sku": "DEV-LAB4-COCOA-TONKA-050",
+          "volume_ml": 50,
+          "price": "3990.00",
+          "quantity_in_stock": 7,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "cocoa-tonka-100ml",
+          "sku": "DEV-LAB4-COCOA-TONKA-100",
+          "volume_ml": 100,
+          "price": "5690.00",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "vanilla-ember",
+      "name": "Vanilla Ember",
+      "brand": "Velvet Vale",
+      "notes": {
+        "top": "Smoked cardamom, pear",
+        "heart": "Vanilla orchid, rum accord",
+        "base": "Vanilla, oak"
+      },
+      "variants": [
+        {
+          "id": "vanilla-ember-50ml",
+          "sku": "DEV-LAB4-VANILLA-EMBER-050",
+          "volume_ml": 50,
+          "price": "4000.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "vanilla-ember-100ml",
+          "sku": "DEV-LAB4-VANILLA-EMBER-100",
+          "volume_ml": 100,
+          "price": "6220.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "honeyed-tobacco",
+      "name": "Honeyed Tobacco",
+      "brand": "Velvet Vale",
+      "notes": {
+        "top": "Orange, clove",
+        "heart": "Honey, tobacco leaf",
+        "base": "Tonka bean, amber"
+      },
+      "variants": [
+        {
+          "id": "honeyed-tobacco-50ml",
+          "sku": "DEV-LAB4-HONEYED-TOBACCO-050",
+          "volume_ml": 50,
+          "price": "5390.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "honeyed-tobacco-100ml",
+          "sku": "DEV-LAB4-HONEYED-TOBACCO-100",
+          "volume_ml": 100,
+          "price": "7790.00",
+          "quantity_in_stock": 2,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "chestnut-cream",
+      "name": "Chestnut Cream",
+      "brand": "Velvet Vale",
+      "notes": {
+        "top": "Chestnut, almond",
+        "heart": "Heliotrope, whipped cream accord",
+        "base": "Sandalwood, vanilla"
+      },
+      "variants": [
+        {
+          "id": "chestnut-cream-30ml",
+          "sku": "DEV-LAB4-CHESTNUT-CREAM-030",
+          "volume_ml": 30,
+          "price": "1890.00",
+          "quantity_in_stock": 3,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "chestnut-cream-50ml",
+          "sku": "DEV-LAB4-CHESTNUT-CREAM-050",
+          "volume_ml": 50,
+          "price": "2890.00",
+          "quantity_in_stock": 0,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "incense-nocturne",
+      "name": "Incense Nocturne",
+      "brand": "Obsidian Atelier",
+      "notes": {
+        "top": "Elemi, black pepper",
+        "heart": "Frankincense, myrrh",
+        "base": "Cedar, labdanum"
+      },
+      "variants": [
+        {
+          "id": "incense-nocturne-50ml",
+          "sku": "DEV-LAB4-INCENSE-NOCTURNE-050",
+          "volume_ml": 50,
+          "price": "7000.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "incense-nocturne-100ml",
+          "sku": "DEV-LAB4-INCENSE-NOCTURNE-100",
+          "volume_ml": 100,
+          "price": "10490.00",
+          "quantity_in_stock": 2,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "smoked-rose",
+      "name": "Smoked Rose",
+      "brand": "Obsidian Atelier",
+      "notes": {
+        "top": "Pink pepper, raspberry",
+        "heart": "Damask rose, incense",
+        "base": "Guaiac wood, patchouli"
+      },
+      "variants": [
+        {
+          "id": "smoked-rose-50ml",
+          "sku": "DEV-LAB4-SMOKED-ROSE-050",
+          "volume_ml": 50,
+          "price": "7490.00",
+          "quantity_in_stock": 5,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "smoked-rose-75ml",
+          "sku": "DEV-LAB4-SMOKED-ROSE-075",
+          "volume_ml": 75,
+          "price": "9999.99",
+          "quantity_in_stock": 1,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "agarwood-absolute",
+      "name": "Agarwood Absolute",
+      "brand": "Obsidian Atelier",
+      "notes": {
+        "top": "Saffron, cardamom",
+        "heart": "Agarwood, rose",
+        "base": "Amber, sandalwood"
+      },
+      "variants": [
+        {
+          "id": "agarwood-absolute-2ml",
+          "sku": "DEV-LAB4-AGARWOOD-ABSOLUTE-002",
+          "volume_ml": 2,
+          "price": "480.00",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "agarwood-absolute-50ml",
+          "sku": "DEV-LAB4-AGARWOOD-ABSOLUTE-050",
+          "volume_ml": 50,
+          "price": "12490.00",
+          "quantity_in_stock": 2,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "magnolia-mist",
+      "name": "Magnolia Mist",
+      "brand": "Flora & Flint",
+      "notes": {
+        "top": "Lemon blossom, pear",
+        "heart": "Magnolia, lily of the valley",
+        "base": "Musk, sandalwood"
+      },
+      "variants": [
+        {
+          "id": "magnolia-mist-50ml",
+          "sku": "DEV-LAB4-MAGNOLIA-MIST-050",
+          "volume_ml": 50,
+          "price": "2590.00",
+          "quantity_in_stock": 17,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "magnolia-mist-100ml",
+          "sku": "DEV-LAB4-MAGNOLIA-MIST-100",
+          "volume_ml": 100,
+          "price": "3790.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "rhubarb-petals",
+      "name": "Rhubarb Petals",
+      "brand": "Flora & Flint",
+      "notes": {
+        "top": "Rhubarb, blackcurrant",
+        "heart": "Rose, peony",
+        "base": "Cashmere wood, musk"
+      },
+      "variants": [
+        {
+          "id": "rhubarb-petals-30ml",
+          "sku": "DEV-LAB4-RHUBARB-PETALS-030",
+          "volume_ml": 30,
+          "price": "1550.00",
+          "quantity_in_stock": 10,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "rhubarb-petals-50ml",
+          "sku": "DEV-LAB4-RHUBARB-PETALS-050",
+          "volume_ml": 50,
+          "price": "2190.00",
+          "quantity_in_stock": 14,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "violet-stone",
+      "name": "Violet Stone",
+      "brand": "Flora & Flint",
+      "notes": {
+        "top": "Bergamot, violet leaf",
+        "heart": "Violet, iris",
+        "base": "Wet stone accord, cedar"
+      },
+      "variants": [
+        {
+          "id": "violet-stone-50ml",
+          "sku": "DEV-LAB4-VIOLET-STONE-050",
+          "volume_ml": 50,
+          "price": "3290.00",
+          "quantity_in_stock": 0,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "violet-stone-75ml",
+          "sku": "DEV-LAB4-VIOLET-STONE-075",
+          "volume_ml": 75,
+          "price": "4490.00",
+          "quantity_in_stock": 0,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "glass-tides",
+      "name": "Glass Tides",
+      "brand": "Alder & Tide",
+      "notes": {
+        "top": "Lime",
+        "heart": "Sea salt",
+        "base": "Driftwood"
+      },
+      "variants": [
+        {
+          "id": "glass-tides-10ml",
+          "sku": "DEV-LAB4-GLASS-TIDES-010",
+          "volume_ml": 10,
+          "price": "570.00",
+          "quantity_in_stock": 16,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "glass-tides-50ml",
+          "sku": "DEV-LAB4-GLASS-TIDES-050",
+          "volume_ml": 50,
+          "price": "2190.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "glass-tides-100ml",
+          "sku": "DEV-LAB4-GLASS-TIDES-100",
+          "volume_ml": 100,
+          "price": "3290.00",
+          "quantity_in_stock": 5,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "salt-meadow",
+      "name": "Salt Meadow",
+      "brand": "Alder & Tide",
+      "notes": {
+        "top": "Grapefruit",
+        "heart": "Beach rose",
+        "base": "Ambergris accord"
+      },
+      "variants": [
+        {
+          "id": "salt-meadow-30ml",
+          "sku": "DEV-LAB4-SALT-MEADOW-030",
+          "volume_ml": 30,
+          "price": "1790.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "salt-meadow-50ml",
+          "sku": "DEV-LAB4-SALT-MEADOW-050",
+          "volume_ml": 50,
+          "price": "2590.00",
+          "quantity_in_stock": 11,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "gull-point",
+      "name": "Gull Point",
+      "brand": "Alder & Tide",
+      "notes": {
+        "top": "Juniper",
+        "heart": "Clary sage",
+        "base": "Cedar"
+      },
+      "variants": [
+        {
+          "id": "gull-point-50ml",
+          "sku": "DEV-LAB4-GULL-POINT-050",
+          "volume_ml": 50,
+          "price": "2390.00",
+          "quantity_in_stock": 15,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "gull-point-100ml",
+          "sku": "DEV-LAB4-GULL-POINT-100",
+          "volume_ml": 100,
+          "price": "3690.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "dune-lantern",
+      "name": "Dune Lantern",
+      "brand": "Alder & Tide",
+      "notes": {
+        "top": "Mandarin",
+        "heart": "Orange blossom",
+        "base": "Benzoin"
+      },
+      "variants": [
+        {
+          "id": "dune-lantern-2ml",
+          "sku": "DEV-LAB4-DUNE-LANTERN-002",
+          "volume_ml": 2,
+          "price": "180.00",
+          "quantity_in_stock": 22,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "dune-lantern-50ml",
+          "sku": "DEV-LAB4-DUNE-LANTERN-050",
+          "volume_ml": 50,
+          "price": "2890.00",
+          "quantity_in_stock": 7,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "blue-estuary",
+      "name": "Blue Estuary",
+      "brand": "Alder & Tide",
+      "notes": {
+        "top": "Bergamot",
+        "heart": "Sea fennel",
+        "base": "Vetiver"
+      },
+      "variants": [
+        {
+          "id": "blue-estuary-30ml",
+          "sku": "DEV-LAB4-BLUE-ESTUARY-030",
+          "volume_ml": 30,
+          "price": "1550.00",
+          "quantity_in_stock": 10,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "blue-estuary-100ml",
+          "sku": "DEV-LAB4-BLUE-ESTUARY-100",
+          "volume_ml": 100,
+          "price": "3690.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "linen-iris",
+      "name": "Linen Iris",
+      "brand": "Orvelle Parfums",
+      "notes": {
+        "top": "Aldehydes",
+        "heart": "Orris",
+        "base": "White musk"
+      },
+      "variants": [
+        {
+          "id": "linen-iris-50ml",
+          "sku": "DEV-LAB4-LINEN-IRIS-050",
+          "volume_ml": 50,
+          "price": "3890.00",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "linen-iris-100ml",
+          "sku": "DEV-LAB4-LINEN-IRIS-100",
+          "volume_ml": 100,
+          "price": "5790.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "pearl-camellia",
+      "name": "Pearl Camellia",
+      "brand": "Orvelle Parfums",
+      "notes": {
+        "top": "Asian pear",
+        "heart": "Camellia accord",
+        "base": "Sandalwood"
+      },
+      "variants": [
+        {
+          "id": "pearl-camellia-30ml",
+          "sku": "DEV-LAB4-PEARL-CAMELLIA-030",
+          "volume_ml": 30,
+          "price": "2150.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "pearl-camellia-50ml",
+          "sku": "DEV-LAB4-PEARL-CAMELLIA-050",
+          "volume_ml": 50,
+          "price": "3190.00",
+          "quantity_in_stock": 13,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "paper-magnolia",
+      "name": "Paper Magnolia",
+      "brand": "Orvelle Parfums",
+      "notes": {
+        "top": "Lemon",
+        "heart": "Magnolia",
+        "base": "Blond woods"
+      },
+      "variants": [
+        {
+          "id": "paper-magnolia-10ml",
+          "sku": "DEV-LAB4-PAPER-MAGNOLIA-010",
+          "volume_ml": 10,
+          "price": "690.00",
+          "quantity_in_stock": 18,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "paper-magnolia-50ml",
+          "sku": "DEV-LAB4-PAPER-MAGNOLIA-050",
+          "volume_ml": 50,
+          "price": "2790.00",
+          "quantity_in_stock": 14,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "rose-letter",
+      "name": "Rose Letter",
+      "brand": "Orvelle Parfums",
+      "notes": {
+        "top": "Blackcurrant",
+        "heart": "Damask rose",
+        "base": "Patchouli"
+      },
+      "variants": [
+        {
+          "id": "rose-letter-50ml",
+          "sku": "DEV-LAB4-ROSE-LETTER-050",
+          "volume_ml": 50,
+          "price": "4490.00",
+          "quantity_in_stock": 5,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "rose-letter-100ml",
+          "sku": "DEV-LAB4-ROSE-LETTER-100",
+          "volume_ml": 100,
+          "price": "6590.00",
+          "quantity_in_stock": 3,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "iris-vellum",
+      "name": "Iris Vellum",
+      "brand": "Orvelle Parfums",
+      "notes": {
+        "top": "Carrot seed",
+        "heart": "Orris butter",
+        "base": "Suede"
+      },
+      "variants": [
+        {
+          "id": "iris-vellum-2ml",
+          "sku": "DEV-LAB4-IRIS-VELLUM-002",
+          "volume_ml": 2,
+          "price": "350.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "iris-vellum-30ml",
+          "sku": "DEV-LAB4-IRIS-VELLUM-030",
+          "volume_ml": 30,
+          "price": "3590.00",
+          "quantity_in_stock": 7,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "iris-vellum-50ml",
+          "sku": "DEV-LAB4-IRIS-VELLUM-050",
+          "volume_ml": 50,
+          "price": "5290.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-fig",
+      "name": "Greenhouse Fig",
+      "brand": "Bramble Studio",
+      "notes": {
+        "top": "Fig leaf",
+        "heart": "Fig sap",
+        "base": "Cedar"
+      },
+      "variants": [
+        {
+          "id": "greenhouse-fig-30ml",
+          "sku": "DEV-LAB4-GREENHOUSE-FIG-030",
+          "volume_ml": 30,
+          "price": "1475.50",
+          "quantity_in_stock": 10,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "greenhouse-fig-50ml",
+          "sku": "DEV-LAB4-GREENHOUSE-FIG-050",
+          "volume_ml": 50,
+          "price": "2150.00",
+          "quantity_in_stock": 17,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "tomato-vine",
+      "name": "Tomato Vine",
+      "brand": "Bramble Studio",
+      "notes": {
+        "top": "Lemon leaf",
+        "heart": "Tomato leaf",
+        "base": "Oakmoss"
+      },
+      "variants": [
+        {
+          "id": "tomato-vine-10ml",
+          "sku": "DEV-LAB4-TOMATO-VINE-010",
+          "volume_ml": 10,
+          "price": "450.00",
+          "quantity_in_stock": 20,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "tomato-vine-50ml",
+          "sku": "DEV-LAB4-TOMATO-VINE-050",
+          "volume_ml": 50,
+          "price": "1890.00",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "quince-branch",
+      "name": "Quince Branch",
+      "brand": "Bramble Studio",
+      "notes": {
+        "top": "Quince",
+        "heart": "Freesia",
+        "base": "White musk"
+      },
+      "variants": [
+        {
+          "id": "quince-branch-50ml",
+          "sku": "DEV-LAB4-QUINCE-BRANCH-050",
+          "volume_ml": 50,
+          "price": "1990.00",
+          "quantity_in_stock": 16,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "quince-branch-100ml",
+          "sku": "DEV-LAB4-QUINCE-BRANCH-100",
+          "volume_ml": 100,
+          "price": "2990.00",
+          "quantity_in_stock": 10,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "nettle-water",
+      "name": "Nettle Water",
+      "brand": "Bramble Studio",
+      "notes": {
+        "top": "Mint",
+        "heart": "Green tea",
+        "base": "Vetiver"
+      },
+      "variants": [
+        {
+          "id": "nettle-water-10ml",
+          "sku": "DEV-LAB4-NETTLE-WATER-010",
+          "volume_ml": 10,
+          "price": "390.00",
+          "quantity_in_stock": 24,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "nettle-water-30ml",
+          "sku": "DEV-LAB4-NETTLE-WATER-030",
+          "volume_ml": 30,
+          "price": "990.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "sorrel-rain",
+      "name": "Sorrel Rain",
+      "brand": "Bramble Studio",
+      "notes": {
+        "top": "Lemon zest",
+        "heart": "Sorrel accord",
+        "base": "Wet stone accord"
+      },
+      "variants": [
+        {
+          "id": "sorrel-rain-30ml",
+          "sku": "DEV-LAB4-SORREL-RAIN-030",
+          "volume_ml": 30,
+          "price": "1190.00",
+          "quantity_in_stock": 7,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "sorrel-rain-50ml",
+          "sku": "DEV-LAB4-SORREL-RAIN-050",
+          "volume_ml": 50,
+          "price": "1690.00",
+          "quantity_in_stock": 0,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "sorrel-rain-100ml",
+          "sku": "DEV-LAB4-SORREL-RAIN-100",
+          "volume_ml": 100,
+          "price": "2550.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "ember-compass",
+      "name": "Ember Compass",
+      "brand": "Sable Meridian",
+      "notes": {
+        "top": "Black pepper",
+        "heart": "Frankincense",
+        "base": "Labdanum"
+      },
+      "variants": [
+        {
+          "id": "ember-compass-50ml",
+          "sku": "DEV-LAB4-EMBER-COMPASS-050",
+          "volume_ml": 50,
+          "price": "6790.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "ember-compass-100ml",
+          "sku": "DEV-LAB4-EMBER-COMPASS-100",
+          "volume_ml": 100,
+          "price": "9690.00",
+          "quantity_in_stock": 2,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "cedar-meridian",
+      "name": "Cedar Meridian",
+      "brand": "Sable Meridian",
+      "notes": {
+        "top": "Petitgrain",
+        "heart": "Atlas cedar",
+        "base": "Musk"
+      },
+      "variants": [
+        {
+          "id": "cedar-meridian-30ml",
+          "sku": "DEV-LAB4-CEDAR-MERIDIAN-030",
+          "volume_ml": 30,
+          "price": "2690.00",
+          "quantity_in_stock": 7,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "cedar-meridian-50ml",
+          "sku": "DEV-LAB4-CEDAR-MERIDIAN-050",
+          "volume_ml": 50,
+          "price": "3890.00",
+          "quantity_in_stock": 10,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "ochre-suede",
+      "name": "Ochre Suede",
+      "brand": "Sable Meridian",
+      "notes": {
+        "top": "Saffron",
+        "heart": "Suede",
+        "base": "Benzoin"
+      },
+      "variants": [
+        {
+          "id": "ochre-suede-2ml",
+          "sku": "DEV-LAB4-OCHRE-SUEDE-002",
+          "volume_ml": 2,
+          "price": "290.00",
+          "quantity_in_stock": 18,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "ochre-suede-50ml",
+          "sku": "DEV-LAB4-OCHRE-SUEDE-050",
+          "volume_ml": 50,
+          "price": "4790.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "copper-dusk",
+      "name": "Copper Dusk",
+      "brand": "Sable Meridian",
+      "notes": {
+        "top": "Bitter orange",
+        "heart": "Cinnamon bark",
+        "base": "Amber"
+      },
+      "variants": [
+        {
+          "id": "copper-dusk-50ml",
+          "sku": "DEV-LAB4-COPPER-DUSK-050",
+          "volume_ml": 50,
+          "price": "5290.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "copper-dusk-100ml",
+          "sku": "DEV-LAB4-COPPER-DUSK-100",
+          "volume_ml": 100,
+          "price": "7890.00",
+          "quantity_in_stock": 2,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "charred-silk",
+      "name": "Charred Silk",
+      "brand": "Sable Meridian",
+      "notes": {
+        "top": "Black cardamom",
+        "heart": "Smoked tea",
+        "base": "Guaiac wood"
+      },
+      "variants": [
+        {
+          "id": "charred-silk-30ml",
+          "sku": "DEV-LAB4-CHARRED-SILK-030",
+          "volume_ml": 30,
+          "price": "3490.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "charred-silk-50ml",
+          "sku": "DEV-LAB4-CHARRED-SILK-050",
+          "volume_ml": 50,
+          "price": "5090.00",
+          "quantity_in_stock": 6,
+          "is_active": false,
+          "version": 1
+        },
+        {
+          "id": "charred-silk-100ml",
+          "sku": "DEV-LAB4-CHARRED-SILK-100",
+          "volume_ml": 100,
+          "price": "7490.00",
+          "quantity_in_stock": 3,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "maple-suede",
+      "name": "Maple Suede",
+      "brand": "Lark & Hearth",
+      "notes": {
+        "top": "Candied orange",
+        "heart": "Maple accord",
+        "base": "Suede"
+      },
+      "variants": [
+        {
+          "id": "maple-suede-30ml",
+          "sku": "DEV-LAB4-MAPLE-SUEDE-030",
+          "volume_ml": 30,
+          "price": "1590.00",
+          "quantity_in_stock": 11,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "maple-suede-50ml",
+          "sku": "DEV-LAB4-MAPLE-SUEDE-050",
+          "volume_ml": 50,
+          "price": "2290.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "roasted-barley",
+      "name": "Roasted Barley",
+      "brand": "Lark & Hearth",
+      "notes": {
+        "top": "Cardamom",
+        "heart": "Toasted barley accord",
+        "base": "Tonka bean"
+      },
+      "variants": [
+        {
+          "id": "roasted-barley-10ml",
+          "sku": "DEV-LAB4-ROASTED-BARLEY-010",
+          "volume_ml": 10,
+          "price": "590.00",
+          "quantity_in_stock": 13,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "roasted-barley-50ml",
+          "sku": "DEV-LAB4-ROASTED-BARLEY-050",
+          "volume_ml": 50,
+          "price": "2490.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "saffron-custard",
+      "name": "Saffron Custard",
+      "brand": "Lark & Hearth",
+      "notes": {
+        "top": "Saffron",
+        "heart": "Vanilla custard accord",
+        "base": "Sandalwood"
+      },
+      "variants": [
+        {
+          "id": "saffron-custard-50ml",
+          "sku": "DEV-LAB4-SAFFRON-CUSTARD-050",
+          "volume_ml": 50,
+          "price": "3090.00",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "saffron-custard-100ml",
+          "sku": "DEV-LAB4-SAFFRON-CUSTARD-100",
+          "volume_ml": 100,
+          "price": "4590.00",
+          "quantity_in_stock": 5,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "amber-porridge",
+      "name": "Amber Porridge",
+      "brand": "Lark & Hearth",
+      "notes": {
+        "top": "Cinnamon",
+        "heart": "Oat milk accord",
+        "base": "Benzoin"
+      },
+      "variants": [
+        {
+          "id": "amber-porridge-30ml",
+          "sku": "DEV-LAB4-AMBER-PORRIDGE-030",
+          "volume_ml": 30,
+          "price": "1490.00",
+          "quantity_in_stock": 7,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "amber-porridge-50ml",
+          "sku": "DEV-LAB4-AMBER-PORRIDGE-050",
+          "volume_ml": 50,
+          "price": "2190.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "praline-smoke",
+      "name": "Praline Smoke",
+      "brand": "Lark & Hearth",
+      "notes": {
+        "top": "Hazelnut",
+        "heart": "Cacao",
+        "base": "Smoked vanilla"
+      },
+      "variants": [
+        {
+          "id": "praline-smoke-2ml",
+          "sku": "DEV-LAB4-PRALINE-SMOKE-002",
+          "volume_ml": 2,
+          "price": "190.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "praline-smoke-50ml",
+          "sku": "DEV-LAB4-PRALINE-SMOKE-050",
+          "volume_ml": 50,
+          "price": "3190.00",
+          "quantity_in_stock": 0,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "praline-smoke-100ml",
+          "sku": "DEV-LAB4-PRALINE-SMOKE-100",
+          "volume_ml": 100,
+          "price": "4790.00",
+          "quantity_in_stock": 0,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "fern-cipher",
+      "name": "Fern Cipher",
+      "brand": "Sylven House",
+      "notes": {
+        "top": "Lavender",
+        "heart": "Fern accord",
+        "base": "Oakmoss"
+      },
+      "variants": [
+        {
+          "id": "fern-cipher-50ml",
+          "sku": "DEV-LAB4-FERN-CIPHER-050",
+          "volume_ml": 50,
+          "price": "2690.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "fern-cipher-100ml",
+          "sku": "DEV-LAB4-FERN-CIPHER-100",
+          "volume_ml": 100,
+          "price": "3990.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "moss-cathedral",
+      "name": "Moss Cathedral",
+      "brand": "Sylven House",
+      "notes": {
+        "top": "Juniper",
+        "heart": "Incense",
+        "base": "Oakmoss"
+      },
+      "variants": [
+        {
+          "id": "moss-cathedral-2ml",
+          "sku": "DEV-LAB4-MOSS-CATHEDRAL-002",
+          "volume_ml": 2,
+          "price": "260.00",
+          "quantity_in_stock": 15,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "moss-cathedral-50ml",
+          "sku": "DEV-LAB4-MOSS-CATHEDRAL-050",
+          "volume_ml": 50,
+          "price": "4190.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "birch-current",
+      "name": "Birch Current",
+      "brand": "Sylven House",
+      "notes": {
+        "top": "Lemon peel",
+        "heart": "Birch leaf",
+        "base": "Vetiver"
+      },
+      "variants": [
+        {
+          "id": "birch-current-30ml",
+          "sku": "DEV-LAB4-BIRCH-CURRENT-030",
+          "volume_ml": 30,
+          "price": "1490.00",
+          "quantity_in_stock": 12,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "birch-current-50ml",
+          "sku": "DEV-LAB4-BIRCH-CURRENT-050",
+          "volume_ml": 50,
+          "price": "2190.00",
+          "quantity_in_stock": 14,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "pine-ink",
+      "name": "Pine Ink",
+      "brand": "Sylven House",
+      "notes": {
+        "top": "Black pepper",
+        "heart": "Pine resin",
+        "base": "Cedar"
+      },
+      "variants": [
+        {
+          "id": "pine-ink-30ml",
+          "sku": "DEV-LAB4-PINE-INK-030",
+          "volume_ml": 30,
+          "price": "2190.00",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "pine-ink-100ml",
+          "sku": "DEV-LAB4-PINE-INK-100",
+          "volume_ml": 100,
+          "price": "4990.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "hemlock-trail",
+      "name": "Hemlock Trail",
+      "brand": "Sylven House",
+      "notes": {
+        "top": "Fir needle",
+        "heart": "Hemlock spruce",
+        "base": "Balsam"
+      },
+      "variants": [
+        {
+          "id": "hemlock-trail-50ml",
+          "sku": "DEV-LAB4-HEMLOCK-TRAIL-050",
+          "volume_ml": 50,
+          "price": "2790.00",
+          "quantity_in_stock": 9,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "hemlock-trail-100ml",
+          "sku": "DEV-LAB4-HEMLOCK-TRAIL-100",
+          "volume_ml": 100,
+          "price": "4190.00",
+          "quantity_in_stock": 3,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "midnight-calyx",
+      "name": "Midnight Calyx",
+      "brand": "Noctelle Fragrances",
+      "notes": {
+        "top": "Plum",
+        "heart": "Tuberose",
+        "base": "Amber"
+      },
+      "variants": [
+        {
+          "id": "midnight-calyx-50ml",
+          "sku": "DEV-LAB4-MIDNIGHT-CALYX-050",
+          "volume_ml": 50,
+          "price": "5890.00",
+          "quantity_in_stock": 6,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "midnight-calyx-100ml",
+          "sku": "DEV-LAB4-MIDNIGHT-CALYX-100",
+          "volume_ml": 100,
+          "price": "8650.00",
+          "quantity_in_stock": 3,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "plum-lacquer",
+      "name": "Plum Lacquer",
+      "brand": "Noctelle Fragrances",
+      "notes": {
+        "top": "Black plum",
+        "heart": "Orris",
+        "base": "Benzoin"
+      },
+      "variants": [
+        {
+          "id": "plum-lacquer-30ml",
+          "sku": "DEV-LAB4-PLUM-LACQUER-030",
+          "volume_ml": 30,
+          "price": "3190.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "plum-lacquer-50ml",
+          "sku": "DEV-LAB4-PLUM-LACQUER-050",
+          "volume_ml": 50,
+          "price": "4690.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "saffron-eclipse",
+      "name": "Saffron Eclipse",
+      "brand": "Noctelle Fragrances",
+      "notes": {
+        "top": "Pink pepper",
+        "heart": "Saffron",
+        "base": "Agarwood"
+      },
+      "variants": [
+        {
+          "id": "saffron-eclipse-2ml",
+          "sku": "DEV-LAB4-SAFFRON-ECLIPSE-002",
+          "volume_ml": 2,
+          "price": "430.00",
+          "quantity_in_stock": 11,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "saffron-eclipse-50ml",
+          "sku": "DEV-LAB4-SAFFRON-ECLIPSE-050",
+          "volume_ml": 50,
+          "price": "9890.00",
+          "quantity_in_stock": 4,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "saffron-eclipse-100ml",
+          "sku": "DEV-LAB4-SAFFRON-ECLIPSE-100",
+          "volume_ml": 100,
+          "price": "13990.00",
+          "quantity_in_stock": 2,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "velvet-heliotrope",
+      "name": "Velvet Heliotrope",
+      "brand": "Noctelle Fragrances",
+      "notes": {
+        "top": "Almond",
+        "heart": "Heliotrope",
+        "base": "Vanilla"
+      },
+      "variants": [
+        {
+          "id": "velvet-heliotrope-10ml",
+          "sku": "DEV-LAB4-VELVET-HELIOTROPE-010",
+          "volume_ml": 10,
+          "price": "890.00",
+          "quantity_in_stock": 14,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "velvet-heliotrope-50ml",
+          "sku": "DEV-LAB4-VELVET-HELIOTROPE-050",
+          "volume_ml": 50,
+          "price": "3790.00",
+          "quantity_in_stock": 10,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "black-narcissus",
+      "name": "Black Narcissus",
+      "brand": "Noctelle Fragrances",
+      "notes": {
+        "top": "Bergamot",
+        "heart": "Narcissus",
+        "base": "Leather"
+      },
+      "variants": [
+        {
+          "id": "black-narcissus-50ml",
+          "sku": "DEV-LAB4-BLACK-NARCISSUS-050",
+          "volume_ml": 50,
+          "price": "7490.00",
+          "quantity_in_stock": 2,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "black-narcissus-100ml",
+          "sku": "DEV-LAB4-BLACK-NARCISSUS-100",
+          "volume_ml": 100,
+          "price": "10990.00",
+          "quantity_in_stock": 3,
+          "is_active": false,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "lemon-verbena-press",
+      "name": "Lemon Verbena Press",
+      "brand": "Mirren Botanics",
+      "notes": {
+        "top": "Lemon zest",
+        "heart": "Verbena",
+        "base": "White musk"
+      },
+      "variants": [
+        {
+          "id": "lemon-verbena-press-30ml",
+          "sku": "DEV-LAB4-LEMON-VERBENA-PRESS-030",
+          "volume_ml": 30,
+          "price": "1090.00",
+          "quantity_in_stock": 17,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "lemon-verbena-press-50ml",
+          "sku": "DEV-LAB4-LEMON-VERBENA-PRESS-050",
+          "volume_ml": 50,
+          "price": "1590.00",
+          "quantity_in_stock": 23,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "mandarin-rind",
+      "name": "Mandarin Rind",
+      "brand": "Mirren Botanics",
+      "notes": {
+        "top": "Green mandarin",
+        "heart": "Neroli",
+        "base": "Cedar"
+      },
+      "variants": [
+        {
+          "id": "mandarin-rind-10ml",
+          "sku": "DEV-LAB4-MANDARIN-RIND-010",
+          "volume_ml": 10,
+          "price": "395.50",
+          "quantity_in_stock": 19,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "mandarin-rind-50ml",
+          "sku": "DEV-LAB4-MANDARIN-RIND-050",
+          "volume_ml": 50,
+          "price": "1790.00",
+          "quantity_in_stock": 18,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "peach-leaf",
+      "name": "Peach Leaf",
+      "brand": "Mirren Botanics",
+      "notes": {
+        "top": "Peach skin",
+        "heart": "Petitgrain",
+        "base": "Musk"
+      },
+      "variants": [
+        {
+          "id": "peach-leaf-50ml",
+          "sku": "DEV-LAB4-PEACH-LEAF-050",
+          "volume_ml": 50,
+          "price": "1990.00",
+          "quantity_in_stock": 15,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "peach-leaf-100ml",
+          "sku": "DEV-LAB4-PEACH-LEAF-100",
+          "volume_ml": 100,
+          "price": "2990.00",
+          "quantity_in_stock": 8,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "mint-porcelain",
+      "name": "Mint Porcelain",
+      "brand": "Mirren Botanics",
+      "notes": {
+        "top": "Spearmint",
+        "heart": "Jasmine tea",
+        "base": "Soft woods"
+      },
+      "variants": [
+        {
+          "id": "mint-porcelain-2ml",
+          "sku": "DEV-LAB4-MINT-PORCELAIN-002",
+          "volume_ml": 2,
+          "price": "130.00",
+          "quantity_in_stock": 20,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "mint-porcelain-30ml",
+          "sku": "DEV-LAB4-MINT-PORCELAIN-030",
+          "volume_ml": 30,
+          "price": "990.00",
+          "quantity_in_stock": 14,
+          "is_active": true,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "id": "citrus-thicket",
+      "name": "Citrus Thicket",
+      "brand": "Mirren Botanics",
+      "notes": {
+        "top": "Yuzu",
+        "heart": "Bitter orange blossom",
+        "base": "Vetiver"
+      },
+      "variants": [
+        {
+          "id": "citrus-thicket-30ml",
+          "sku": "DEV-LAB4-CITRUS-THICKET-030",
+          "volume_ml": 30,
+          "price": "1190.00",
+          "quantity_in_stock": 13,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "citrus-thicket-50ml",
+          "sku": "DEV-LAB4-CITRUS-THICKET-050",
+          "volume_ml": 50,
+          "price": "1690.00",
+          "quantity_in_stock": 11,
+          "is_active": true,
+          "version": 1
+        },
+        {
+          "id": "citrus-thicket-100ml",
+          "sku": "DEV-LAB4-CITRUS-THICKET-100",
+          "volume_ml": 100,
+          "price": "2590.00",
+          "quantity_in_stock": 7,
+          "is_active": true,
+          "version": 1
+        }
       ]
     }
   ],
