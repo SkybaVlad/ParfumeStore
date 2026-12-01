@@ -16,14 +16,17 @@
     </section>
     <% for (const slot of [1, 2]) { %>
       <article class="compare-page__perfume" data-compare-slot="<%= slot %>" hidden>
-        <picture hidden>
-          <source type="image/webp" sizes="(min-width: 1280px) 435px, (min-width: 768px) calc(40vw - 28.8px), calc((100vw - 48px) / 2)">
-          <img class="compare-page__image" width="435" height="360" alt="">
-        </picture>
+        <div class="compare-page__media">
+          <picture hidden>
+            <source type="image/webp" sizes="(min-width: 1280px) 435px, (min-width: 768px) calc(40vw - 28.8px), calc((100vw - 48px) / 2)">
+            <img class="compare-page__image" width="435" height="360" alt="">
+          </picture>
+          <span class="compare-page__placeholder"><%= t("productCard.imagePending") %></span>
+        </div>
         <h2 class="compare-page__name"></h2>
         <p class="compare-page__summary"></p>
         <a class="compare-page__change" href="%BASE_URL%src/pages/catalog.html?replaceCompare=<%= slot %>#/list"><%= t("compare.changePerfume") %></a>
-        <%- include("button", { label: t("compare.remove"), variant: "secondary", disabled: false }) %>
+        <%- include("button", { label: t("compare.remove"), variant: "secondary", extraClass: "compare-page__remove", disabled: false }) %>
       </article>
     <% } %>
   </div>
