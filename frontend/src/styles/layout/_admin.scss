@@ -1,0 +1,165 @@
+@use "../abstracts/mixins" as *;
+@use "../abstracts/variables" as *;
+
+.admin-page {
+  --admin-muted: #5a554e;
+  --admin-accent: #77552b;
+  --admin-error: #a82917;
+
+  min-height: 100vh;
+  background: $u-color-bg;
+
+  .field__input::placeholder { color: var(--admin-muted); }
+  .field:has(.field__input:disabled), .button:disabled { color: var(--admin-muted); }
+
+  :focus-visible {
+    outline: 2px solid $u-color-text;
+    outline-offset: 3px;
+  }
+}
+
+.admin-header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px $u-space-4;
+  min-height: 64px;
+
+  &__logo {
+    @include display-type();
+    font-size: 30px;
+    letter-spacing: 4px;
+  }
+
+  &__store { display: none; }
+
+  &__menu {
+    summary {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 36px;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    img { width: 22px; }
+
+    a {
+      position: absolute;
+      z-index: 1;
+      inset-inline-end: $u-space-4;
+      padding: $u-space-3;
+      border: 1px solid $color-disabled;
+      border-radius: 5px;
+      background: $u-color-bg;
+    }
+  }
+
+  @include respond(lg) {
+    min-height: 93px;
+    padding: 24px 52px 24px 120px;
+
+    &__logo { margin-top: 4px; }
+    &__store { display: block; color: var(--admin-accent); }
+    &__menu { display: none; }
+  }
+}
+
+.admin-filters {
+  &__toggle.button {
+    min-height: 40px;
+    justify-self: start;
+    padding-block: 6px;
+  }
+
+  &__panel:not([hidden]) {
+    display: grid;
+    gap: $u-space-3;
+    padding: $u-space-3;
+    border-radius: 5px;
+    background: $color-surface-alt;
+  }
+
+  &__panel label { display: grid; gap: 5px; font-size: 14px; }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $u-space-2;
+
+    .button { min-height: 40px; padding-block: 6px; }
+  }
+
+  @include respond(lg) {
+    &__panel[hidden], &__panel:not([hidden]) { display: contents; }
+    &__toggle.button, &__actions { display: none; }
+  }
+}
+
+.admin-shell {
+  display: grid;
+  align-items: start;
+  gap: $u-space-4;
+  padding: $u-space-4 $u-space-4 30px;
+
+  &__main { min-width: 0; }
+
+  @include respond(lg) {
+    grid-template-columns: 239px minmax(0, 1fr);
+    gap: 28px;
+    padding: 0 0 30px 48px;
+  }
+}
+
+.admin-navigation {
+  &__title { display: none; }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px $u-space-2;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__list :is(a, span) {
+    display: grid;
+    place-items: center;
+    min-height: 38px;
+    border-radius: 5px;
+    background: $color-surface-alt;
+    font-size: 13px;
+  }
+
+  a[aria-current="page"] {
+    background: $u-color-text;
+    color: $u-color-bg;
+  }
+
+  @include respond(lg) {
+    min-height: 762px;
+    padding: 22px $u-space-5;
+    background: $color-surface-alt;
+
+    &__title {
+      @include display-type(500);
+      display: block;
+      margin: 0 0 $u-space-3;
+      font-size: 22px;
+    }
+
+    &__list {
+      grid-template-columns: 1fr;
+      gap: $u-space-3;
+    }
+
+    &__list :is(a, span) {
+      min-height: 48px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+  }
+}

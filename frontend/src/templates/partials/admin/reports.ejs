@@ -1,0 +1,76 @@
+<%
+const copy = (name) => t("admin.reports." + name);
+const metrics = ["revenue", "orders", "averageOrder", "itemsSold"];
+const statuses = ["delivered", "processing", "shipped", "cancelled"];
+const strategies = ["vip_customer", "large_order"];
+%>
+<section class="admin-reports" data-admin-reports data-unavailable="<%= copy("unavailable") %>"
+    data-empty="<%= copy("empty") %>" data-missing="<%= copy("missing") %>" data-comparison="<%= copy("comparison") %>">
+  <header class="admin-reports__heading">
+    <h1 id="admin-reports-title"><%= t("admin.navigation.reports") %></h1>
+    <p id="admin-reports-availability" data-report-availability><%= copy("unavailable") %></p>
+    <div class="admin-reports__period">
+      <label for="admin-reports-period"><%= copy("period") %></label>
+      <div>
+        <select id="admin-reports-period" class="field__input" aria-describedby="admin-reports-controls-help" disabled>
+          <option><%= copy("last30Days") %></option>
+        </select>
+        <img src="%BASE_URL%aroma/chevron.svg" alt="">
+      </div>
+    </div>
+    <p class="admin-reports__controls-help" id="admin-reports-controls-help"><%= copy("controlsUnavailable") %></p>
+  </header>
+
+  <dl class="admin-reports__metrics">
+    <% for (const metric of metrics) { %>
+      <div class="admin-reports__panel admin-reports__metric">
+        <dt><%= copy(metric) %></dt>
+        <dd data-report-metric="<%= metric %>"><%= copy("missing") %></dd>
+        <dd class="admin-reports__comparison" data-report-comparison="<%= metric %>" hidden></dd>
+      </div>
+    <% } %>
+  </dl>
+
+  <div class="admin-reports__charts">
+    <section class="admin-reports__panel" aria-labelledby="reports-revenue-title">
+      <h2 id="reports-revenue-title"><%= copy("revenueChart") %></h2>
+      <p class="admin-reports__message" data-report-message="revenueSeries"><%= copy("unavailable") %></p>
+      <ul class="admin-reports__bars" data-report-list="revenueSeries" hidden></ul>
+    </section>
+    <section class="admin-reports__panel" aria-labelledby="reports-status-title">
+      <h2 id="reports-status-title"><%= copy("statuses") %></h2>
+      <dl class="admin-reports__rows admin-reports__statuses">
+        <% for (const status of statuses) { %>
+          <div>
+            <dt><%= t("admin.orders." + status) %></dt>
+            <dd data-report-status="<%= status %>"><%= copy("missing") %></dd>
+            <dd class="admin-reports__status-bar" data-status="<%= status %>" aria-hidden="true" hidden><span></span></dd>
+          </div>
+        <% } %>
+      </dl>
+    </section>
+  </div>
+
+  <div class="admin-reports__rankings">
+    <section class="admin-reports__panel" aria-labelledby="reports-top-title">
+      <h2 id="reports-top-title"><%= copy("topPerfumes") %></h2>
+      <p class="admin-reports__message" data-report-message="topPerfumes"><%= copy("unavailable") %></p>
+      <ol class="admin-reports__top" data-report-list="topPerfumes" hidden></ol>
+    </section>
+    <section class="admin-reports__panel" aria-labelledby="reports-discount-title">
+      <h2 id="reports-discount-title"><%= copy("discountUsage") %></h2>
+      <dl class="admin-reports__rows">
+        <% for (const strategy of strategies) { %>
+          <div>
+            <dt><%= copy(strategy) %></dt>
+            <dd data-report-discount="<%= strategy %>"><%= copy("missing") %></dd>
+          </div>
+        <% } %>
+      </dl>
+    </section>
+  </div>
+
+  <div class="admin-reports__export" aria-describedby="admin-reports-controls-help" role="group" aria-label="<%= copy("export") %>">
+    <%- include("button", { variant: "secondary", label: copy("export"), disabled: true }) %>
+  </div>
+</section>

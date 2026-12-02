@@ -1,0 +1,8 @@
+<nav class="admin-navigation" aria-label="<%= t("admin.navigation.panel") %>">
+  <p class="admin-navigation__title"><%= t("admin.navigation.panel") %></p>
+  <ul class="admin-navigation__list">
+    <% for (const page of ["products", "orders", "discounts", "reports"]) { %>
+      <li><a href="%BASE_URL%src/pages/admin/<%= page %>.html"<% if (page === activePage) { %> aria-current="page"<% } %>><%= t("admin.navigation." + page) %></a></li>
+    <% } %>
+  </ul>
+</nav>

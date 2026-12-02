@@ -1,0 +1,98 @@
+<%
+const prefix = "admin.products.";
+const messageKeys = ["loading", "empty", "noMatches", "requestError", "invalidResponse", "unsupportedMode", "unavailable", "range", "oneResult", "count", "single", "available", "soldOut"];
+const messages = Object.fromEntries(messageKeys.map((key) => {
+  const text = key === "range" ? t(prefix + key, { first: "{first}", last: "{last}", total: "{total}" })
+    : key === "count" ? t(prefix + key, { total: "{total}" })
+    : t(prefix + key);
+  return [key, text];
+}));
+const edit = () => include("button", { variant: "secondary", extraClass: "admin-products__edit", label: t(prefix + "edit"), disabled: true });
+%>
+<section class="admin-products" data-admin-products data-messages="<%= JSON.stringify(messages) %>">
+  <div class="admin-products__heading">
+    <div>
+      <h1 id="admin-products-title"><%= t(prefix + "heading") %></h1>
+      <p><span data-inventory-count></span><span class="admin-products__subtitle"><%= t(prefix + "subtitle") %></span></p>
+    </div>
+    <div class="admin-products__editing">
+      <%- include("button", { variant: "primary", extraClass: "admin-products__add", label: t(prefix + "add"), disabled: true }) %>
+      <p><%= t(prefix + "editingUnavailable") %></p>
+    </div>
+  </div>
+  <div class="admin-products__filters">
+    <%- include("form-field", { field: {
+      id: "admin-products-search", type: "search", label: t(prefix + "search"),
+      placeholder: t(prefix + "searchPlaceholder"), disabled: true
+    } }) %>
+    <button type="button" class="button button--secondary admin-filters__toggle" data-filter-toggle
+        aria-controls="admin-products-filter-panel" aria-expanded="false" disabled>
+      <%= t("admin.filters.title") %><span data-filter-active hidden> · <%= t("admin.filters.active") %></span>
+    </button>
+    <div class="admin-filters__panel" id="admin-products-filter-panel" data-filter-panel hidden>
+      <label class="admin-products__filter"><%= t(prefix + "brand") %>
+        <select data-inventory-brand disabled><option value=""><%= t(prefix + "allBrands") %></option></select>
+      </label>
+      <label class="admin-products__filter"><%= t(prefix + "availability") %>
+        <select data-inventory-availability disabled>
+          <option value=""><%= t(prefix + "allStatuses") %></option>
+          <option value="available"><%= messages.available %></option>
+          <option value="soldOut"><%= messages.soldOut %></option>
+          <option value="unavailable"><%= messages.unavailable %></option>
+        </select>
+      </label>
+      <%- include("filter-actions") %>
+    </div>
+  </div>
+  <div class="admin-products__results">
+    <div data-inventory-results hidden>
+    <div class="admin-products__desktop">
+      <table class="admin-products__table" aria-labelledby="admin-products-title">
+        <thead>
+          <tr>
+            <% for (const column of ["product", "brand", "variants", "price", "availability", "actions"]) { %>
+              <th scope="col"><%= t(prefix + column) %></th>
+            <% } %>
+          </tr>
+        </thead>
+        <tbody data-inventory-rows></tbody>
+      </table>
+    </div>
+    <ul class="admin-products__cards" data-inventory-cards></ul>
+    </div>
+    <div class="admin-products__footer">
+    <p role="status" aria-atomic="true" data-inventory-status><%= messages.loading %></p>
+    <nav class="admin-products__pagination" aria-label="<%= t(prefix + "pagination") %>" data-inventory-pagination hidden>
+      <span data-inventory-previous><%- include("button", { variant: "secondary", label: t(prefix + "previous"), disabled: true }) %></span>
+      <span class="admin-products__pages" data-inventory-pages></span>
+      <span data-inventory-next><%- include("button", { variant: "secondary", label: t(prefix + "next"), disabled: true }) %></span>
+    </nav>
+    </div>
+  </div>
+  <template data-inventory-row>
+    <tr>
+      <th scope="row"><span class="admin-products__identity"><img data-product-image alt="" hidden><span data-product-name></span></span></th>
+      <td data-product-brand></td>
+      <td data-product-variants></td>
+      <td data-product-price></td>
+      <td><span class="admin-products__availability" data-product-availability></span></td>
+      <td><div class="admin-products__actions"><%- edit() %><%- include("button", { variant: "ghost", extraClass: "admin-products__more", label: t(prefix + "more"), disabled: true }) %></div></td>
+    </tr>
+  </template>
+  <template data-inventory-card>
+    <li class="admin-products__card">
+      <div class="admin-products__card-top">
+        <img data-product-image alt="" hidden>
+        <div>
+          <h2 data-product-name></h2>
+          <p><span data-product-brand></span> · <span data-product-variants></span></p>
+        </div>
+        <span data-product-price></span>
+      </div>
+      <div class="admin-products__card-bottom">
+        <span class="admin-products__availability" data-product-availability></span>
+        <%- edit() %>
+      </div>
+    </li>
+  </template>
+</section>

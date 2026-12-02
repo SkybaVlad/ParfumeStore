@@ -1,0 +1,78 @@
+<%
+const prefix = "admin.orders.";
+const statuses = ["processing", "shipped", "delivered", "cancelled"];
+const labels = Object.fromEntries(statuses.map((status) => [status, t(prefix + status)]));
+const messages = Object.fromEntries(["loading", "unavailable", "empty", "noMatches", "error", "missing",
+  "single", "count", "range", "viewOrder", "reference", "placed", "itemSnapshot", "lineQuantity", "perItem", "quantity"].map((key) => [
+  key, t(prefix + key, Object.fromEntries(["total", "first", "last", "reference", "date", "status", "name", "volume", "quantity", "price"]
+    .map((field) => [field, "{" + field + "}"])))
+]));
+const view = () => include("button", { variant: "secondary", extraClass: "admin-orders__view", label: t(prefix + "view"), disabled: false });
+%>
+<section class="admin-orders" data-admin-orders data-messages="<%= JSON.stringify(messages) %>" data-labels="<%= JSON.stringify(labels) %>">
+  <header class="admin-orders__heading">
+    <h1 id="admin-orders-title" tabindex="-1"><%= t(prefix + "heading") %></h1>
+    <p data-orders-summary hidden><span data-orders-count></span><span class="admin-orders__subtitle"><%= t(prefix + "subtitle") %></span></p>
+  </header>
+  <div class="admin-orders__filters">
+    <%- include("form-field", { field: { id: "admin-orders-search", type: "search", label: t(prefix + "search"),
+      placeholder: t(prefix + "searchPlaceholder"), disabled: true } }) %>
+    <button type="button" class="button button--secondary admin-filters__toggle" data-filter-toggle
+        aria-controls="admin-orders-filter-panel" aria-expanded="false" disabled>
+      <%= t("admin.filters.title") %><span data-filter-active hidden> · <%= t("admin.filters.active") %></span>
+    </button>
+    <div class="admin-filters__panel" id="admin-orders-filter-panel" data-filter-panel hidden>
+      <label class="admin-orders__status-filter"><%= t(prefix + "status") %>
+        <select data-orders-filter disabled>
+          <option value=""><%= t(prefix + "allStatuses") %></option>
+          <% for (const status of statuses) { %>
+            <option value="<%= status %>"><%= labels[status] %></option>
+          <% } %>
+        </select>
+      </label>
+      <%- include("filter-actions") %>
+    </div>
+    <label class="admin-orders__date-filter"><%= t(prefix + "dateRange") %>
+      <select disabled><option><%= t(prefix + "dateUnavailable") %></option></select>
+    </label>
+  </div>
+  <div class="admin-orders__results">
+    <div class="admin-orders__desktop">
+      <table aria-labelledby="admin-orders-title">
+        <thead><tr>
+          <% for (const column of ["order", "customer", "orderDate", "total", "status", "actions"]) { %>
+            <th scope="col"><%= t(prefix + column) %></th>
+          <% } %>
+        </tr></thead>
+        <tbody data-orders-rows></tbody>
+      </table>
+    </div>
+    <ul class="admin-orders__cards" data-orders-cards></ul>
+    <footer class="admin-orders__footer">
+      <p role="status" aria-atomic="true" data-orders-message><%= messages.unavailable %></p>
+      <nav aria-label="<%= t(prefix + "pagination") %>" data-orders-pagination hidden>
+        <%- include("button", { variant: "secondary", extraClass: "admin-orders__previous", label: t(prefix + "previous"), disabled: true }) %>
+        <span data-orders-pages></span>
+        <%- include("button", { variant: "secondary", extraClass: "admin-orders__next", label: t(prefix + "next"), disabled: true }) %>
+      </nav>
+    </footer>
+  </div>
+  <template data-orders-row>
+    <tr>
+      <th scope="row" data-order-reference></th>
+      <td data-order-customer></td>
+      <td><time data-order-date></time></td>
+      <td data-order-total></td>
+      <td><span class="admin-orders__status" data-order-status></span></td>
+      <td><%- view() %></td>
+    </tr>
+  </template>
+  <template data-orders-card>
+    <li class="admin-orders__card">
+      <div><h2 data-order-reference></h2><span data-order-total></span></div>
+      <p><span data-order-customer></span> · <time data-order-date></time></p>
+      <div><span class="admin-orders__status" data-order-status></span><%- view() %></div>
+    </li>
+  </template>
+  <%- include("order-details", { prefix }) %>
+</section>

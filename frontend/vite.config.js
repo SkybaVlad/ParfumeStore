@@ -5,7 +5,7 @@ import { defineConfig, normalizePath } from "vite";
 
 const pages = [
   "components", "cart", "catalog", "checkout", "compare",
-  "details", "profile", "register", "signin",
+  "details", "profile", "register", "signin", "admin/products", "admin/orders", "admin/discounts", "admin/reports",
 ];
 
 const entries = ["index.html", ...pages.map((page) => `src/pages/${page}.html`)]

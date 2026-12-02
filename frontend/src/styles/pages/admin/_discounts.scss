@@ -1,0 +1,183 @@
+@use "../../abstracts/mixins" as *;
+@use "../../abstracts/variables" as *;
+
+.admin-discounts {
+  color: $u-color-text;
+
+  h1 {
+    @include display-type();
+    margin: 0;
+    font-size: 32px;
+  }
+
+  &__subtitle {
+    margin: 17px 0 15px;
+    color: var(--admin-muted);
+    font-size: 12px;
+  }
+
+  &__desktop { display: none; }
+  &__cards { display: grid; gap: 16px; }
+
+  &__card {
+    display: grid;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 5px;
+    background: $color-surface-alt;
+
+    h2 {
+      @include display-type();
+      margin: 0;
+      font-size: 20px;
+    }
+
+    p, dl, dd { margin: 0; }
+    p, dl, &-status { font-size: 13px; }
+    p, dt { color: var(--admin-muted); }
+    &-status { color: var(--admin-accent); }
+
+    .button {
+      min-width: 90px;
+      min-height: 40px;
+      padding: 7px 12px;
+    }
+  }
+
+  &__pair {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @include respond(lg) {
+    h1 { font-size: 40px; }
+    &__subtitle { margin: 2px 0 20px; font-size: 16px; }
+    &__cards { display: none; }
+
+    &__desktop {
+      display: block;
+      padding-block: 32px 40px;
+      border: 1px solid $color-disabled;
+      border-radius: 3px;
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      thead { background: $color-surface-alt; }
+      th, td { padding: 12px 8px 12px clamp(12px, 1.85vw, 26px); }
+      thead th:nth-child(1) { width: 18.2%; }
+      thead th:nth-child(2) { width: 15.6%; }
+      thead th:nth-child(3), thead th:nth-child(6) { width: 11.6%; }
+      thead th:nth-child(4) { width: 13.8%; }
+      thead th:nth-child(5) { width: 15.1%; }
+      tbody th { font-weight: 400; }
+      tbody tr { height: 77px; border-bottom: 1px solid $color-surface-alt; }
+      tbody tr:last-child { border-color: $color-disabled; }
+      .button { min-height: 34px; min-width: 76px; padding: 4px 12px; font-size: 16px; }
+    }
+
+    &__threshold, &__footer { color: var(--admin-muted); }
+    &__footer { margin: 0; padding: 20px 16px 16px; font-size: 14px; }
+
+    &__badge {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: #e4e8d3;
+      font-size: 13px;
+    }
+  }
+}
+
+.discount-edit {
+  width: min(100%, 552px);
+  max-width: 100%;
+  max-height: calc(100% - 16px);
+  padding: 24px 16px;
+  overflow: auto;
+  border: 0;
+  background: $u-color-bg;
+  color: $u-color-text;
+
+  &::backdrop { background: rgb(40 37 30 / 45%); }
+
+  h2 {
+    @include display-type();
+    margin: 0;
+    font-size: 26px;
+  }
+
+  p { margin: 0; }
+  &__desktop-copy { display: none; }
+
+  &__heading p, &__notes {
+    color: var(--admin-muted);
+    font-size: 13px;
+  }
+
+  &__heading p { margin-top: 16px; }
+
+  &__fields {
+    display: grid;
+    gap: 11px;
+    margin-top: 15px;
+    padding: 16px;
+    border-radius: 5px;
+    background: $color-surface-alt;
+
+    .field { gap: 4px; }
+    .field label { color: $u-color-text; font-size: 14px; }
+    .field__input[aria-invalid="true"] { border-color: var(--admin-error); }
+  }
+
+  &__error {
+    color: var(--admin-error);
+    font-size: 13px;
+
+    &:not(:empty) { margin-top: 5px; }
+  }
+
+  &__select {
+    position: relative;
+
+    select.field__input {
+      appearance: none;
+      padding-inline: 12px 36px;
+      background: $color-surface-alt;
+      color: var(--admin-muted);
+    }
+
+    img {
+      position: absolute;
+      inset-inline-end: 12px;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+  }
+
+  &__notes { margin-top: 15px; }
+  &__actions { display: grid; gap: 16px; margin-top: 15px; }
+  &__actions .button { min-height: 46px; padding-block: 8px; }
+
+  @include respond(md) {
+    max-width: calc(100% - 32px);
+    padding: 32px 40px;
+
+    h2 { font-size: 29px; }
+    &__desktop-copy { display: block; }
+    &__mobile-copy { display: none; }
+    &__heading p { margin-top: 7px; }
+    &__fields { margin-top: 17px; padding: 16px 14px 18px; }
+    &__notes, &__actions { margin-top: 17px; }
+    &__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    &__actions .button { min-height: 44px; }
+  }
+}

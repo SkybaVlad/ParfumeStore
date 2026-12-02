@@ -8,6 +8,7 @@
 @use "layout/grid";
 @use "layout/header";
 @use "layout/footer";
+@use "layout/admin";
 @use "components/button";
 @use "components/field";
 @use "components/dropdown";
@@ -18,6 +19,10 @@
 @use "pages/catalog";
 @use "pages/compare";
 @use "pages/auth";
+@use "pages/admin/products";
+@use "pages/admin/orders";
+@use "pages/admin/discounts";
+@use "pages/admin/reports";
 @use "base/utilities";
 @use "base/motion";
 @use "base/print";
