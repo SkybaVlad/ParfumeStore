@@ -49,9 +49,7 @@ class ListView {
     compare.addEventListener("click", () => selectForComparison(product.id));
 
     const link = card.querySelector(".product-card__action");
-    const url = new URL(window.location.href);
-    url.hash = `/item/${encodeURIComponent(product.id)}`;
-    link.href = url.href;
+    link.href = `#/item/${encodeURIComponent(product.id)}`;
     link.setAttribute("aria-label", t("productCard.viewDetailsFor", { name: product.name }));
 
     const path = product.images?.[0];
@@ -105,6 +103,9 @@ class Paginator {
 
 const grid = document.querySelector("[data-catalog-grid]");
 const compareStatus = document.querySelector("[data-compare-status]");
+if (replacementSlot() !== -1) {
+  compareStatus.textContent = t("compare.chooseReplacement");
+}
 const view = new ListView(grid, document.getElementById("catalog-product-card"));
 const paginator = new Paginator(document.querySelector(".catalog-page__pagination"), (page) => {
   clearTimeout(searchTimer);
@@ -123,10 +124,9 @@ const router = new HashRouter([
 function openDetails(id) {
   clearTimeout(searchTimer);
   requestId += 1;
-  const url = new URL(`${baseUrl}src/pages/details.html`, window.location.href);
-  url.searchParams.set("id", id);
+  const params = new URLSearchParams({ id });
   // Replace the redirect entry so Back returns directly to the Catalog filters.
-  window.location.replace(url.href);
+  window.location.replace(`./details.html?${params}`);
 }
 
 function replacementSlot() {
@@ -138,8 +138,6 @@ function refreshCompareControls() {
   const selection = readCompareSelection();
   const replacing = replacementSlot() !== -1;
   const count = selection.filter(Boolean).length;
-  compareStatus.textContent = replacing ? t("compare.chooseReplacement")
-    : t(count === 1 ? "compare.selectionOne" : "compare.selectionCount", { count });
   for (const card of grid.children) {
     const button = card.querySelector(".product-card__compare");
     const selected = selection.includes(card.dataset.productId);
@@ -161,12 +159,13 @@ function selectForComparison(id) {
     compareStatus.textContent = t("compare.storageError");
     return;
   }
+  compareStatus.textContent = "";
   refreshCompareControls();
   if (replacement !== -1) {
     const url = new URL(window.location.href);
     url.searchParams.delete("replaceCompare");
     router.writeUrl(url, "replaceState");
-    window.location.assign(`${baseUrl}src/pages/compare.html`);
+    window.location.assign("./compare.html");
   }
 }
 

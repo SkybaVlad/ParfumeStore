@@ -43,6 +43,8 @@ function describe(product) {
 }
 
 function renderSlot(slot, id, item, name) {
+  const media = slot.querySelector(".compare-page__media");
+  media.querySelector("picture")?.remove();
   slot.hidden = !id;
   if (!id) {
     return;
@@ -55,22 +57,30 @@ function renderSlot(slot, id, item, name) {
   slot.querySelector("a").setAttribute("aria-label", t("compare.changePerfumeFor", { name }));
   slot.querySelector("button").setAttribute("aria-label", t("compare.removePerfume", { name }));
 
-  const picture = slot.querySelector("picture");
-  const image = picture.querySelector("img");
-  const source = picture.querySelector("source");
   const paths = Array.isArray(product?.images) ? product.images : [];
   const path = paths.find((value) => typeof value === "string"
     && /^aroma\/(?:[\w-]+\/)*[\w-]+\.(?:jpe?g|png|webp|avif)$/i.test(value));
-  picture.hidden = !path;
-  if (path) {
-    source.removeAttribute("srcset");
-    if (/^aroma\/home\/(?:golden-reverie|rose-veil|midnight-oud|neroli-bloom)\.jpg$/.test(path)) {
-      source.srcset = [360, 720, 1024]
-        .map((width) => baseUrl + path.replace(/\.jpg$/, `-${width}.webp`) + ` ${width}w`).join(", ");
-    }
-    image.alt = t("productCard.imageAlt", { name });
-    image.src = baseUrl + path;
+  if (!path) {
+    return;
   }
+  const picture = document.createElement("picture");
+  if (/^aroma\/home\/(?:golden-reverie|rose-veil|midnight-oud|neroli-bloom)\.jpg$/.test(path)) {
+    const source = document.createElement("source");
+    source.type = "image/webp";
+    source.srcset = [360, 720, 1024]
+      .map((width) => baseUrl + path.replace(/\.jpg$/, `-${width}.webp`) + ` ${width}w`).join(", ");
+    source.sizes = "(min-width: 1280px) 435px, (min-width: 768px) calc(40vw - 28.8px), calc((100vw - 48px) / 2)";
+    picture.append(source);
+  }
+  const image = document.createElement("img");
+  image.className = "compare-page__image";
+  image.width = 435;
+  image.height = 360;
+  image.alt = t("productCard.imageAlt", { name });
+  image.addEventListener("error", () => { picture.hidden = true; });
+  picture.append(image);
+  image.src = baseUrl + path;
+  media.prepend(picture);
 }
 
 function renderTable(items) {
@@ -83,7 +93,7 @@ function renderTable(items) {
         ? t("compare.unavailable") : value;
     }
     const link = table.querySelectorAll(".compare-page__details")[index];
-    link.href = `${baseUrl}src/pages/details.html?id=${encodeURIComponent(product.id)}`;
+    link.href = `./details.html?id=${encodeURIComponent(product.id)}`;
     link.setAttribute("aria-label", t("productCard.viewDetailsFor", { name: product.name }));
   }
   table.hidden = false;
@@ -122,8 +132,6 @@ async function loadComparison() {
 }
 
 for (const [index, slot] of slots.entries()) {
-  const image = slot.querySelector("img");
-  image.addEventListener("error", () => { image.closest("picture").hidden = true; });
   slot.querySelector("button").addEventListener("click", () => {
     const selection = readCompareSelection();
     if (selection[index] !== slot.dataset.productId) {

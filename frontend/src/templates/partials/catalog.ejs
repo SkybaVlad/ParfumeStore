@@ -4,10 +4,6 @@
     <h1 data-i18n="catalog.heading"><%= t("catalog.heading") %></h1>
     <p data-i18n="catalog.intro"><%= t("catalog.intro") %></p>
   </header>
-  <p>
-    <a href="%BASE_URL%src/pages/compare.html"><%= t("compare.heading") %></a>
-    <span data-compare-status role="status"></span>
-  </p>
 
   <aside class="catalog-page__filters" aria-label="<%= t("catalog.filters") %>" data-i18n-aria-label="catalog.filters">
     <div class="catalog-page__search" role="search">
@@ -56,6 +52,7 @@
     <div data-catalog-retry hidden>
       <%- include("button", { label: t("catalog.retry"), labelKey: "catalog.retry", variant: "secondary", disabled: false }) %>
     </div>
+    <span data-compare-status role="status"></span>
     <div class="catalog-page__grid" data-catalog-grid aria-busy="true"></div>
     <template id="catalog-product-card">
       <%- include("product-card", { product: {
