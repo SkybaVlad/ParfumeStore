@@ -1,0 +1,167 @@
+import { qs } from "../../core/utils.js";
+import { ProductsService } from "../../services/admin/products-service.js";
+import { initFilters } from "./filters.js";
+
+const pageSize = 6;
+const currency = new Intl.NumberFormat("uk-UA", {
+  style: "currency", currency: "UAH", currencyDisplay: "narrowSymbol", minimumFractionDigits: 0,
+});
+const interpolate = (message, values) => message.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+
+function availability(product) {
+  if (!product.variants?.length) {
+    return "unavailable";
+  }
+  return product.variants.some((variant) => variant.is_active && variant.quantity_in_stock > 0)
+    ? "available" : "soldOut";
+}
+
+export function inventoryPage(products, query, page, brandFilter = "", statusFilter = "") {
+  const term = query.trim().toLowerCase();
+  const matches = products.filter(({ name, brand }) =>
+    (!brandFilter || brand === brandFilter) &&
+    (name.toLowerCase().includes(term) || brand.toLowerCase().includes(term)))
+    .filter((product) => !statusFilter || availability(product) === statusFilter);
+  const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+  const current = Math.min(pages, Math.max(1, page));
+  const offset = (current - 1) * pageSize;
+  const items = matches.slice(offset, offset + pageSize);
+  return {
+    items, current, pages, total: matches.length,
+    first: items.length ? offset + 1 : 0,
+    last: offset + items.length,
+  };
+}
+
+export function renderProduct(template, product, messages, base = import.meta.env.BASE_URL) {
+  const item = template.content.cloneNode(true);
+  qs("[data-product-name]", item).textContent = product.name;
+  qs("[data-product-brand]", item).textContent = product.brand;
+  const image = qs("[data-product-image]", item);
+  const path = product.images?.find((value) => /^aroma\/(?:[\w-]+\/)*[\w.-]+\.(?:webp|jpe?g|png|avif)$/i.test(value));
+  if (path) {
+    image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+    image.src = base + path;
+    image.hidden = false;
+  }
+
+  const variants = product.variants ?? [];
+  const volumes = [...new Set(variants.map(({ volume_ml }) => volume_ml))].sort((a, b) => a - b);
+  const prices = variants.map(({ price }) => Number(price));
+  const minimum = Math.min(...prices);
+  const maximum = Math.max(...prices);
+  qs("[data-product-variants]", item).textContent = volumes.length
+    ? volumes.join(", ") + " ml" : messages.unavailable;
+  let price = messages.unavailable;
+  if (prices.length) {
+    price = minimum === maximum ? currency.format(minimum) : currency.formatRange(minimum, maximum);
+  }
+  qs("[data-product-price]", item).textContent = price;
+  const badge = qs("[data-product-availability]", item);
+  const state = availability(product);
+  badge.textContent = messages[state];
+  badge.dataset.state = state;
+
+  return item;
+}
+
+export async function initProducts(root, service = new ProductsService()) {
+  const messages = JSON.parse(root.dataset.messages);
+  const status = qs("[data-inventory-status]", root);
+  const results = qs("[data-inventory-results]", root);
+  const search = qs("#admin-products-search", root);
+  const count = qs("[data-inventory-count]", root);
+  const brand = qs("[data-inventory-brand]", root);
+  const statusFilter = qs("[data-inventory-availability]", root);
+  const pagination = qs("[data-inventory-pagination]", root);
+  const pages = qs("[data-inventory-pages]", root);
+  const previous = qs("[data-inventory-previous] button", root);
+  const next = qs("[data-inventory-next] button", root);
+  const rows = qs("[data-inventory-rows]", root);
+  const cards = qs("[data-inventory-cards]", root);
+  const rowTemplate = qs("[data-inventory-row]", root);
+  const cardTemplate = qs("[data-inventory-card]", root);
+
+  let products;
+  try {
+    products = await service.list();
+  } catch (error) {
+    status.textContent = error?.cause === "invalidResponse" || error?.cause === "unsupportedMode"
+      ? messages[error.cause] : messages.requestError;
+    return;
+  }
+
+  let page = 1;
+  count.textContent = products.length === 1 ? messages.single
+    : interpolate(messages.count, { total: products.length });
+  for (const value of [...new Set(products.map((product) => product.brand))].sort()) {
+    const option = root.ownerDocument.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    brand.append(option);
+  }
+
+  function render() {
+    const [selectedBrand, selectedAvailability] = filterValues();
+    const view = inventoryPage(products, search.value, page, selectedBrand, selectedAvailability);
+    page = view.current;
+    rows.replaceChildren(...view.items.map((product) => renderProduct(rowTemplate, product, messages)));
+    cards.replaceChildren(...view.items.map((product) => renderProduct(cardTemplate, product, messages)));
+    results.hidden = view.items.length === 0;
+    const focused = root.ownerDocument.activeElement;
+    pagination.hidden = view.pages < 2;
+    const buttons = Array.from({ length: view.pages > 1 ? view.pages : 0 }, (_, index) => {
+      const button = root.ownerDocument.createElement("button");
+      const number = index + 1;
+      button.type = "button";
+      button.className = "button button--secondary";
+      button.textContent = String(number);
+      if (number === page) {
+        button.setAttribute("aria-current", "page");
+      }
+      button.addEventListener("click", () => {
+        page = number;
+        render();
+      });
+      return button;
+    });
+    const focusedPage = focused?.parentElement === pages;
+    pages.replaceChildren(...buttons);
+    if (focusedPage) {
+      buttons[page - 1]?.focus();
+    }
+    previous.disabled = page === 1;
+    next.disabled = page === view.pages;
+    if ((focused === previous && previous.disabled) || (focused === next && next.disabled)) {
+      const remaining = focused === previous ? next : previous;
+      (remaining.disabled ? search : remaining).focus();
+    }
+    if (view.total === 0) {
+      status.textContent = products.length ? messages.noMatches : messages.empty;
+    } else {
+      status.textContent = view.total === 1 ? messages.oneResult : interpolate(messages.range, view);
+    }
+  }
+
+  function filter() {
+    page = 1;
+    render();
+  }
+  search.disabled = brand.disabled = statusFilter.disabled = products.length === 0;
+  const filterValues = initFilters(root, [brand, statusFilter], filter);
+  search.addEventListener("input", filter);
+  previous.addEventListener("click", () => {
+    page -= 1;
+    render();
+  });
+  next.addEventListener("click", () => {
+    page += 1;
+    render();
+  });
+  render();
+}
+
+const root = globalThis.document?.querySelector("[data-admin-products]");
+if (root) {
+  void initProducts(root);
+}

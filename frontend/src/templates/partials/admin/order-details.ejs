@@ -1,0 +1,31 @@
+<dialog class="order-details" aria-labelledby="order-details-title">
+  <h2 id="order-details-title" tabindex="-1" autofocus></h2>
+  <p data-details-placed></p>
+  <section>
+    <h3><%= t(prefix + "customerDelivery") %></h3>
+    <dl>
+      <% for (const field of ["customer", "phone", "delivery", "address"]) { %>
+        <div><dt><%= t(prefix + field) %></dt><dd data-details-field="<%= field %>"></dd></div>
+      <% } %>
+    </dl>
+  </section>
+  <section>
+    <h3><%= t(prefix + "items") %></h3>
+    <ul data-details-items></ul>
+    <p data-details-items-missing hidden><%= t(prefix + "missing") %></p>
+    <dl><div><dt><%= t(prefix + "itemQuantity") %></dt><dd data-details-field="quantity"></dd></div></dl>
+  </section>
+  <section>
+    <h3><%= t(prefix + "paymentTotal") %></h3>
+    <dl>
+      <div><dt><%= t(prefix + "payment") %></dt><dd><%= t(prefix + "payOnDelivery") %></dd></div>
+      <div><dt><%= t(prefix + "discount") %></dt><dd data-details-field="discount"></dd></div>
+      <div><dt><%= t(prefix + "total") %></dt><dd data-details-field="total"></dd></div>
+    </dl>
+  </section>
+  <%- include("button", { variant: "primary", label: t(prefix + "updateStatus"), disabled: true }) %>
+  <p class="order-details__unavailable"><%= t(prefix + "updatesUnavailable") %></p>
+  <form method="dialog">
+    <%- include("button", { variant: "secondary", type: "submit", label: t(prefix + "close"), disabled: false }) %>
+  </form>
+</dialog>

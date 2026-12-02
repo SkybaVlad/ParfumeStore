@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= t("admin.products.title") %></title>
+  <%- include("favicon") %>
+  <link rel="stylesheet" href="/src/styles/main.scss">
+</head>
+<body class="admin-page">
+  <%- include("admin/shell", { page: "products" }) %>
+  <script type="module" src="/src/js/pages/admin/products.js"></script>
+</body>
+</html>
