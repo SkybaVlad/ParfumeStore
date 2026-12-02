@@ -16,7 +16,7 @@ const webpSrcset = (name, widths) => widths
       <%- include("button", {
         label: t("home.hero.shopNow"), ariaLabel: t("home.hero.shopNow"), variant: "primary",
         labelKey: "home.hero.shopNow", ariaLabelKey: "home.hero.shopNow",
-        extraClass: "home-page__cta", href: "%BASE_URL%src/pages/catalog.html",
+        extraClass: "home-page__cta", href: "./src/pages/catalog.html",
       }) %>
     </div>
     <picture>
@@ -37,7 +37,7 @@ const webpSrcset = (name, widths) => widths
     </div>
     <div class="home-page__grid" data-featured-grid aria-busy="true"></div>
     <template id="featured-product-card">
-      <%- include("product-card", { product: { detailsUrl: "%BASE_URL%src/pages/details.html" } }) %>
+      <%- include("product-card", { product: { detailsUrl: "./src/pages/details.html" } }) %>
     </template>
   </section>
 </main>

@@ -98,9 +98,8 @@ function createCard({ product, image }) {
     : messages["catalog.priceUnavailable"];
 
   const link = card.querySelector(".product-card__action");
-  const url = new URL(link.getAttribute("href"), document.baseURI);
-  url.searchParams.set("id", product.id);
-  link.href = url.href;
+  const params = new URLSearchParams({ id: product.id });
+  link.href = `${link.getAttribute("href")}?${params}`;
   link.setAttribute("aria-label", translate("productCard.viewDetailsFor", { name: product.name }));
 
   if (image) {
