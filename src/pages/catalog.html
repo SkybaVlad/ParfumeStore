@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="catalog.title">AROMA Catalog</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <script type="module" crossorigin src="/assets/catalog-C0tSXt6E.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/site-shell-W8qJRXDZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/en-Lbg-oQ_w.js">
+  <link rel="modulepreload" crossorigin href="/assets/compare-selection-BWDQpFmd.js">
+  <link rel="modulepreload" crossorigin href="/assets/item-service-Cl8AhDIP.js">
+  <link rel="stylesheet" crossorigin href="/assets/site-shell-DIEGCx-0.css">
+</head>
+<body>
+  
+<header class="site-header" data-site-header="catalog">
+  <div class="site-header__inner">
+    <div class="site-header__bar">
+      <a class="site-header__logo" href="/">AROMA</a>
+      
+        <button class="site-header__toggle" type="button" aria-label="Open navigation"
+          data-i18n-aria-label="navigation.open"
+          data-open-label="Open navigation" data-close-label="Close navigation"
+          aria-controls="site-navigation" aria-expanded="false">
+          <img src="/aroma/menu.svg" alt="" width="24" height="24">
+        </button>
+      
+    </div>
+    
+      
+<nav id="site-navigation" class="site-header__nav" aria-label="Main navigation" data-i18n-aria-label="navigation.main">
+  <ul class="site-header__list">
+    
+      
+      <li><a class="site-header__link" href="/" data-i18n="navigation.index">Home</a></li>
+    
+      
+      <li><a class="site-header__link" href="/src/pages/catalog.html" data-i18n="navigation.catalog" aria-current="page">Catalog</a></li>
+    
+      
+      <li><a class="site-header__link" href="/src/pages/compare.html" data-i18n="navigation.compare">Compare</a></li>
+    
+      
+      <li><a class="site-header__link" href="/src/pages/cart.html" data-i18n="navigation.cart">Cart</a></li>
+    
+      
+      <li><a class="site-header__link" href="/src/pages/profile.html" data-i18n="navigation.profile">Profile</a></li>
+    
+  </ul>
+</nav>
+
+    
+  </div>
+</header>
+
+  
+<main class="catalog-page container">
+  <header class="catalog-page__intro">
+    <h1 data-i18n="catalog.heading">Perfume Catalog</h1>
+    <p data-i18n="catalog.intro">Explore exceptional fragrances and find your signature scent.</p>
+  </header>
+
+  <aside class="catalog-page__filters" aria-label="Perfume filters" data-i18n-aria-label="catalog.filters">
+    <div class="catalog-page__search" role="search">
+      <div class="field">
+  <label for="catalog-search" data-i18n="catalog.search">Search</label>
+  <input class="field__input" type="search" id="catalog-search" name="query" placeholder="Search by name or brand" data-i18n-placeholder="catalog.searchPlaceholder">
+  
+</div>
+
+    </div>
+    <div class="dropdown">
+  <label for="catalog-brand" data-i18n="catalog.brand">Brand</label>
+  <select class="dropdown__select" id="catalog-brand" name="brand">
+    
+      <option class="dropdown__option" value="" data-i18n="catalog.allBrands">All brands</option>
+    
+  </select>
+</div>
+
+    <div class="dropdown">
+  <label for="catalog-price" data-i18n="catalog.priceRange">Price</label>
+  <select class="dropdown__select" id="catalog-price" name="priceRange">
+    
+      <option class="dropdown__option" value="" data-i18n="catalog.allPrices">All prices</option>
+    
+      <option class="dropdown__option" value="0-1000" data-i18n="catalog.priceUnder1000">Under 1,000 ₴</option>
+    
+      <option class="dropdown__option" value="1000-2000" data-i18n="catalog.price1000To1999">1,000–1,999 ₴</option>
+    
+      <option class="dropdown__option" value="2000-4000" data-i18n="catalog.price2000To3999">2,000–3,999 ₴</option>
+    
+      <option class="dropdown__option" value="4000-7000" data-i18n="catalog.price4000To6999">4,000–6,999 ₴</option>
+    
+      <option class="dropdown__option" value="7000-10000" data-i18n="catalog.price7000To9999">7,000–9,999 ₴</option>
+    
+      <option class="dropdown__option" value="10000-plus" data-i18n="catalog.price10000AndAbove">10,000 ₴ and above</option>
+    
+  </select>
+</div>
+
+    <div class="dropdown">
+  <label for="catalog-volume" data-i18n="catalog.volume">Volume</label>
+  <select class="dropdown__select" id="catalog-volume" name="volume">
+    
+      <option class="dropdown__option" value="" data-i18n="catalog.allVolumes">All volumes</option>
+    
+  </select>
+</div>
+
+  </aside>
+
+  <section class="catalog-page__results" aria-labelledby="catalog-results-title">
+    <h2 class="catalog-page__results-title" id="catalog-results-title" data-i18n="catalog.results">Perfume results</h2>
+    <div class="catalog-page__toolbar">
+      <p data-catalog-status role="status">Loading perfumes?</p>
+      <div class="dropdown">
+  <label for="catalog-sort" data-i18n="catalog.sort">Sort by</label>
+  <select class="dropdown__select" id="catalog-sort" name="sort">
+    
+      <option class="dropdown__option" value="featured" data-i18n="catalog.featured">Featured</option>
+    
+      <option class="dropdown__option" value="price-asc" data-i18n="catalog.priceAscending">Price: low to high</option>
+    
+      <option class="dropdown__option" value="price-desc" data-i18n="catalog.priceDescending">Price: high to low</option>
+    
+  </select>
+</div>
+
+    </div>
+
+    <div data-catalog-retry hidden>
+      
+
+  <button type="button" class="button button--secondary" data-i18n="catalog.retry">Retry</button>
+
+
+    </div>
+    <span data-compare-status role="status"></span>
+    <div class="catalog-page__grid" data-catalog-grid aria-busy="true"></div>
+    <template id="catalog-product-card">
+      <article class="product-card product-card--with-compare">
+  
+    <button class="product-card__compare" type="button" disabled aria-pressed="false"
+      aria-label="Add  to compare" data-i18n-aria-label="compare.addPerfume">
+      <!-- Lucide Scale, ISC License
+        Copyright (c) 2026 Lucide Icons and Contributors
+        Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is
+        hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+        THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE
+        INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE
+        FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+        LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+        ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+      -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v18"/>
+        <path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/>
+        <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/>
+        <path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/>
+        <path d="M7 21h10"/>
+      </svg>
+    </button>
+  
+  
+    <div class="product-card__image product-card__image--placeholder" data-i18n="productCard.imagePending">Image pending</div>
+  
+  <div class="product-card__info">
+    <div class="product-card__meta">
+      <span class="product-card__brand"></span>
+      
+    </div>
+    <h3 class="product-card__name"></h3>
+    <p class="product-card__volumes"></p>
+    
+<p class="price">
+  <span></span>
+  
+</p>
+
+  </div>
+  
+
+  <a class="button button--secondary product-card__action" href="#" aria-label="View details for " data-i18n="productCard.viewDetails" data-i18n-aria-label="productCard.viewDetailsFor">View details</a>
+
+
+</article>
+
+    </template>
+  </section>
+
+  <nav class="catalog-page__pagination" aria-label="Catalog pages" data-i18n-aria-label="catalog.pagination">
+    <ul class="catalog-page__page-list">
+      <li>
+        
+
+  <button type="button" class="button button--secondary" disabled data-i18n="catalog.previous">Previous</button>
+
+
+      </li>
+      <li>
+        <span class="catalog-page__page-number" role="group" aria-current="page"
+          aria-label="Page 1"><span aria-hidden="true">1</span></span>
+      </li>
+      <li>
+        
+
+  <button type="button" class="button button--secondary" disabled data-i18n="catalog.next">Next</button>
+
+
+      </li>
+    </ul>
+  </nav>
+</main>
+
+  <footer class="site-footer" data-site-footer>
+  <div class="site-footer__inner"><p class="site-footer__wordmark">AROMA</p></div>
+</footer>
+
+</body>
+</html>

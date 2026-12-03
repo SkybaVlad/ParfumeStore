@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="home.title">AROMA Store</title>
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <script type="module" crossorigin src="/assets/index-FomAOwVI.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/site-shell-W8qJRXDZ.js">
+  <link rel="modulepreload" crossorigin href="/assets/en-Lbg-oQ_w.js">
+  <link rel="modulepreload" crossorigin href="/assets/item-service-Cl8AhDIP.js">
+  <link rel="stylesheet" crossorigin href="/assets/site-shell-DIEGCx-0.css">
+</head>
+<body>
+  
+<header class="site-header" data-site-header="index">
+  <div class="site-header__inner">
+    <div class="site-header__bar">
+      <a class="site-header__logo" href="/">AROMA</a>
+      
+        <button class="site-header__toggle" type="button" aria-label="Open navigation"
+          data-i18n-aria-label="navigation.open"
+          data-open-label="Open navigation" data-close-label="Close navigation"
+          aria-controls="site-navigation" aria-expanded="false">
+          <img src="/aroma/menu.svg" alt="" width="24" height="24">
+        </button>
+      
+    </div>
+    
+      
+<nav id="site-navigation" class="site-header__nav" aria-label="Main navigation" data-i18n-aria-label="navigation.main">
+  <ul class="site-header__list">
+    
+      
+      <li><a class="site-header__link" href="/" data-i18n="navigation.index" aria-current="page">Home</a></li>
+    
+      
+      <li><a class="site-header__link" href="/src/pages/catalog.html" data-i18n="navigation.catalog">Catalog</a></li>
+    
+      
+      <li><a class="site-header__link" href="/src/pages/compare.html" data-i18n="navigation.compare">Compare</a></li>
+    
+      
+      <li><a class="site-header__link" href="/src/pages/cart.html" data-i18n="navigation.cart">Cart</a></li>
+    
+      
+      <li><a class="site-header__link" href="/src/pages/profile.html" data-i18n="navigation.profile">Profile</a></li>
+    
+  </ul>
+</nav>
+
+    
+  </div>
+</header>
+
+  
+<main class="home-page">
+  <section class="home-page__hero" aria-labelledby="home-title">
+    <div class="home-page__copy">
+      <p class="home-page__eyebrow" data-i18n="home.hero.eyebrow">The art of fine fragrance</p>
+      <h1 id="home-title"><span data-i18n="home.hero.headingFirst">Discover Your</span><br><span data-i18n="home.hero.headingSecond">Signature Scent</span></h1>
+      <p class="home-page__description">
+        <span data-i18n="home.hero.descriptionFirst">A considered collection of exceptional perfumes.</span>
+        <span data-i18n="home.hero.descriptionSecond">Find a fragrance that feels uniquely yours.</span>
+      </p>
+      
+
+  <a class="button button--primary home-page__cta" href="./src/pages/catalog.html" aria-label="Shop Now" data-i18n="home.hero.shopNow" data-i18n-aria-label="home.hero.shopNow">Shop Now</a>
+
+
+    </div>
+    <picture>
+      <source type="image/webp" srcset="/aroma/home/hero-360.webp 360w, /aroma/home/hero-560.webp 560w, /aroma/home/hero-768.webp 768w, /aroma/home/hero-1200.webp 1200w"
+        sizes="(min-width: 1280px) 552px, (min-width: 768px) calc(46.94vw - 26.29px), calc(100vw - 32px)">
+      <img class="home-page__hero-image" src="/aroma/home/hero.jpg"
+        width="552" height="464" alt="AROMA perfume bottle on a stone plinth" data-i18n-alt="home.hero.imageAlt">
+    </picture>
+  </section>
+
+  <section class="home-page__featured" aria-labelledby="featured-title">
+    <h2 id="featured-title" data-i18n="home.featured.heading">Featured Products</h2>
+    <p role="status" tabindex="-1" data-featured-status>Loading featured perfumes…</p>
+    <div data-featured-retry hidden>
+      
+
+  <button type="button" class="button button--secondary" data-i18n="catalog.retry">Retry</button>
+
+
+    </div>
+    <div class="home-page__grid" data-featured-grid aria-busy="true"></div>
+    <template id="featured-product-card">
+      <article class="product-card">
+  
+  
+    <div class="product-card__image product-card__image--placeholder" data-i18n="productCard.imagePending">Image pending</div>
+  
+  <div class="product-card__info">
+    <div class="product-card__meta">
+      <span class="product-card__brand"></span>
+      
+    </div>
+    <h3 class="product-card__name"></h3>
+    <p class="product-card__volumes"></p>
+    
+<p class="price">
+  <span></span>
+  
+</p>
+
+  </div>
+  
+
+  <a class="button button--secondary product-card__action" href="./src/pages/details.html" aria-label="View details for undefined" data-i18n="productCard.viewDetails" data-i18n-aria-label="productCard.viewDetailsFor">View details</a>
+
+
+</article>
+
+    </template>
+  </section>
+</main>
+
+  <footer class="site-footer" data-site-footer>
+  <div class="site-footer__inner"><p class="site-footer__wordmark">AROMA</p></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+const o="aroma.compare";function n(){try{const r=JSON.parse(window.localStorage.getItem(o));if(Array.isArray(r)){const[e,a]=[r[0],r[1]].map(t=>typeof t=="string"&&t.trim()?t:null);return[e,a===e?null:a]}}catch{}return[null,null]}function c(r){try{return window.localStorage.setItem(o,JSON.stringify(r)),!0}catch{return!1}}export{o as c,n as r,c as s};
+//# sourceMappingURL=compare-selection-BWDQpFmd.js.map

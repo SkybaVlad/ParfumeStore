@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-i18n="auth.signin.title">AROMA Sign In</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+  <script type="module" crossorigin src="/assets/signin-fcxAkePy.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/site-shell-W8qJRXDZ.js">
+  <link rel="stylesheet" crossorigin href="/assets/site-shell-DIEGCx-0.css">
+</head>
+<body>
+  
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="site-header__bar">
+      <a class="site-header__logo" href="/">AROMA</a>
+      
+    </div>
+    
+  </div>
+</header>
+
+  <main class="auth-page">
+  <section class="auth-page__panel" aria-labelledby="signin-title">
+    <div class="auth-page__intro">
+      <h1 id="signin-title" data-i18n="auth.signin.heading">Welcome Back</h1>
+      
+    </div>
+
+    <form class="auth-page__form" method="post" aria-labelledby="signin-title" aria-describedby="signin-status">
+      <div class="auth-page__fields">
+        
+          <div class="field">
+  <label for="signin-email" data-i18n="auth.signin.email">Email</label>
+  <input class="field__input" type="email" id="signin-email" name="email" autocomplete="email" placeholder="Enter your email address" data-i18n-placeholder="auth.signin.emailPlaceholder" required>
+  
+</div>
+
+        
+          <div class="field">
+  <label for="signin-password" data-i18n="auth.password">Password</label>
+  <input class="field__input" type="password" id="signin-password" name="password" autocomplete="current-password" placeholder="Enter your password" data-i18n-placeholder="auth.signin.passwordPlaceholder" required>
+  
+</div>
+
+        
+      </div>
+
+      <div class="auth-page__actions">
+        
+
+  <button type="submit" class="button button--primary" disabled data-i18n="auth.signin.submit">Sign In</button>
+
+
+        <p id="signin-status" data-i18n="auth.signin.unavailable">Signing in is currently unavailable.</p>
+        <p class="auth-page__alternate">
+          <span data-i18n="auth.signin.alternate">Don&#39;t have an account?</span>
+          <a href="/src/pages/register.html" data-i18n="auth.signin.registerLink">Register</a>
+        </p>
+      </div>
+    </form>
+  </section>
+</main>
+
+</body>
+</html>
