@@ -62,6 +62,11 @@ function readProfileOrderExamples() {
 
 const productionBuildGuard = {
   name: "aroma-production-build-guard",
+  config(config, { command, isPreview }) {
+    if (config.base === undefined && (command === "build" || isPreview)) {
+      return { base: "/ParfumeStore/" };
+    }
+  },
   configResolved(config) {
     if (config.command === "build" && !config.isProduction) {
       throw new Error("AROMA build requires NODE_ENV=production. Unset NODE_ENV or set it to production before running vite build.");

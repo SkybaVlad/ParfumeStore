@@ -182,7 +182,7 @@ async function verifyIsolatedCartMode({ send, evaluate, events }, origin, produc
   };
 
   try {
-    const details = await open("/src/pages/details.html?id=golden-reverie&VITE_API_MODE=mock&mode=mock&DEV=true",
+    const details = await open("src/pages/details.html?id=golden-reverie&VITE_API_MODE=mock&mode=mock&DEV=true",
       () => {
         const status = globalThis.document.querySelector("[data-details-status]").textContent;
         return status === "Golden Reverie loaded." || status.startsWith("Could not load perfume details.");
@@ -211,7 +211,7 @@ async function verifyIsolatedCartMode({ send, evaluate, events }, origin, produc
     assert.equal(await evaluate(() => globalThis.location.href), details);
     assert.equal(await evaluate(() => globalThis.__mockCartStorageAccesses), 0);
 
-    await open("/src/pages/cart.html?VITE_API_MODE=mock&mode=mock&DEV=true#development-cart-preview");
+    await open("src/pages/cart.html?VITE_API_MODE=mock&mode=mock&DEV=true#development-cart-preview");
     assert.deepEqual(await evaluate(() => {
       const doc = globalThis.document;
       const preview = doc.querySelector("[data-cart-preview]");
@@ -1836,16 +1836,16 @@ async function verifyProfileFormState({ send, evaluate, click, events }, url, wi
 
 async function verifyRouteMatrix({ send, evaluate, events }, origin) {
   const routes = new Map([
-    ["/", "[data-featured-grid] .product-card"],
-    ["/src/pages/catalog.html", "[data-catalog-grid] .product-card"],
-    ["/src/pages/details.html?id=golden-reverie", "[data-details-content]:not([hidden])"],
-    ["/src/pages/cart.html", "#cart-title"],
-    ["/src/pages/compare.html", "[data-compare-count]"],
-    ["/src/pages/checkout.html", "#checkout-title"],
-    ["/src/pages/profile.html", ".profile h1"],
-    ["/src/pages/register.html", "#register-status"],
-    ["/src/pages/signin.html", "#signin-status"],
-    ["/src/pages/components.html", "main"],
+    [".", "[data-featured-grid] .product-card"],
+    ["src/pages/catalog.html", "[data-catalog-grid] .product-card"],
+    ["src/pages/details.html?id=golden-reverie", "[data-details-content]:not([hidden])"],
+    ["src/pages/cart.html", "#cart-title"],
+    ["src/pages/compare.html", "[data-compare-count]"],
+    ["src/pages/checkout.html", "#checkout-title"],
+    ["src/pages/profile.html", ".profile h1"],
+    ["src/pages/register.html", "#register-status"],
+    ["src/pages/signin.html", "#signin-status"],
+    ["src/pages/components.html", "main"],
   ]);
   for (const width of [360, 768, 1440]) {
     await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -1853,12 +1853,13 @@ async function verifyRouteMatrix({ send, evaluate, events }, origin) {
       events.length = 0;
       const url = new URL(path, origin);
       assert.equal((await send("Page.navigate", { url: url.href })).errorText, undefined);
-      const label = width + "px " + path;
+      const pagePath = url.pathname + url.search;
+      const label = width + "px " + pagePath;
       await until(() => evaluate((path, ready) => {
         const doc = globalThis.document;
         return globalThis.location.pathname + globalThis.location.search === path &&
           doc.readyState === "complete" && Boolean(doc.querySelector(ready));
-      }, path, ready), label);
+      }, pagePath, ready), label);
       const page = await evaluate(async () => {
         const doc = globalThis.document;
         await doc.fonts.ready;
@@ -1873,7 +1874,7 @@ async function verifyRouteMatrix({ send, evaluate, events }, origin) {
       });
       assert.deepEqual(page, {
         duplicateIds: [], overflow: false, shell: true, font: true,
-        footer: !/\/(signin|register)\.html$/.test(path),
+        footer: !/\/(signin|register)\.html$/.test(pagePath),
       }, label);
       const errors = events.filter(({ method, params }) =>
         method === "Runtime.exceptionThrown" ||
@@ -1888,18 +1889,18 @@ async function verifyRouteMatrix({ send, evaluate, events }, origin) {
 }
 
 async function verifyComponentLinks({ send, evaluate, click }, origin) {
-  await send("Page.navigate", { url: new URL("src/pages/components.html", origin).href });
-  await until(() => evaluate(() => globalThis.document.querySelectorAll(".component-preview__cards .product-card__action").length === 2),
-    "both Components product examples");
   for (const position of [1, 2]) {
+    const url = new URL("src/pages/components.html", origin);
+    url.searchParams.set("example", position);
+    await send("Page.navigate", { url: url.href });
+    await until(() => evaluate((href) => globalThis.location.href === href &&
+      globalThis.document.readyState === "complete" &&
+      globalThis.document.querySelectorAll(".component-preview__cards .product-card__action").length === 2,
+    url.href), "both Components product examples");
     await click(".component-preview__cards .product-card:nth-child(" + position + ") .product-card__action");
     await until(() => evaluate(() => globalThis.location.search === "?id=golden-reverie" &&
       globalThis.document.querySelector("#perfume-name")?.textContent === "Golden Reverie"),
     "Golden Reverie from Components");
-    await send("Page.navigate", { url: new URL("src/pages/components.html", origin).href });
-    await until(() => evaluate(() => globalThis.location.pathname.endsWith("/components.html") &&
-      globalThis.document.querySelectorAll(".component-preview__cards .product-card__action").length === 2),
-    "Components after navigation");
   }
 }
 
@@ -2323,7 +2324,8 @@ test("Store previews work across mobile and desktop widths", { timeout: 120000 }
       ...production, preview: { host: "127.0.0.1", port: 0, open: false },
     });
     subtest.after(() => new Promise((resolve) => server.httpServer.close(resolve)));
-    const origin = "http://127.0.0.1:" + server.httpServer.address().port;
+    assert.equal(server.config.base, "/ParfumeStore/");
+    const origin = "http://127.0.0.1:" + server.httpServer.address().port + server.config.base;
     await verifyRouteMatrix({ send, evaluate, events }, origin);
     await verifyComponentLinks({ send, evaluate, click }, origin);
     await verifyIsolatedCartMode({ send, evaluate, events }, origin, true);

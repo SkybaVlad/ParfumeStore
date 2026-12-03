@@ -58,7 +58,7 @@ is `dist/index.html`. The entries under `src/pages/` retain their paths in
 the output, including `dist/src/pages/catalog.html`. Lab 4 registration
 writes are available through `npm run dev:vite` in mock mode.
 
-Preview runs at http://localhost:4173. To run the Lab 4 mock API alongside
+Preview runs at <http://localhost:4173/ParfumeStore/>. To run the Lab 4 mock API alongside
 preview, start json-server in a second terminal from this directory.
 
 ```sh
@@ -125,8 +125,8 @@ header navigation and keep headings with their following content where possible.
 From `frontend/`, run `npm ci` and `npm run dev:vite` for local development.
 Run `npm run lint` and `npm run build:vite` before submission. Use
 `npm run preview:vite` to check the production build at
-<http://localhost:4173>. The Lab 3 submission also requires a published GitHub
-Pages preview. A published URL has yet to be verified.
+<http://localhost:4173/ParfumeStore/>. The Lab 3 submission also requires a published GitHub
+Pages preview at <https://skybavlad.github.io/ParfumeStore/>.
 
 ## LAB 4 – JS + API (json-server)
 
