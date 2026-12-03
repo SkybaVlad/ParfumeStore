@@ -1,2 +1,0 @@
-import"./site-shell-W8qJRXDZ.js";const e=document.querySelector("#helper-input"),t=document.querySelector("#helper-message"),s=t.querySelector("img"),i=t.lastElementChild;e.addEventListener("change",()=>{const a=e.validity.valid?"success":"error";e.setAttribute("aria-invalid",String(!e.validity.valid)),t.className="field-message field-message--"+a,s.src="/aroma/"+a+".svg",i.textContent=e.validity.valid?"Email address is valid.":e.validationMessage});
-//# sourceMappingURL=components-BrCD5Un3.js.map
