@@ -1,0 +1,31 @@
+<li class="cart-item">
+  <div class="cart-item__media">
+    <img class="cart-item__image" width="152" height="168" alt="" hidden>
+    <span class="cart-item__image-placeholder" data-cart-image-placeholder>Image unavailable</span>
+  </div>
+  <div class="cart-item__details">
+    <p class="cart-item__brand" data-cart-brand></p>
+    <div class="cart-item__name-price">
+      <h3 data-cart-name></h3>
+      <div data-cart-price>
+        <%- include("price", { current: "", original: null, prefix: "Unit price: " }) %>
+      </div>
+    </div>
+    <p class="cart-item__volume" data-cart-volume></p>
+    <p class="cart-item__availability" data-cart-availability></p>
+  </div>
+  <div class="cart-item__controls" role="group" data-cart-controls>
+    <%- include("button", {
+      label: "−", ariaLabel: "Decrease quantity", variant: "secondary",
+      extraClass: "cart-item__step", disabled: true,
+    }) %>
+    <span data-cart-quantity></span>
+    <%- include("button", {
+      label: "+", ariaLabel: "Increase quantity", variant: "secondary",
+      extraClass: "cart-item__step", disabled: true,
+    }) %>
+    <%- include("button", {
+      label: "Remove", variant: "ghost", extraClass: "cart-item__remove", disabled: true,
+    }) %>
+  </div>
+</li>

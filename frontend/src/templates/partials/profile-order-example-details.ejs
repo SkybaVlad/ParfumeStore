@@ -1,0 +1,27 @@
+<section class="profile-order__details" id="<%= panelId %>" aria-labelledby="<%= panelId %>-heading" hidden>
+  <h4 class="profile-order__details-title" id="<%= panelId %>-heading">Order Details</h4>
+  <ul class="profile-order__items">
+    <% for (const item of detail.items) { %>
+      <li><%= item.product_name_at_purchase %> · <%= item.volume_ml_at_purchase %> ml · Qty <%= item.quantity %><br>Unit price: <%= item.display.unit_price_at_purchase %> · Line subtotal: <%= item.display.line_subtotal %></li>
+    <% } %>
+  </ul>
+  <div class="profile-order__delivery profile__muted caption">
+    <p>Deliver to<br><%= detail.recipient.receiver_full_name %><br><%= detail.delivery.delivery_address %></p>
+    <p>Delivery company: <%= detail.delivery.delivery_company %><br>Delivery method: <%= detail.delivery.delivery_method %><br>Requested delivery date: <time datetime="<%= detail.delivery.requested_delivery_date %>"><%= detail.delivery.requested_delivery_date %></time><br>Payment method: Pay on delivery<br>Payment status: <%= detail.payment.payment_status === "unpaid" ? "Unpaid" : "Paid on receipt" %></p>
+  </div>
+  <% if (detail.discounts.length) { %>
+    <div>
+      <h5>Applied discounts</h5>
+      <ul class="profile-order__items">
+        <% for (const discount of detail.discounts) { %>
+          <li><%= discount.strategy_at_purchase === "vip_customer" ? "VIP customer" : "Large order" %> · <%= discount.display.percent_at_purchase %><br>Calculation base: <%= discount.display.calculation_base %> · Applied amount: <%= discount.display.applied_amount %></li>
+        <% } %>
+      </ul>
+    </div>
+  <% } %>
+  <dl class="profile-order__totals">
+    <div><dt>Subtotal</dt><dd><%= detail.totals.display.subtotal %></dd></div>
+    <div><dt>Discount amount</dt><dd><%= detail.totals.display.discount_amount %></dd></div>
+    <div><dt>Total</dt><dd><%= detail.totals.display.total_order_price %></dd></div>
+  </dl>
+</section>

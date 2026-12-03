@@ -1,32 +1,9 @@
 <%
-const featured = ["golden-reverie", "rose-veil", "midnight-oud", "neroli-bloom"]
-  .map((id) => products.find((product) => product.id === id))
-  .filter(Boolean)
-  .map((product) => ({
-    ...product,
-    detailsUrl: "%BASE_URL%src/pages/details.html?id=" + encodeURIComponent(product.id),
-  }));
-const currency = new Intl.NumberFormat("en", {
-  style: "currency", currency: "UAH", currencyDisplay: "narrowSymbol",
-});
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": featured.map(({ id, name, brand, images, description, detailsUrl }) => ({
-    "@type": "Product",
-    productID: id,
-    name,
-    brand: { "@type": "Brand", name: brand },
-    image: (images ?? []).map((path) => "%BASE_URL%" + path),
-    description,
-    url: detailsUrl,
-  })),
-};
 const homeImagePath = "%BASE_URL%aroma/home/";
 const webpSrcset = (name, widths) => widths
   .map((width) => homeImagePath + name + "-" + width + ".webp " + width + "w")
   .join(", ");
 %>
-<script type="application/ld+json"><%- JSON.stringify(structuredData).replace(/</g, "\\u003c") %></script>
 <main class="home-page">
   <section class="home-page__hero" aria-labelledby="home-title">
     <div class="home-page__copy">
@@ -39,7 +16,7 @@ const webpSrcset = (name, widths) => widths
       <%- include("button", {
         label: t("home.hero.shopNow"), ariaLabel: t("home.hero.shopNow"), variant: "primary",
         labelKey: "home.hero.shopNow", ariaLabelKey: "home.hero.shopNow",
-        extraClass: "home-page__cta", href: "%BASE_URL%src/pages/catalog.html",
+        extraClass: "home-page__cta", href: "./src/pages/catalog.html",
       }) %>
     </div>
     <picture>
@@ -52,39 +29,15 @@ const webpSrcset = (name, widths) => widths
 
   <section class="home-page__featured" aria-labelledby="featured-title">
     <h2 id="featured-title" data-i18n="home.featured.heading"><%= t("home.featured.heading") %></h2>
-    <div class="home-page__grid">
-      <% for (const { id, name, brand, images, rating, detailsUrl, variants } of featured) {
-        const eligible = (variants ?? []).filter((variant) =>
-          variant?.is_active === true &&
-          Number.isInteger(variant.quantity_in_stock) && variant.quantity_in_stock > 0 &&
-          Number.isInteger(variant.volume_ml) && variant.volume_ml > 0 &&
-          typeof variant.price === "string" && /^\d+\.\d{2}$/.test(variant.price)
-        ).sort((first, second) => first.volume_ml - second.volume_ml);
-        const preferred = eligible.find(({ volume_ml }) => volume_ml === 50) ?? eligible[0];
-        const image = images?.find(hasPublicAsset);
-        const imageWebpSrcset = image && [360, 720, 1024]
-          .map((width) => [image.replace(/\.jpg$/i, "-" + width + ".webp"), width])
-          .filter(([path]) => path !== image && hasPublicAsset(path))
-          .map(([path, width]) => "%BASE_URL%" + path + " " + width + "w")
-          .join(", ");
-      %>
-        <%- include("product-card", { product: {
-          id, name, brand,
-          rating: Number.isFinite(rating) && rating > 0 && rating <= 5 ? rating : undefined,
-          volumes: preferred
-            ? t("catalog.millilitres", { volume: preferred.volume_ml })
-            : t("catalog.volumesUnavailable"),
-          volumesKey: preferred ? undefined : "catalog.volumesUnavailable",
-          price: preferred ? currency.format(preferred.price) : t("catalog.priceUnavailable"),
-          priceKey: preferred ? undefined : "catalog.priceUnavailable",
-          image: image && "%BASE_URL%" + image,
-          imageAlt: t("productCard.imageAlt", { name }),
-          imageAltKey: "productCard.imageAlt",
-          imageWebpSrcset,
-          imageSizes: "(min-width: 1280px) 282px, (min-width: 768px) min(588px, calc(50vw - 28px)), calc(100vw - 32px)",
-          detailsUrl,
-        } }) %>
-      <% } %>
+    <p role="status" tabindex="-1" data-featured-status><%= t("home.featured.loading") %></p>
+    <div data-featured-retry hidden>
+      <%- include("button", {
+        label: t("catalog.retry"), labelKey: "catalog.retry", variant: "secondary", disabled: false,
+      }) %>
     </div>
+    <div class="home-page__grid" data-featured-grid aria-busy="true"></div>
+    <template id="featured-product-card">
+      <%- include("product-card", { product: { detailsUrl: "./src/pages/details.html" } }) %>
+    </template>
   </section>
 </main>

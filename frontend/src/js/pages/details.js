@@ -1,3 +1,4 @@
+import { apiSettings } from "../api/http.js";
 import { ItemService } from "../services/item-service.js";
 
 const status = document.querySelector("[data-details-status]");
@@ -42,16 +43,60 @@ function setupQuantity() {
     }
   });
 
-  return (stock) => {
-    limit = stock;
-    quantity = 1;
-    update();
+  return {
+    get value() { return quantity; },
+    reset(stock) {
+      limit = stock;
+      quantity = 1;
+      update();
+    },
   };
 }
 
-const resetQuantity = setupQuantity();
+const selectedQuantity = setupQuantity();
 
-function renderVariants(records) {
+function setupMockAdd(productId) {
+  const button = document.querySelector(".details-page__cart");
+  const message = document.querySelector("[data-details-cart-status]");
+  let selectedVariant;
+  let busy = false;
+
+  button.addEventListener("click", async () => {
+    if (busy || !selectedVariant || selectedVariant.quantity_in_stock === 0) {
+      return;
+    }
+
+    busy = true;
+    button.setAttribute("aria-disabled", "true");
+    message.textContent = "Checking mock cart availability…";
+    const line = { productId, variantId: selectedVariant.id, quantity: selectedQuantity.value };
+    try {
+      const { addMockCartLine } = await import("../services/mock-cart-handoff.js");
+      const error = await addMockCartLine(line);
+      if (error) {
+        message.textContent = error;
+        return;
+      }
+
+      window.location.assign(import.meta.env.BASE_URL + "src/pages/cart.html#development-cart-preview");
+    } catch {
+      message.textContent = "Could not add this item to the mock cart. Please try again.";
+    } finally {
+      busy = false;
+      button.removeAttribute("aria-disabled");
+    }
+  });
+
+  return (variant) => {
+    selectedVariant = variant;
+    button.disabled = variant.quantity_in_stock === 0;
+    if (!busy) {
+      message.textContent = "";
+    }
+  };
+}
+
+function renderVariants(records, productId) {
   const variants = Array.isArray(records) ? records.filter((variant) =>
     variant?.is_active === true &&
     typeof variant.id === "string" && variant.id.trim() &&
@@ -64,6 +109,9 @@ function renderVariants(records) {
     return;
   }
 
+  const selectForCart = import.meta.env.DEV && apiSettings.mode === "mock"
+    ? setupMockAdd(productId)
+    : null;
   const fieldset = document.querySelector("[data-details-variants]");
   const choices = fieldset.querySelector(".details-page__choices");
   const price = document.querySelector("[data-details-variant-price] .price > span");
@@ -94,7 +142,8 @@ function renderVariants(records) {
     function showSelection() {
       price.textContent = currency.format(variant.price);
       const stock = variant.quantity_in_stock;
-      resetQuantity(stock);
+      selectedQuantity.reset(stock);
+      selectForCart?.(variant);
       availability.textContent = stock === 0
         ? volume + " \u00b7 Out of stock"
         : volume + " \u00b7 In stock (" + stock + ")";
@@ -191,7 +240,7 @@ function showProduct(product) {
   for (const card of document.querySelectorAll("[data-preview-perfume]")) {
     card.hidden = card.dataset.previewPerfume === product.id;
   }
-  renderVariants(product.variants);
+  renderVariants(product.variants, product.id);
   content.hidden = false;
   status.textContent = name + " loaded.";
   status.classList.add("details-page__status--announced");
@@ -213,6 +262,7 @@ async function loadProduct() {
     const product = await new ItemService().findMockPerfume(id);
     if (product) {
       showProduct(product);
+      return product;
     } else {
       status.textContent = notFound;
     }
@@ -221,4 +271,4 @@ async function loadProduct() {
   }
 }
 
-loadProduct();
+export const loadedProduct = loadProduct();

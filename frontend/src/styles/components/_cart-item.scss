@@ -1,0 +1,108 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  gap: $u-space-4;
+  padding-bottom: $u-space-5;
+  border-bottom: 1px solid $color-disabled;
+
+  &__media {
+    display: grid;
+    align-items: center;
+    min-height: 112px;
+    background: $color-surface-alt;
+  }
+
+  &__image[hidden], &__image-placeholder[hidden] {
+    display: none;
+  }
+
+  &__image-placeholder {
+    padding: $u-space-2;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  &__image {
+    width: 100%;
+    height: 112px;
+    object-fit: cover;
+  }
+
+  &__details {
+    display: grid;
+    gap: $u-space-3;
+    overflow-wrap: anywhere;
+  }
+
+  &__brand, &__volume, &__availability {
+    font-size: 13px;
+  }
+
+  &__brand, &__availability {
+    color: $color-primary-hover;
+  }
+
+  &__price-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__name-price {
+    display: grid;
+    gap: $u-space-2;
+  }
+
+  &__controls {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $u-space-3;
+  }
+
+  & &__step {
+    width: 48px;
+    padding-inline: 0;
+    border-color: $u-color-text;
+  }
+
+  & &__remove {
+    width: 118px;
+  }
+
+  & &__step, & &__remove {
+    color: $color-primary-hover;
+  }
+
+  @include respond(md) {
+    grid-template-columns: 152px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: $u-space-5;
+    row-gap: $u-space-3;
+
+    &__media {
+      grid-row: span 2;
+      min-height: 168px;
+    }
+
+    &__image {
+      height: 168px;
+    }
+
+    &__name-price {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: $u-space-5;
+    }
+
+    &__controls {
+      grid-column: 2;
+    }
+  }
+}

@@ -1,0 +1,59 @@
+<div class="checkout-page__layout" data-checkout-preview>
+  <template data-checkout-required-message>
+    <%- include("field-message", { message: { id: "", state: "error", text: "Required" } }) %>
+  </template>
+  <p class="checkout-page__validation-status" role="status"></p>
+  <div class="checkout-page__panels">
+    <section class="checkout-page__panel" aria-labelledby="checkout-contact">
+      <h2 class="checkout-page__panel-title" id="checkout-contact">1. Contact information</h2>
+      <%- include("form-field", { field: { id: "checkout-email", type: "email", label: "Email address", value: "emily.carter@email.com", autocomplete: "email", required: true } }) %>
+      <%- include("form-field", { field: { id: "checkout-phone", type: "tel", label: "Phone number", value: "+380 67 123 45 67", autocomplete: "tel", required: true } }) %>
+      <p class="checkout-page__caption">Your receipt and order updates will arrive by email.</p>
+    </section>
+
+    <section class="checkout-page__panel" aria-labelledby="checkout-address">
+      <h2 class="checkout-page__panel-title" id="checkout-address">2. Delivery address</h2>
+      <div class="checkout-page__address">
+        <%
+        const addressFields = [
+          { id: "checkout-first-name", label: "First name", value: "Emily", autocomplete: "given-name" },
+          { id: "checkout-last-name", label: "Last name", value: "Carter", autocomplete: "family-name" },
+          { id: "checkout-street", label: "Street address", value: "18 Khreshchatyk Street", autocomplete: "shipping address-line1", full: true },
+          { id: "checkout-apartment", label: "Apartment (optional)", value: "Apartment 12", autocomplete: "shipping address-line2", full: true, required: false },
+          { id: "checkout-city", label: "City", value: "Kyiv", autocomplete: "shipping address-level2" },
+          { id: "checkout-postcode", label: "Postcode", placeholder: "Enter postcode", autocomplete: "shipping postal-code", invalid: true,
+            message: { id: "checkout-postcode-error", state: "error", text: "Required" } },
+          { id: "checkout-country", label: "Country", value: "Ukraine", autocomplete: "shipping country-name", full: true },
+        ];
+        %>
+        <% for (const { full, ...field } of addressFields) { %>
+          <%- include("form-field", { field: {
+            type: "text", required: true, ...field, extraClass: full ? "checkout-page__full-field" : undefined,
+          } }) %>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="checkout-page__panel" aria-labelledby="checkout-delivery">
+      <h2 class="checkout-page__panel-title" id="checkout-delivery">3. Delivery method</h2>
+      <div role="group" aria-label="Selected delivery method">
+        <p class="checkout-page__selected"><span aria-hidden="true">●</span>
+          Simple delivery<span data-checkout-reference-delivery> · <span class="checkout-page__mobile-copy">Free</span><span class="checkout-page__desktop-copy">Complimentary</span></span>
+        </p>
+      </div>
+      <p class="checkout-page__caption">Nova Poshta courier · 2–3 working days</p>
+    </section>
+
+    <section class="checkout-page__panel" aria-labelledby="checkout-payment">
+      <h2 class="checkout-page__panel-title" id="checkout-payment">4. Payment method</h2>
+      <div role="group" aria-label="Selected payment method">
+        <p class="checkout-page__selected"><span aria-hidden="true">●</span> Pay on delivery</p>
+      </div>
+    </section>
+  </div>
+
+  <%- include("checkout-summary") %>
+  <%- include("checkout-mock-summary") %>
+  <%- include("checkout-quote-summary", { changedPreview: false }) %>
+  <%- include("checkout-quote-summary", { changedPreview: true }) %>
+</div>
