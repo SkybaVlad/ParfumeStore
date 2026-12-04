@@ -1,17 +1,7 @@
-<article class="product-card<% if (product.showCompare) { %> product-card--with-compare<% } %>"<% if (product.id !== undefined) { %> data-product-id="<%= product.id %>"<% } %>>
+<article class="product-card<% if (product.showCompare) { %> product-card--with-compare<% } %>"<% if (product.id !== undefined) { %> data-product-id="<%= product.id %>"<% } %><% if (product.microdata) { %> itemscope itemtype="https://schema.org/Product"<% } %>>
   <% if (product.showCompare) { %>
     <button class="product-card__compare" type="button" disabled aria-pressed="false"
       aria-label="<%= t("compare.addPerfume", { name: product.name }) %>" data-i18n-aria-label="compare.addPerfume">
-      <!-- Lucide Scale, ISC License
-        Copyright (c) 2026 Lucide Icons and Contributors
-        Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is
-        hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
-        THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE
-        INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE
-        FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
-        LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
-        ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-      -->
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 3v18"/>
@@ -27,7 +17,7 @@
       <picture>
         <source type="image/webp" srcset="<%= product.imageWebpSrcset %>" sizes="<%= product.imageSizes %>">
     <% } %>
-    <img class="product-card__image" src="<%= product.image %>" width="300" height="300" alt="<%= product.imageAlt %>"<% if (product.imageAltKey) { %> data-i18n-alt="<%= product.imageAltKey %>"<% } %>>
+    <img class="product-card__image" src="<%= product.image %>" width="300" height="300" alt="<%= product.imageAlt %>"<% if (product.imageAltKey) { %> data-i18n-alt="<%= product.imageAltKey %>"<% } %><% if (product.microdata) { %> itemprop="image"<% } %>>
     <% if (product.imageWebpSrcset) { %>
       </picture>
     <% } %>
@@ -36,14 +26,20 @@
   <% } %>
   <div class="product-card__info">
     <div class="product-card__meta">
-      <span class="product-card__brand"><%= product.brand %></span>
+      <span class="product-card__brand"<% if (product.microdata) { %> itemprop="brand"<% } %>><%= product.brand %></span>
       <% if (product.rating) { %>
         <span class="product-card__rating" aria-label="<%= t("productCard.rating", { rating: product.rating }) %>" data-i18n-aria-label="productCard.rating">★ <%= product.rating %></span>
       <% } %>
     </div>
-    <h3 class="product-card__name"><%= product.name %></h3>
+    <h3 class="product-card__name"<% if (product.microdata) { %> itemprop="name"<% } %>><%= product.name %></h3>
     <p class="product-card__volumes"<% if (product.volumesKey) { %> data-i18n="<%= product.volumesKey %>"<% } %>><%= product.volumes %></p>
     <%- include("price", { current: product.price, original: product.originalPrice, currentKey: product.priceKey }) %>
+    <% if (product.microdata) { %>
+      <span hidden itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+        <meta itemprop="price" content="">
+        <meta itemprop="priceCurrency" content="UAH">
+      </span>
+    <% } %>
   </div>
   <%- include("button", {
     label: t("productCard.viewDetails"),

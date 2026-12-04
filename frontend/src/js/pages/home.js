@@ -89,13 +89,23 @@ function createCard({ product, image }) {
   const card = template.content.firstElementChild.cloneNode(true);
   card.dataset.productId = product.id;
   card.querySelector(".product-card__name").textContent = product.name;
-  card.querySelector(".product-card__brand").textContent = product.brand ?? "";
+  const brand = card.querySelector(".product-card__brand");
+  brand.textContent = product.brand ?? "";
+  if (!brand.textContent.trim()) {
+    brand.removeAttribute("itemprop");
+  }
   card.querySelector(".product-card__volumes").textContent = preferred
     ? translate("catalog.millilitres", { volume: preferred.volume_ml })
     : messages["catalog.volumesUnavailable"];
   card.querySelector(".price > span").textContent = preferred
     ? currency.format(preferred.price)
     : messages["catalog.priceUnavailable"];
+  const offer = card.querySelector('[itemprop="offers"]');
+  if (preferred) {
+    offer.querySelector('[itemprop="price"]').content = preferred.price;
+  } else {
+    offer.remove();
+  }
 
   const link = card.querySelector(".product-card__action");
   const params = new URLSearchParams({ id: product.id });
@@ -103,6 +113,7 @@ function createCard({ product, image }) {
   link.setAttribute("aria-label", translate("productCard.viewDetailsFor", { name: product.name }));
 
   if (image) {
+    image.setAttribute("itemprop", "image");
     card.querySelector(".product-card__image").replaceWith(image);
   }
   return card;

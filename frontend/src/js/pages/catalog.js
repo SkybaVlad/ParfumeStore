@@ -37,13 +37,23 @@ class ListView {
     const card = this.template.content.firstElementChild.cloneNode(true);
     card.dataset.productId = product.id;
     card.querySelector(".product-card__name").textContent = product.name;
-    card.querySelector(".product-card__brand").textContent = product.brand;
+    const brandName = card.querySelector(".product-card__brand");
+    brandName.textContent = product.brand;
+    if (!brandName.textContent.trim()) {
+      brandName.removeAttribute("itemprop");
+    }
     card.querySelector(".product-card__volumes").textContent = volumes.length
       ? volumes.map(formatVolume).join(" · ") : t("catalog.volumesUnavailable");
     card.querySelector(".price > span").textContent = preferred
       ? t("catalog.variantPrice", {
         price: currency.format(preferred.price), volume: formatVolume(preferred.volume_ml),
       }) : t("catalog.priceUnavailable");
+    const offer = card.querySelector('[itemprop="offers"]');
+    if (preferred) {
+      offer.querySelector('[itemprop="price"]').content = preferred.price;
+    } else {
+      offer.remove();
+    }
     const compare = card.querySelector(".product-card__compare");
     compare.setAttribute("aria-label", t("compare.addPerfume", { name: product.name }));
     compare.addEventListener("click", () => selectForComparison(product.id));
@@ -57,6 +67,7 @@ class ListView {
       const placeholder = card.querySelector(".product-card__image");
       const image = new Image(300, 300);
       image.className = "product-card__image";
+      image.setAttribute("itemprop", "image");
       image.alt = t("productCard.imageAlt", { name: product.name });
       image.loading = "lazy";
       let placeholderReplacement = image;
