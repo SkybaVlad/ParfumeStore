@@ -1,3 +1,4 @@
+import { t } from "../core/i18n.js";
 import { createMockCheckoutSummary } from "./checkout-mock-summary.js";
 
 const preview = document.querySelector("[data-checkout-preview]");
@@ -6,12 +7,12 @@ const form = preview.querySelector("form");
 const status = preview.querySelector(".checkout-page__validation-status");
 
 function validateRequired(input) {
-  input.setCustomValidity(input.value.trim() ? "" : "Enter a value.");
+  input.setCustomValidity(input.value.trim() ? "" : t("checkout.enterAValue"));
   const invalid = !input.validity.valid;
   const wasInvalid = input.getAttribute("aria-invalid") === "true";
   if (invalid && wasInvalid) {
     const message = preview.querySelector("#" + input.id + "-error");
-    message.textContent = input.validity.typeMismatch ? "Enter a valid email address." : "Required";
+    message.textContent = input.validity.typeMismatch ? t("validation.email") : t("validation.required");
     return;
   }
   if (invalid === wasInvalid) {
@@ -22,7 +23,7 @@ function validateRequired(input) {
   if (invalid) {
     const message = requiredMessage.content.firstElementChild.cloneNode(true);
     message.id = errorId;
-    message.textContent = input.validity.typeMismatch ? "Enter a valid email address." : "Required";
+    message.textContent = input.validity.typeMismatch ? t("validation.email") : t("validation.required");
     input.after(message);
     input.setAttribute("aria-invalid", "true");
     input.setAttribute("aria-describedby", errorId);
@@ -49,7 +50,7 @@ form.addEventListener("submit", (event) => {
     validateRequired(input);
   }
   if (form.reportValidity()) {
-    status.textContent = "Delivery details are valid. This demonstration does not place an order.";
+    status.textContent = t("checkout.deliveryDetailsAreValidThis");
   }
 });
 

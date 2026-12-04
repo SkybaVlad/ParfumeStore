@@ -1,3 +1,4 @@
+import { t } from "../core/i18n.js";
 import { loadedProduct } from "./details.js";
 
 loadedProduct.then(async (product) => {
@@ -9,5 +10,5 @@ loadedProduct.then(async (product) => {
   enableDetailsReviewPreview(document.getElementById("perfume-name").textContent, product.concentration);
 }).catch(() => {
   document.querySelector("[data-details-reviews-unavailable]").textContent =
-    "Could not load the review demonstration.";
+    t("details.couldNotLoadTheReview");
 });

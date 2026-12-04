@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AROMA Checkout</title>
+    <title data-i18n="checkout.aromaCheckout"><%= t("checkout.aromaCheckout") %></title>
     <%- include("favicon") %>
 </head>
 <body>
   <%- include("header", { activePage: "" }) %>
   <main class="checkout-page container" aria-labelledby="checkout-title">
     <div class="checkout-page__heading">
-      <h1 id="checkout-title">Checkout</h1>
-      <nav class="checkout-page__caption" aria-label="Checkout steps">
-        <a href="%BASE_URL%src/pages/cart.html">Cart</a> / <span aria-current="step">Delivery &amp; payment</span> / Confirmation
+      <h1 id="checkout-title" data-i18n="checkout.checkout"><%= t("checkout.checkout") %></h1>
+      <nav class="checkout-page__caption" aria-label="<%= t("checkout.checkoutSteps") %>" data-i18n-aria-label="checkout.checkoutSteps">
+        <a href="%BASE_URL%src/pages/cart.html" data-i18n="navigation.cart"><%= t("navigation.cart") %></a> / <span aria-current="step" data-i18n="checkout.deliveryPayment"><%= t("checkout.deliveryPayment") %></span> / Confirmation
       </nav>
-      <p class="checkout-page__caption">Coursework checkout. Pay on delivery is shown for demonstration.</p>
+      <p class="checkout-page__caption" data-i18n="checkout.courseworkCheckoutPayOnDelivery"><%= t("checkout.courseworkCheckoutPayOnDelivery") %></p>
     </div>
       <%- include("checkout-preview") %>
       <script type="module" src="/src/js/pages/checkout-preview.js"></script>

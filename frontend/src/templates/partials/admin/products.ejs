@@ -7,57 +7,57 @@ const messages = Object.fromEntries(messageKeys.map((key) => {
     : t(prefix + key);
   return [key, text];
 }));
-const edit = () => include("button", { variant: "secondary", extraClass: "admin-products__edit", label: t(prefix + "edit"), disabled: true });
+const edit = () => include("button", { variant: "secondary", extraClass: "admin-products__edit", label: t(prefix + "edit"), labelKey: prefix + "edit", disabled: true });
 %>
 <section class="admin-products" data-admin-products data-messages="<%= JSON.stringify(messages) %>">
   <div class="admin-products__heading">
     <div>
-      <h1 id="admin-products-title"><%= t(prefix + "heading") %></h1>
-      <p><span data-inventory-count></span><span class="admin-products__subtitle"><%= t(prefix + "subtitle") %></span></p>
+      <h1 id="admin-products-title" data-i18n="<%= prefix + "heading" %>"><%= t(prefix + "heading") %></h1>
+      <p><span data-inventory-count></span><span class="admin-products__subtitle" data-i18n="<%= prefix + "subtitle" %>"><%= t(prefix + "subtitle") %></span></p>
     </div>
     <div class="admin-products__editing">
-      <%- include("button", { variant: "primary", extraClass: "admin-products__add", label: t(prefix + "add"), disabled: true }) %>
+      <%- include("button", { variant: "primary", extraClass: "admin-products__add", label: t(prefix + "add"), labelKey: prefix + "add", disabled: true }) %>
 
     </div>
   </div>
   <dialog aria-labelledby="product-editor-title" data-product-editor>
     <form>
-      <h2 id="product-editor-title">Edit product</h2>
-      <p><label>Product name <input name="name" required maxlength="100"></label></p>
-      <p><label>Brand <input name="brand" required maxlength="80"></label></p>
-      <p><label>Description <textarea name="description" maxlength="500"></textarea></label></p>
-      <p>Volume, price and stock are set when adding a product.</p>
+      <h2 id="product-editor-title" data-i18n="admin.products.editProduct"><%= t("admin.products.editProduct") %></h2>
+      <p><label><span data-i18n="admin.products.productName"><%= t("admin.products.productName") %></span> <input name="name" required pattern=".*\S.*" maxlength="100"></label></p>
+      <p><label><span data-i18n="catalog.brand"><%= t("catalog.brand") %></span> <input name="brand" required pattern=".*\S.*" maxlength="80"></label></p>
+      <p><label><span data-i18n="admin.products.description"><%= t("admin.products.description") %></span> <textarea name="description" maxlength="500"></textarea></label></p>
+      <p data-editor-variant-note hidden data-i18n="admin.products.volumePriceAndStockAre"><%= t("admin.products.volumePriceAndStockAre") %></p>
       <fieldset data-new-variant>
-        <legend>First volume</legend>
-        <p><label>Volume (ml) <input name="volume" type="number" min="1" max="1000" required></label></p>
-        <p><label>Price (UAH) <input name="price" type="number" min="0" max="1000000" step="0.01" required></label></p>
-        <p><label>Stock <input name="stock" type="number" min="0" max="100000" required></label></p>
+        <legend data-i18n="admin.products.firstVolume"><%= t("admin.products.firstVolume") %></legend>
+        <p><label><span data-i18n="admin.products.volumeMl"><%= t("admin.products.volumeMl") %></span> <input name="volume" type="number" min="1" max="1000" required></label></p>
+        <p><label><span data-i18n="admin.products.priceUah"><%= t("admin.products.priceUah") %></span> <input name="price" type="number" min="0" max="1000000" step="0.01" required></label></p>
+        <p><label><span data-i18n="admin.products.stock"><%= t("admin.products.stock") %></span> <input name="stock" type="number" min="0" max="100000" required></label></p>
       </fieldset>
       <p role="status"></p>
-      <button class="button button--primary" type="submit">Save</button>
-      <button class="button button--secondary" type="button" data-editor-cancel>Cancel</button>
-      <button class="button button--secondary" type="button" data-editor-delete>Delete product</button>
+      <button class="button button--primary" type="submit" data-i18n="admin.products.save"><%= t("admin.products.save") %></button>
+      <button class="button button--secondary" type="button" data-editor-cancel data-i18n="write.cancel"><%= t("write.cancel") %></button>
+      <button class="button button--secondary" type="button" data-editor-delete data-i18n="admin.products.deleteProduct"><%= t("admin.products.deleteProduct") %></button>
     </form>
   </dialog>
   <div class="admin-products__filters">
     <%- include("form-field", { field: {
-      id: "admin-products-search", type: "search", label: t(prefix + "search"),
-      placeholder: t(prefix + "searchPlaceholder"), disabled: true
+      id: "admin-products-search", type: "search", label: t(prefix + "search"), labelKey: prefix + "search",
+      placeholder: t(prefix + "searchPlaceholder"), placeholderKey: prefix + "searchPlaceholder", disabled: true
     } }) %>
     <button type="button" class="button button--secondary admin-filters__toggle" data-filter-toggle
         aria-controls="admin-products-filter-panel" aria-expanded="false" disabled>
-      <%= t("admin.filters.title") %><span data-filter-active hidden> · <%= t("admin.filters.active") %></span>
+      <span data-i18n="admin.filters.title"><%= t("admin.filters.title") %></span><span data-filter-active hidden> · <%= t("admin.filters.active") %></span>
     </button>
     <div class="admin-filters__panel" id="admin-products-filter-panel" data-filter-panel hidden>
-      <label class="admin-products__filter"><%= t(prefix + "brand") %>
-        <select data-inventory-brand disabled><option value=""><%= t(prefix + "allBrands") %></option></select>
+      <label class="admin-products__filter"><span data-i18n="admin.products.brand"><%= t(prefix + "brand") %></span>
+        <select data-inventory-brand disabled><option value="" data-i18n="<%= prefix + "allBrands" %>"><%= t(prefix + "allBrands") %></option></select>
       </label>
-      <label class="admin-products__filter"><%= t(prefix + "availability") %>
+      <label class="admin-products__filter"><span data-i18n="admin.products.availability"><%= t(prefix + "availability") %></span>
         <select data-inventory-availability disabled>
-          <option value=""><%= t(prefix + "allStatuses") %></option>
-          <option value="available"><%= messages.available %></option>
-          <option value="soldOut"><%= messages.soldOut %></option>
-          <option value="unavailable"><%= messages.unavailable %></option>
+          <option value="" data-i18n="<%= prefix + "allStatuses" %>"><%= t(prefix + "allStatuses") %></option>
+          <option value="available" data-i18n="admin.products.available"><%= messages.available %></option>
+          <option value="soldOut" data-i18n="admin.products.soldOut"><%= messages.soldOut %></option>
+          <option value="unavailable" data-i18n="admin.products.unavailable"><%= messages.unavailable %></option>
         </select>
       </label>
       <%- include("filter-actions") %>
@@ -70,7 +70,7 @@ const edit = () => include("button", { variant: "secondary", extraClass: "admin-
         <thead>
           <tr>
             <% for (const column of ["product", "brand", "variants", "price", "availability", "actions"]) { %>
-              <th scope="col"><%= t(prefix + column) %></th>
+              <th scope="col" data-i18n="<%= prefix + column %>"><%= t(prefix + column) %></th>
             <% } %>
           </tr>
         </thead>
@@ -80,11 +80,11 @@ const edit = () => include("button", { variant: "secondary", extraClass: "admin-
     <ul class="admin-products__cards" data-inventory-cards></ul>
     </div>
     <div class="admin-products__footer">
-    <p role="status" aria-atomic="true" data-inventory-status><%= messages.loading %></p>
-    <nav class="admin-products__pagination" aria-label="<%= t(prefix + "pagination") %>" data-inventory-pagination hidden>
-      <span data-inventory-previous><%- include("button", { variant: "secondary", label: t(prefix + "previous"), disabled: true }) %></span>
+    <p role="status" aria-atomic="true" data-inventory-status data-i18n="admin.products.loading"><%= messages.loading %></p>
+    <nav class="admin-products__pagination" aria-label="<%= t(prefix + "pagination") %>" data-i18n-aria-label="admin.products.pagination" data-inventory-pagination hidden>
+      <span data-inventory-previous><%- include("button", { variant: "secondary", label: t(prefix + "previous"), labelKey: prefix + "previous", disabled: true }) %></span>
       <span class="admin-products__pages" data-inventory-pages></span>
-      <span data-inventory-next><%- include("button", { variant: "secondary", label: t(prefix + "next"), disabled: true }) %></span>
+      <span data-inventory-next><%- include("button", { variant: "secondary", label: t(prefix + "next"), labelKey: prefix + "next", disabled: true }) %></span>
     </nav>
     </div>
   </div>

@@ -1,20 +1,21 @@
+import { t } from "../core/i18n.js";
 import { CartState } from "../core/cart-state.js";
 import { CartDisplayAdapter } from "../services/cart-display-adapter.js";
 import { MockCartStorage } from "../services/mock-cart-storage.js";
 
 const messages = {
-  available: "In stock",
-  out_of_stock: "Out of stock",
-  inactive: "This size is no longer available.",
-  missing_product: "This product could not be found.",
-  missing_variant: "This size could not be found.",
-  unavailable: "Availability could not be confirmed.",
+  available: t("admin.products.available"),
+  out_of_stock: t("admin.products.soldOut"),
+  inactive: t("cart.thisSizeIsNoLongerAvailable"),
+  missing_product: t("cart.thisProductCouldNotBeFound"),
+  missing_variant: t("cart.thisSizeCouldNotBeFound"),
+  unavailable: t("cart.availabilityCouldNotBeConfirmed"),
   lookup_failed: "Could not load item details. Try again.",
 };
 
 function availabilityMessage({ status, availableQuantity }) {
   if (status === "insufficient_stock") {
-    return "Only " + availableQuantity + " available. Reduce the quantity.";
+    return t("cart.stockShortage", { quantity: availableQuantity });
   }
   return messages[status] ?? messages.unavailable;
 }
@@ -29,30 +30,30 @@ function formatPrice(amount, currency) {
 
 function renderItem(template, item) {
   const row = template.content.firstElementChild.cloneNode(true);
-  const name = item.name?.trim() || "Product unavailable";
-  const volume = item.volumeMl === null ? "Size unavailable" : item.volumeMl + " ml";
+  const name = item.name?.trim() || t("cart.productUnavailable");
+  const volume = item.volumeMl === null ? t("cart.sizeUnavailable") : t("catalog.millilitres", { volume: item.volumeMl });
 
   row.dataset.productId = item.productId;
   row.dataset.variantId = item.variantId;
   row.querySelector("[data-cart-name]").textContent = name;
-  row.querySelector("[data-cart-brand]").textContent = item.brand?.trim() || "Brand unavailable";
+  row.querySelector("[data-cart-brand]").textContent = item.brand?.trim() || t("cart.brandUnavailable");
   row.querySelector("[data-cart-volume]").textContent = item.concentration && item.volumeMl !== null
     ? item.concentration + " · " + volume : volume;
   row.querySelector("[data-cart-availability]").textContent = availabilityMessage(item.availability);
   row.querySelector("[data-cart-quantity]").textContent = item.quantity;
-  row.querySelector("[data-cart-controls]").setAttribute("aria-label", "Quantity and removal for " + name + ", " + volume);
+  row.querySelector("[data-cart-controls]").setAttribute("aria-label", t("cart.controlsFor", { item: t("cart.itemDescription", { name, volume }) }));
   row.querySelector("[data-cart-price] .price > span:last-child").textContent = item.unitPrice === null
-    ? "Price unavailable" : formatPrice(item.unitPrice, item.currency);
+    ? t("catalog.priceUnavailable") : formatPrice(item.unitPrice, item.currency);
 
   const [decrease, increase] = row.querySelectorAll(".cart-item__step");
   const remove = row.querySelector(".cart-item__remove");
   decrease.dataset.cartAction = "decrease";
   increase.dataset.cartAction = "increase";
   remove.dataset.cartAction = "remove";
-  const description = name + ", " + volume;
-  decrease.setAttribute("aria-label", "Decrease quantity for " + description);
-  increase.setAttribute("aria-label", "Increase quantity for " + description);
-  remove.setAttribute("aria-label", "Remove " + description);
+  const description = t("cart.itemDescription", { name, volume });
+  decrease.setAttribute("aria-label", t("cart.decreaseFor", { item: description }));
+  increase.setAttribute("aria-label", t("cart.increaseFor", { item: description }));
+  remove.setAttribute("aria-label", t("cart.removeItem", { item: description }));
   decrease.disabled = item.quantity <= 1;
   increase.disabled = item.availability.status !== "available" ||
     item.quantity >= Math.min(item.availability.availableQuantity, 2_147_483_647);
@@ -82,7 +83,7 @@ function renderSnapshot(preview, snapshot) {
   const subtotal = preview.querySelector("[data-cart-subtotal]");
   const hasSubtotal = snapshot.merchandiseSubtotal !== null;
   preview.querySelector("[data-cart-subtotal-label]").textContent = hasSubtotal
-    ? "Estimated merchandise subtotal" : "Subtotal unavailable";
+    ? t("cart.estimatedMerchandiseSubtotal") : t("cart.subtotalUnavailable");
   subtotal.hidden = !hasSubtotal;
   subtotal.textContent = hasSubtotal ? formatPrice(snapshot.merchandiseSubtotal, snapshot.currency) : "";
   preview.querySelector("[data-cart-layout]").hidden = snapshot.items.length === 0;
@@ -121,8 +122,8 @@ function setupPreview(preview) {
       const snapshot = await adapter.fromMock(cart.getLines());
       renderSnapshot(preview, snapshot);
       status.textContent = snapshot.items.some((item) => item.availability.status === "lookup_failed")
-        ? "Some preview details could not be loaded. Reopen the preview to retry."
-        : snapshot.items.length ? "Preview items loaded." : "The cart is empty.";
+        ? t("cart.previewDetailsError")
+        : snapshot.items.length ? t("cart.previewItemsLoaded") : t("cart.emptyStatus");
     } finally {
       busy = false;
     }
@@ -141,7 +142,7 @@ function setupPreview(preview) {
     const line = lines[index];
     const name = row.querySelector("[data-cart-name]").textContent;
     const volume = row.querySelector("[data-cart-volume]").textContent;
-    const description = name + " (" + volume + ")";
+    const description = t("cart.itemAnnouncementName", { name, volume });
     const action = button.dataset.cartAction;
 
     busy = true;
@@ -151,7 +152,7 @@ function setupPreview(preview) {
       let changed = true;
       if (action === "remove") {
         cart.removeLine(variantId);
-        announcement = description + " removed from the preview.";
+        announcement = t("cart.itemRemoved", { item: description });
       } else if (action === "increase") {
         const quantity = line.quantity + 1;
         // Check the proposed quantity against current mock stock before committing it.
@@ -160,23 +161,23 @@ function setupPreview(preview) {
         if (proposed.items[index].availability.status === "available") {
           cart.setQuantity(variantId, quantity);
           snapshot = proposed;
-          announcement = description + " quantity increased to " + quantity + ".";
+          announcement = t("cart.quantityIncreased", { item: description, quantity });
         } else {
           changed = false;
           const availability = proposed.items[index].availability;
           const reason = availability.status === "insufficient_stock"
-            ? "Only " + availability.availableQuantity + " available." : availabilityMessage(availability);
-          announcement = description + " quantity unchanged. " + reason;
+            ? t("cart.stockRemaining", { quantity: availability.availableQuantity }) : availabilityMessage(availability);
+          announcement = t("cart.quantityUnchanged", { item: description, reason });
         }
       } else {
         const quantity = line.quantity - 1;
         cart.setQuantity(variantId, quantity);
-        announcement = description + " quantity decreased to " + quantity + ".";
+        announcement = t("cart.quantityDecreased", { item: description, quantity });
       }
 
       const updatedLines = cart.getLines();
       if (changed && !storage.save(updatedLines)) {
-        announcement += " Changes could not be saved for reload.";
+        announcement += " " + t("cart.storageWriteFailed");
       }
       snapshot ??= await adapter.fromMock(updatedLines);
       const restoreFocus = preview.open && document.activeElement === button;
@@ -184,7 +185,7 @@ function setupPreview(preview) {
       if (restoreFocus) {
         focusAfterChange(preview, index, action);
       }
-      status.textContent = snapshot.items.length ? announcement : announcement + " The cart is empty.";
+      status.textContent = snapshot.items.length ? announcement : announcement + " " + t("cart.emptyStatus");
     } finally {
       busy = false;
     }

@@ -1,7 +1,7 @@
 <li class="cart-item">
   <div class="cart-item__media">
     <img class="cart-item__image" width="152" height="168" alt="" hidden>
-    <span class="cart-item__image-placeholder" data-cart-image-placeholder>Image unavailable</span>
+    <span class="cart-item__image-placeholder" data-cart-image-placeholder data-i18n="cart.imageUnavailable"><%= t("cart.imageUnavailable") %></span>
   </div>
   <div class="cart-item__details">
     <p class="cart-item__brand" data-cart-brand></p>
@@ -25,7 +25,7 @@
       extraClass: "cart-item__step", disabled: true,
     }) %>
     <%- include("button", {
-      label: "Remove", variant: "ghost", extraClass: "cart-item__remove", disabled: true,
+      label: t("cart.remove"), labelKey: "cart.remove", variant: "ghost", extraClass: "cart-item__remove", disabled: true,
     }) %>
   </div>
 </li>

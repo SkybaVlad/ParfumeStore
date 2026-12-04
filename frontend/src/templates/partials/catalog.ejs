@@ -38,7 +38,7 @@
   <section class="catalog-page__results" aria-labelledby="catalog-results-title">
     <h2 class="catalog-page__results-title" id="catalog-results-title" data-i18n="catalog.results"><%= t("catalog.results") %></h2>
     <div class="catalog-page__toolbar">
-      <p data-catalog-status role="status"><%= t("catalog.loading") %></p>
+      <p data-catalog-status role="status" data-i18n="catalog.loading"><%= t("catalog.loading") %></p>
       <%- include("dropdown", { dropdown: {
         id: "catalog-sort", name: "sort", label: t("catalog.sort"), labelKey: "catalog.sort",
         options: [
@@ -53,7 +53,7 @@
       <%- include("button", { label: t("catalog.retry"), labelKey: "catalog.retry", variant: "secondary", disabled: false }) %>
     </div>
     <span data-compare-status role="status"></span>
-    <div class="catalog-page__grid" data-catalog-grid aria-busy="true"></div>
+    <div class="catalog-page__grid u-animate-fade" data-catalog-grid aria-busy="true"></div>
     <template id="catalog-product-card">
       <%- include("product-card", { product: {
         name: "", brand: "", volumes: "", price: "", detailsUrl: "#", showCompare: true, microdata: true,

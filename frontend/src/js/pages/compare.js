@@ -1,4 +1,4 @@
-import messages from "../../i18n/en.json";
+import { t } from "../core/i18n.js";
 import { compareStorageKey, readCompareSelection, saveCompareSelection } from "../core/compare-selection.js";
 import { ItemService } from "../services/item-service.js";
 
@@ -13,10 +13,6 @@ const currency = new Intl.NumberFormat("en", {
   style: "currency", currency: "UAH", currencyDisplay: "narrowSymbol",
 });
 let requestId = 0;
-
-function t(key, values = {}) {
-  return messages[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
-}
 
 function describe(product) {
   const variants = Array.isArray(product.variants) ? product.variants : [];

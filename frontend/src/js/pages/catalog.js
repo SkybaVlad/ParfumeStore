@@ -1,4 +1,4 @@
-import messages from "../../i18n/en.json";
+import { t } from "../core/i18n.js";
 import { compareStorageKey, readCompareSelection, saveCompareSelection } from "../core/compare-selection.js";
 import { HashRouter } from "../core/hash-router.js";
 import { ItemService } from "../services/item-service.js";
@@ -18,10 +18,6 @@ const currency = new Intl.NumberFormat("en", {
 
 const responsiveImages = new Set(["golden-reverie", "rose-veil", "midnight-oud", "neroli-bloom"]
   .map((name) => `aroma/home/${name}.jpg`));
-
-function t(key, values = {}) {
-  return messages[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
-}
 
 function formatVolume(volumeMl) {
   return t("catalog.millilitres", { volume: volumeMl });

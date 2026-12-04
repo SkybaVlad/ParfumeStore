@@ -1,14 +1,15 @@
+import { t } from "../core/i18n.js";
 import { CartDisplayAdapter } from "../services/cart-display-adapter.js";
 import { MockCartStorage } from "../services/mock-cart-storage.js";
 
 const availabilityMessages = {
-  available: "In stock",
-  out_of_stock: "Out of stock",
-  inactive: "This size is no longer available.",
-  missing_product: "This product could not be found.",
-  missing_variant: "This size could not be found.",
-  unavailable: "Availability could not be confirmed.",
-  lookup_failed: "Could not load item details.",
+  available: t("admin.products.available"),
+  out_of_stock: t("admin.products.soldOut"),
+  inactive: t("cart.thisSizeIsNoLongerAvailable"),
+  missing_product: t("cart.thisProductCouldNotBeFound"),
+  missing_variant: t("cart.thisSizeCouldNotBeFound"),
+  unavailable: t("cart.availabilityCouldNotBeConfirmed"),
+  lookup_failed: t("checkout.couldNotLoadItemDetails"),
 };
 
 function formatPrice(amount, currency) {
@@ -17,17 +18,17 @@ function formatPrice(amount, currency) {
 
 function renderItem(template, item) {
   const row = template.content.firstElementChild.cloneNode(true);
-  const name = typeof item.name === "string" && item.name.trim() || "Product unavailable";
-  const volume = item.volumeMl === null ? "Size unavailable" : `${item.volumeMl} ml`;
+  const name = typeof item.name === "string" && item.name.trim() || t("cart.productUnavailable");
+  const volume = item.volumeMl === null ? t("cart.sizeUnavailable") : t("catalog.millilitres", { volume: item.volumeMl });
   const { status, availableQuantity } = item.availability;
 
   row.dataset.variantId = item.variantId;
   row.querySelector("[data-name]").textContent = name;
   row.querySelector("[data-variant]").textContent = `${volume} · Qty ${item.quantity}`;
   row.querySelector("[data-unit-price]").textContent = item.unitPrice === null
-    ? "Unit price unavailable" : `${formatPrice(item.unitPrice, item.currency)} each`;
+    ? t("checkout.unitPriceUnavailable") : t("checkout.itemPrice", { price: formatPrice(item.unitPrice, item.currency) });
   row.querySelector("[data-availability]").textContent = status === "insufficient_stock"
-    ? `Only ${availableQuantity} in stock for this size.` : availabilityMessages[status];
+    ? t("checkout.itemStock", { quantity: availableQuantity }) : availabilityMessages[status];
 
   const image = row.querySelector("img");
   const placeholder = row.querySelector("[data-image-placeholder]");
@@ -67,11 +68,11 @@ export function createMockCheckoutSummary(summary) {
       lines = storage.load({ strict: true });
     } catch (error) {
       status.textContent = error.reason === "invalid"
-        ? "The saved mock cart is invalid." : "Mock cart storage is inaccessible.";
+        ? t("checkout.theSavedMockCartIsInvalid") : t("checkout.mockCartStorageIsInaccessible");
       return;
     }
     if (lines === null || lines.length === 0) {
-      status.textContent = lines === null ? "No saved mock cart was found." : "The saved mock cart is empty.";
+      status.textContent = lines === null ? t("checkout.noSavedMockCartWasFound") : t("checkout.theSavedMockCartIsEmpty");
       return;
     }
 
@@ -86,6 +87,6 @@ export function createMockCheckoutSummary(summary) {
     summary.querySelector("[data-checkout-mock-subtotal]").textContent = subtotal === null
       ? "" : formatPrice(subtotal, snapshot.currency);
     status.hidden = subtotal !== null;
-    status.textContent = subtotal === null ? "Subtotal unavailable" : "";
+    status.textContent = subtotal === null ? t("cart.subtotalUnavailable") : "";
   };
 }

@@ -1,40 +1,40 @@
 <%
 const continueShopping = {
-  label: "Continue Shopping", ariaLabel: "Continue Shopping", variant: "secondary",
+  label: t("cart.continueShopping"), labelKey: "cart.continueShopping", ariaLabel: "Continue Shopping", variant: "secondary",
   extraClass: "cart-page__continue", href: "%BASE_URL%src/pages/catalog.html",
 };
 %>
 <main class="cart-page container" aria-labelledby="cart-title">
-  <h1 id="cart-title">Shopping Cart</h1>
+  <h1 id="cart-title" data-i18n="cart.shoppingCart"><%= t("cart.shoppingCart") %></h1>
 
   <section hidden class="cart-page__empty" aria-labelledby="cart-empty-title">
-    <h2 id="cart-empty-title">Your cart is empty</h2>
+    <h2 id="cart-empty-title" data-i18n="cart.yourCartIsEmpty"><%= t("cart.yourCartIsEmpty") %></h2>
     <%- include("button", continueShopping) %>
   </section>
 
     <details id="development-cart-preview" class="cart-page__preview" data-cart-preview hidden>
-      <summary>Cart items</summary>
-      <p class="cart-page__preview-note">Changes are saved in this browser tab.</p>
+      <summary data-i18n="cart.cartItems"><%= t("cart.cartItems") %></summary>
+      <p class="cart-page__preview-note" data-i18n="cart.changesAreSavedInThis"><%= t("cart.changesAreSavedInThis") %></p>
       <p class="cart-page__caption" role="status" data-cart-status></p>
       <div class="cart-page__layout" data-cart-layout hidden>
         <div>
-          <ul class="cart-page__items" aria-label="Preview cart items" role="list" data-cart-items></ul>
+          <ul class="cart-page__items" aria-label="<%= t("cart.previewCartItems") %>" data-i18n-aria-label="cart.previewCartItems" role="list" data-cart-items></ul>
           <template data-cart-item-template>
             <%- include("cart-item") %>
           </template>
           <%- include("button", continueShopping) %>
         </div>
         <section class="cart-page__summary" aria-labelledby="cart-summary-title">
-          <h2 id="cart-summary-title">Order Summary</h2>
+          <h2 id="cart-summary-title" data-i18n="cart.orderSummary"><%= t("cart.orderSummary") %></h2>
           <dl>
-            <div><dt data-cart-subtotal-label>Estimated merchandise subtotal</dt><dd data-cart-subtotal></dd></div>
-            <div><dt>Delivery</dt><dd>Details at checkout</dd></div>
-            <div class="cart-page__total"><dt>Total</dt><dd>Pending</dd></div>
+            <div><dt data-cart-subtotal-label data-i18n="cart.estimatedMerchandiseSubtotal"><%= t("cart.estimatedMerchandiseSubtotal") %></dt><dd data-cart-subtotal></dd></div>
+            <div><dt data-i18n="cart.delivery"><%= t("cart.delivery") %></dt><dd data-i18n="cart.detailsAtCheckout"><%= t("cart.detailsAtCheckout") %></dd></div>
+            <div class="cart-page__total"><dt data-i18n="cart.total"><%= t("cart.total") %></dt><dd data-i18n="cart.pending"><%= t("cart.pending") %></dd></div>
           </dl>
           <%- include("button", {
-            label: "Checkout", variant: "primary", href: "%BASE_URL%src/pages/checkout.html", extraClass: "cart-page__checkout",
+            label: t("checkout.checkout"), labelKey: "checkout.checkout", variant: "primary", href: "%BASE_URL%src/pages/checkout.html", extraClass: "cart-page__checkout",
           }) %>
-          <p class="cart-page__caption">Pay on delivery</p>
+          <p class="cart-page__caption" data-i18n="cart.payOnDelivery"><%= t("cart.payOnDelivery") %></p>
         </section>
       </div>
     </details>

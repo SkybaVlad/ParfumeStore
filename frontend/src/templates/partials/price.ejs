@@ -1,7 +1,7 @@
 <% const onSale = original !== undefined && original !== null; %>
 <p class="price">
-  <span<% if (typeof currentKey !== "undefined" && currentKey) { %> data-i18n="<%= currentKey %>"<% } %><% if (onSale) { %> aria-label="Sale price: <%= current %>"<% } %>><%= current %></span>
+  <span<% if (typeof currentKey !== "undefined" && currentKey) { %> data-i18n="<%= currentKey %>"<% } %><% if (onSale) { %> aria-label="<%= t("price.sale", { price: current }) %>" data-i18n-aria-label="price.sale"<% } %>><%= current %></span>
   <% if (onSale) { %>
-    <s class="price__original" aria-label="Original price: <%= original %>"><%= original %></s>
+    <s class="price__original" aria-label="<%= t("price.original", { price: original }) %>" data-i18n-aria-label="price.original"><%= original %></s>
   <% } %>
 </p>

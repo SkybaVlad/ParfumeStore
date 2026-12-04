@@ -1,18 +1,18 @@
 <section class="checkout-page__panel checkout-page__summary checkout-page__mock-summary"
          id="checkout-mock-summary" aria-labelledby="checkout-mock-summary-title">
-  <h2 id="checkout-mock-summary-title">Order summary</h2>
+  <h2 id="checkout-mock-summary-title" data-i18n="checkout.orderSummary"><%= t("checkout.orderSummary") %></h2>
   <p class="checkout-page__caption" data-checkout-mock-status role="status"></p>
-  <ul class="checkout-page__items" aria-label="Cart items" role="list" data-checkout-mock-items hidden></ul>
+  <ul class="checkout-page__items" aria-label="<%= t("cart.cartItems") %>" data-i18n-aria-label="cart.cartItems" role="list" data-checkout-mock-items hidden></ul>
   <dl class="checkout-page__totals" data-checkout-mock-totals hidden>
     <div>
-      <dt>Estimated merchandise subtotal</dt>
+      <dt data-i18n="cart.estimatedMerchandiseSubtotal"><%= t("cart.estimatedMerchandiseSubtotal") %></dt>
       <dd data-checkout-mock-subtotal></dd>
     </div>
   </dl>
   <template data-checkout-mock-row>
     <li class="checkout-page__item">
       <img class="checkout-page__image" width="72" height="80" alt="" hidden>
-      <span class="checkout-page__image checkout-page__image-placeholder" data-image-placeholder>Image unavailable</span>
+      <span class="checkout-page__image checkout-page__image-placeholder" data-image-placeholder data-i18n="cart.imageUnavailable"><%= t("cart.imageUnavailable") %></span>
       <div class="checkout-page__item-copy">
         <p data-name></p>
         <p class="checkout-page__caption" data-variant></p>
@@ -21,6 +21,6 @@
       </div>
     </li>
   </template>
-  <a class="checkout-page__return-to-cart" href="%BASE_URL%src/pages/cart.html">Back to Cart</a>
-  <p class="checkout-page__caption">This demonstration ends at the order summary.</p>
+  <a class="checkout-page__return-to-cart" href="%BASE_URL%src/pages/cart.html" data-i18n="checkout.backToCart"><%= t("checkout.backToCart") %></a>
+  <p class="checkout-page__caption" data-i18n="checkout.thisDemonstrationEndsAtThe"><%= t("checkout.thisDemonstrationEndsAtThe") %></p>
 </section>

@@ -1,25 +1,33 @@
 <%
 const fields = [
-  { id: "profile-first-name", label: "First name", type: "text", autocomplete: "given-name", value: "Emily", required: true },
-  { id: "profile-last-name", label: "Last name", type: "text", autocomplete: "family-name", value: "Carter", required: true },
-  { id: "profile-email", label: "Email address", type: "email", autocomplete: "email", value: "emily.carter@email.com", required: true },
-  { id: "profile-phone", label: "Phone number", type: "tel", autocomplete: "tel", value: "+380 67 123 45 67" },
+  { id: "profile-first-name", label: t("checkout.firstName"), labelKey: "checkout.firstName", type: "text", autocomplete: "given-name", value: "Emily", required: true },
+  { id: "profile-last-name", label: t("checkout.lastName"), labelKey: "checkout.lastName", type: "text", autocomplete: "family-name", value: "Carter", required: true },
+  { id: "profile-email", label: t("checkout.emailAddress"), labelKey: "checkout.emailAddress", type: "email", autocomplete: "email", value: "emily.carter@email.com", required: true },
+  { id: "profile-phone", label: t("checkout.phoneNumber"), labelKey: "checkout.phoneNumber", type: "tel", autocomplete: "tel", value: "+380 67 123 45 67" },
 ];
 %>
-<p class="profile__muted">Sample order history. Profile edits are saved in this browser.</p>
-<p class="profile__greeting">Welcome back, Emily. Your fragrance story continues.</p>
-<div class="profile__layout">
-  <aside class="profile__account" aria-label="Customer overview">
+<p class="profile__muted" data-i18n="profile.sampleOrderHistoryProfileEdits"><%= t("profile.sampleOrderHistoryProfileEdits") %></p>
+<p class="profile__greeting u-mt-0" data-i18n="profile.welcomeBackEmilyYourFragrance"><%= t("profile.welcomeBackEmilyYourFragrance") %></p>
+<div class="profile__layout u-animate-slide">
+  <aside class="profile__account" aria-label="<%= t("profile.customerOverview") %>" data-i18n-aria-label="profile.customerOverview">
     <h2 class="profile__customer">Emily Carter</h2>
-    <p class="profile__muted caption">Member since September 2026</p>
+    <p class="profile__muted caption" data-i18n="profile.memberSinceSeptember2026"><%= t("profile.memberSinceSeptember2026") %></p>
     <div class="profile__account-links">
-      <%- include("button", { label: "Personal Details", variant: "primary", href: "#personal-information", ariaLabel: "Personal Details", ariaCurrent: "location" }) %>
-      <%- include("button", { label: "Order History", variant: "ghost", href: "#order-history", ariaLabel: "Order History" }) %>
+      <%- include("button", { label: t("profile.personalDetails"), labelKey: "profile.personalDetails", variant: "primary", href: "#personal-information", ariaLabel: "Personal Details", ariaCurrent: "location" }) %>
+      <%- include("button", { label: t("profile.orderHistory"), labelKey: "profile.orderHistory", variant: "ghost", href: "#order-history", ariaLabel: "Order History" }) %>
+      <details>
+        <summary data-i18n="profile.addresses"><%= t("profile.addresses") %></summary>
+        <p data-i18n="profile.addressesUnavailable"><%= t("profile.addressesUnavailable") %></p>
+      </details>
+      <details>
+        <summary data-i18n="profile.signOut"><%= t("profile.signOut") %></summary>
+        <p data-i18n="profile.signOutUnavailable"><%= t("profile.signOutUnavailable") %></p>
+      </details>
     </div>
   </aside>
   <div class="profile__content">
     <section class="profile__personal" aria-labelledby="personal-information">
-      <h2 id="personal-information">Personal Information</h2>
+      <h2 id="personal-information" data-i18n="profile.personalInformation"><%= t("profile.personalInformation") %></h2>
       <form class="profile__form" aria-describedby="profile-field-note" data-profile-preview-form>
         <p class="profile__validation-status" role="status" data-profile-validation-status></p>
         <template data-profile-error-template>
@@ -30,12 +38,12 @@ const fields = [
             <%- include("form-field", { field }) %>
           <% } %>
         </div>
-        <p id="profile-field-note" class="profile__muted caption">We use these details for order updates and delivery.</p>
-        <%- include("button", { label: "Save Changes", variant: "primary", type: "submit", extraClass: "profile__save" }) %>
+        <p id="profile-field-note" class="profile__muted caption" data-i18n="profile.weUseTheseDetailsFor"><%= t("profile.weUseTheseDetailsFor") %></p>
+        <%- include("button", { label: t("profile.saveChanges"), labelKey: "profile.saveChanges", variant: "primary", type: "submit", extraClass: "profile__save" }) %>
       </form>
     </section>
     <section class="profile__history" aria-labelledby="order-history">
-      <h2 id="order-history">Order History</h2>
+      <h2 id="order-history" data-i18n="profile.orderHistory"><%= t("profile.orderHistory") %></h2>
       <% for (const order of orders) { %>
         <%- include("profile-order-card", { order }) %>
       <% } %>

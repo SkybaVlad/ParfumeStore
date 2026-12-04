@@ -1,3 +1,4 @@
+import { t } from "../../core/i18n.js";
 import { qs } from "../../core/utils.js";
 import { ProductsService } from "../../services/admin/products-service.js";
 import { initFilters } from "./filters.js";
@@ -191,22 +192,29 @@ function setupEditor(root, service, refresh) {
     form.elements.name.value = product?.name ?? "";
     form.elements.brand.value = product?.brand ?? "";
     form.elements.description.value = product?.description ?? "";
-    variant.disabled = variant.hidden = Boolean(product);
+    const editableVariant = product?.variants?.length === 1 ? product.variants[0] : null;
+    variant.disabled = variant.hidden = Boolean(product) && !editableVariant;
+    form.querySelector("[data-editor-variant-note]").hidden = !variant.hidden;
+    if (editableVariant) {
+      form.elements.volume.value = editableVariant.volume_ml;
+      form.elements.price.value = editableVariant.price;
+      form.elements.stock.value = editableVariant.quantity_in_stock;
+    }
     remove.hidden = !product;
     status.textContent = "";
-    dialog.querySelector("h2").textContent = product ? "Edit product" : "Add product";
+    dialog.querySelector("h2").textContent = t(product ? "admin.products.editTitle" : "admin.products.addTitle");
     dialog.showModal();
   }
 
   async function write(request) {
     save.disabled = remove.disabled = true;
-    status.textContent = "Saving...";
+    status.textContent = t("admin.products.saving");
     try {
       await request();
       dialog.close();
       refresh();
     } catch {
-      status.textContent = "Could not save. Check json-server and try again.";
+      status.textContent = t("admin.products.couldNotSaveCheckJson");
     } finally {
       save.disabled = remove.disabled = false;
     }
@@ -221,10 +229,18 @@ function setupEditor(root, service, refresh) {
       description: fields.get("description").trim(),
     };
     if (!changes.name || !changes.brand) {
-      status.textContent = "Enter a product name and brand.";
+      status.textContent = t("admin.products.enterAProductNameAnd");
       return;
     }
     if (product) {
+      if (!variant.disabled) {
+        changes.variants = [{
+          ...product.variants[0],
+          volume_ml: Number(fields.get("volume")),
+          price: Number(fields.get("price")).toFixed(2),
+          quantity_in_stock: Number(fields.get("stock")),
+        }];
+      }
       void write(() => service.update(product.id, changes));
       return;
     }
@@ -247,7 +263,7 @@ function setupEditor(root, service, refresh) {
   });
 
   remove.addEventListener("click", () => {
-    if (window.confirm("Delete " + product.name + "?")) {
+    if (window.confirm(t("admin.products.deleteConfirm", { name: product.name }))) {
       void write(() => service.remove(product.id));
     }
   });

@@ -55,6 +55,7 @@
 
   &__grid {
     @include row();
+    > * { @include col(); }
     margin-top: $u-space-5;
   }
 
