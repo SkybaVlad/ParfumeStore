@@ -415,7 +415,7 @@ This handoff was built from top-level Figma structure, selected nested metadata,
 
 ## 10. Codex startup instruction (copy into your Codex task)
 
-> Read `AROMA_FIGMA_CODEX_SPEC.md` completely. It describes the live AROMA Figma file, source link, design tokens, desktop/mobile page nodes, components, dimensions and known gaps. Inspect the existing repository, available PNG references and locally exported assets. Produce a page/component/asset mapping and identify any conflicts or missing data before editing code. Follow the existing HTML/SCSS/JS stack and architecture (do not introduce React/Tailwind unless the repo already uses them). Implement incrementally using reusable components. Compare screenshots at 1440px and 360px with the Figma references. Do not redesign or invent undocumented values. Preserve teammates' out-of-scope work.
+> See the original Figma specification in sources/AROMA_FIGMA_CODEX_SPEC_UPDATED.md. It describes the live AROMA Figma file, source link, design tokens, desktop/mobile page nodes, components, dimensions and known gaps. Inspect the existing repository, available PNG references and locally exported assets. Produce a page/component/asset mapping and identify any conflicts or missing data before editing code. Follow the existing HTML/SCSS/JS stack and architecture (do not introduce React/Tailwind unless the repo already uses them). Implement incrementally using reusable components. Compare screenshots at 1440px and 360px with the Figma references. Do not redesign or invent undocumented values. Preserve teammates' out-of-scope work.
 
 ---
 

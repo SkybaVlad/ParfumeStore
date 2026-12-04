@@ -3,12 +3,12 @@
     <%- include("field-message", { message: { id: "", state: "error", text: "Required" } }) %>
   </template>
   <p class="checkout-page__validation-status" role="status"></p>
-  <div class="checkout-page__panels">
+  <form class="checkout-page__panels" aria-label="Delivery details">
     <section class="checkout-page__panel" aria-labelledby="checkout-contact">
       <h2 class="checkout-page__panel-title" id="checkout-contact">1. Contact information</h2>
       <%- include("form-field", { field: { id: "checkout-email", type: "email", label: "Email address", value: "emily.carter@email.com", autocomplete: "email", required: true } }) %>
       <%- include("form-field", { field: { id: "checkout-phone", type: "tel", label: "Phone number", value: "+380 67 123 45 67", autocomplete: "tel", required: true } }) %>
-      <p class="checkout-page__caption">Your receipt and order updates will arrive by email.</p>
+      <p class="checkout-page__caption">Use sample contact details for this demonstration.</p>
     </section>
 
     <section class="checkout-page__panel" aria-labelledby="checkout-address">
@@ -38,7 +38,7 @@
       <h2 class="checkout-page__panel-title" id="checkout-delivery">3. Delivery method</h2>
       <div role="group" aria-label="Selected delivery method">
         <p class="checkout-page__selected"><span aria-hidden="true">●</span>
-          Simple delivery<span data-checkout-reference-delivery> · <span class="checkout-page__mobile-copy">Free</span><span class="checkout-page__desktop-copy">Complimentary</span></span>
+          Simple delivery
         </p>
       </div>
       <p class="checkout-page__caption">Nova Poshta courier · 2–3 working days</p>
@@ -50,10 +50,8 @@
         <p class="checkout-page__selected"><span aria-hidden="true">●</span> Pay on delivery</p>
       </div>
     </section>
-  </div>
+    <%- include("button", { label: "Check delivery details", variant: "secondary", type: "submit" }) %>
+  </form>
 
-  <%- include("checkout-summary") %>
   <%- include("checkout-mock-summary") %>
-  <%- include("checkout-quote-summary", { changedPreview: false }) %>
-  <%- include("checkout-quote-summary", { changedPreview: true }) %>
 </div>

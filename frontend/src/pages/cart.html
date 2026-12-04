@@ -8,12 +8,10 @@
 </head>
 <body>
   <%- include("header", { activePage: "cart" }) %>
-  <%- include("cart", { cartPreview: Boolean(devServer) }) %>
+  <%- include("cart") %>
   <%- include("footer") %>
   <script type="module" src="/src/js/components/site-shell.js"></script>
 
-  <% if (devServer) { %>
     <script type="module" src="/src/js/pages/cart.js"></script>
-  <% } %>
 </body>
 </html>

@@ -7,5 +7,6 @@ const pages = ["index", "catalog", "compare", "cart", "profile"];
       <% const key = "navigation." + page; %>
       <li><a class="site-header__link" href="%BASE_URL%<%= page === 'index' ? '' : `src/pages/${page}.html` %>" data-i18n="<%= key %>"<% if (activePage === page) { %> aria-current="page"<% } %>><%= t(key) %></a></li>
     <% } %>
+    <li><a class="site-header__link" href="%BASE_URL%src/pages/admin/products.html">Admin Panel</a></li>
   </ul>
 </nav>

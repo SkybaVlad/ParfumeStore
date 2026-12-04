@@ -1,3 +1,4 @@
+import { RegistrationService } from "../services/registration-service.js";
 import messages from "../../i18n/en.json";
 
 const form = document.querySelector(".auth-page--register .auth-page__form");
@@ -13,28 +14,18 @@ const requiredMessages = [
 ];
 const status = document.getElementById("register-status");
 const submitButton = form.querySelector('button[type="submit"]');
-let registration = null;
-if (import.meta.env.DEV) {
-  const { apiSettings } = await import("../api/http.js");
-  if (apiSettings.mode === "mock") {
-    const { RegistrationService } = await import("../services/registration-service.js");
-    registration = new RegistrationService();
-  }
-}
+const registration = new RegistrationService();
 let saving = false;
 
 fullName.pattern = ".*\\S.*";
-if (registration) {
-  status.textContent = "";
-}
+status.textContent = "";
 status.setAttribute("role", "status");
 
 const feedback = fields.map((field) => {
   const error = document.createElement("p");
   error.id = `${field.id}-error`;
   error.setAttribute("aria-live", "polite");
-  // Keep the live region mounted without adding an empty row to the field grid.
-  error.style.display = "contents";
+  error.className = "field-message field-message--error field-message--empty";
   field.after(error);
 
   const descriptions = [field.getAttribute("aria-describedby"), error.id]
@@ -60,8 +51,7 @@ function validate(field, index) {
   const error = feedback[index];
   if (error.textContent !== message) {
     error.textContent = message;
-    error.className = message ? "field-message field-message--error" : "";
-    error.style.display = message ? "" : "contents";
+    error.classList.toggle("field-message--empty", !message);
   }
   if (message) {
     field.setAttribute("aria-invalid", "true");
@@ -81,9 +71,7 @@ fields.forEach((field, index) => {
     if (saving) {
       return;
     }
-    if (registration) {
-      status.textContent = "";
-    }
+    status.textContent = "";
     if (field.hasAttribute("aria-invalid")) {
       validate(field, index);
     }
@@ -109,13 +97,8 @@ form.addEventListener("submit", async (event) => {
   const results = fields.map(validate);
   const firstInvalid = results.indexOf(false);
   if (firstInvalid !== -1) {
-    if (registration) {
-      status.textContent = "";
-    }
+    status.textContent = "";
     fields[firstInvalid].focus();
-    return;
-  }
-  if (!registration) {
     return;
   }
   setSaving(true);

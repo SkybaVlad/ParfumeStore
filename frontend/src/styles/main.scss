@@ -11,6 +11,7 @@
 @use "layout/grid";
 @use "layout/header";
 @use "layout/footer";
+@use "layout/admin";
 
 @use "components/button";
 @use "components/field";
@@ -20,7 +21,6 @@
 @use "components/cart-item";
 
 @use "pages/home";
-@use "pages/components";
 @use "pages/details";
 @use "pages/catalog";
 @use "pages/compare";
@@ -28,6 +28,7 @@
 @use "pages/cart";
 @use "pages/checkout";
 @use "pages/profile";
+@use "pages/admin/products";
 
 @use "base/utilities";
 @use "base/motion";

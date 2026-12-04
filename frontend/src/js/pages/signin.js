@@ -13,7 +13,7 @@ const fields = [
   const error = document.createElement("p");
   error.id = `${input.id}-error`;
   error.setAttribute("aria-live", "polite");
-  error.style.display = "contents";
+  error.className = "field-message field-message--error field-message--empty";
   input.after(error);
   const descriptions = [input.getAttribute("aria-describedby"), error.id].filter(Boolean);
   input.setAttribute("aria-describedby", descriptions.join(" "));
@@ -28,8 +28,7 @@ const fields = [
 
     if (error.textContent !== message) {
       error.textContent = message;
-      error.className = message ? "field-message field-message--error" : "";
-      error.style.display = message ? "" : "contents";
+      error.classList.toggle("field-message--empty", !message);
     }
     if (message) {
       input.setAttribute("aria-invalid", "true");

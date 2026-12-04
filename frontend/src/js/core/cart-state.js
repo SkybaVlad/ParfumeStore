@@ -1,4 +1,3 @@
-// Match the range of the PostgreSQL cart_item.quantity INTEGER column.
 const MAX_QUANTITY = 2_147_483_647;
 
 function validateId(id, field) {

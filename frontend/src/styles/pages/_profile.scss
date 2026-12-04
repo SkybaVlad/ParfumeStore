@@ -8,20 +8,7 @@
 
   :where(h1, h2, h3, h4, p, ul) { margin: 0; }
 
-  &__preview-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 16px;
-  }
-
-  &__preview-note {
-    color: $u-color-muted;
-    margin-block: 4px 0;
-  }
-
-  &__greeting,
-  &__unavailable {
+  &__greeting {
     margin-block-start: 12px;
     color: $u-color-muted;
   }

@@ -7,15 +7,14 @@ const continueShopping = {
 <main class="cart-page container" aria-labelledby="cart-title">
   <h1 id="cart-title">Shopping Cart</h1>
 
-  <section class="cart-page__empty" aria-labelledby="cart-empty-title">
+  <section hidden class="cart-page__empty" aria-labelledby="cart-empty-title">
     <h2 id="cart-empty-title">Your cart is empty</h2>
     <%- include("button", continueShopping) %>
   </section>
 
-  <% if (cartPreview) { %>
     <details id="development-cart-preview" class="cart-page__preview" data-cart-preview hidden>
-      <summary>Development cart preview</summary>
-      <p class="cart-page__preview-note">Temporary mock items. Changes are saved in this tab when browser storage is available.</p>
+      <summary>Cart items</summary>
+      <p class="cart-page__preview-note">Changes are saved in this browser tab.</p>
       <p class="cart-page__caption" role="status" data-cart-status></p>
       <div class="cart-page__layout" data-cart-layout hidden>
         <div>
@@ -33,12 +32,10 @@ const continueShopping = {
             <div class="cart-page__total"><dt>Total</dt><dd>Pending</dd></div>
           </dl>
           <%- include("button", {
-            label: "Checkout", variant: "primary", disabled: true, extraClass: "cart-page__checkout",
+            label: "Checkout", variant: "primary", href: "%BASE_URL%src/pages/checkout.html", extraClass: "cart-page__checkout",
           }) %>
-          <p class="cart-page__caption">Checkout requires server validation.</p>
           <p class="cart-page__caption">Pay on delivery</p>
         </section>
       </div>
     </details>
-  <% } %>
 </main>

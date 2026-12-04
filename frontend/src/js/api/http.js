@@ -1,20 +1,20 @@
-import axios from "axios";
+﻿import axios from "axios";
 
-export function resolveApiSettings(env = {}) {
-  const mode = env.VITE_API_MODE?.trim() || "mock";
-  if (mode !== "mock" && mode !== "fastapi") {
-    throw new Error("VITE_API_MODE must be mock or fastapi.");
-  }
+const configuredUrl = import.meta.env.VITE_API_BASE_URL;
+const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+const baseURL = configuredUrl || (localPreview ? "http://localhost:5174" : "");
 
-  return {
-    mode,
-    baseURL: env.VITE_API_BASE_URL?.trim() || (mode === "mock" ? "http://localhost:5174" : "/"),
+export const api = axios.create({ baseURL, timeout: 8000 });
+
+if (!baseURL) {
+  const message = "This is the static preview. Product data and saved changes require the local Web Lab 4 json-server demo.";
+  const notice = document.createElement("p");
+  notice.className = "container";
+  notice.setAttribute("data-static-api-notice", "");
+  notice.textContent = message;
+  document.querySelector("main").prepend(notice);
+
+  api.defaults.adapter = async () => {
+    throw new Error(message);
   };
 }
-
-export const apiSettings = resolveApiSettings(import.meta.env);
-
-export const api = axios.create({
-  baseURL: apiSettings.baseURL,
-  timeout: 8000,
-});

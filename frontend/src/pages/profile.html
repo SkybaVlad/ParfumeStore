@@ -10,12 +10,9 @@
   <%- include("header", { activePage: "profile" }) %>
   <main class="profile">
     <h1>My Profile</h1>
-    <% if (devServer) { %>
       <%- include("profile-preview", { orders: profileOrders }) %>
       <script type="module" src="/src/js/pages/profile-preview.js"></script>
-    <% } else { %>
-      <p class="profile__unavailable">Account details, order history, and account actions are unavailable until account sessions are supported.</p>
-    <% } %>
+
   </main>
   <%- include("footer") %>
   <script type="module" src="/src/js/components/site-shell.js"></script>

@@ -1,15 +1,19 @@
-import { apiSettings } from "../api/http.js";
 import { createMockCheckoutSummary } from "./checkout-mock-summary.js";
-import { renderChangedCheckoutQuote } from "./checkout-quote-changed-preview.js";
-import { renderCheckoutQuote } from "./checkout-quote-preview.js";
 
 const preview = document.querySelector("[data-checkout-preview]");
 const requiredMessage = preview.querySelector("[data-checkout-required-message]");
+const form = preview.querySelector("form");
 const status = preview.querySelector(".checkout-page__validation-status");
 
 function validateRequired(input) {
-  const invalid = input.value.trim() === "";
+  input.setCustomValidity(input.value.trim() ? "" : "Enter a value.");
+  const invalid = !input.validity.valid;
   const wasInvalid = input.getAttribute("aria-invalid") === "true";
+  if (invalid && wasInvalid) {
+    const message = preview.querySelector("#" + input.id + "-error");
+    message.textContent = input.validity.typeMismatch ? "Enter a valid email address." : "Required";
+    return;
+  }
   if (invalid === wasInvalid) {
     return;
   }
@@ -18,6 +22,7 @@ function validateRequired(input) {
   if (invalid) {
     const message = requiredMessage.content.firstElementChild.cloneNode(true);
     message.id = errorId;
+    message.textContent = input.validity.typeMismatch ? "Enter a valid email address." : "Required";
     input.after(message);
     input.setAttribute("aria-invalid", "true");
     input.setAttribute("aria-describedby", errorId);
@@ -31,57 +36,21 @@ function validateRequired(input) {
 }
 
 for (const input of preview.querySelectorAll("input[required]")) {
-  const isPostcode = input.id === "checkout-postcode";
+  input.addEventListener("invalid", () => validateRequired(input));
   input.addEventListener("blur", () => validateRequired(input));
   input.addEventListener("input", () => {
-    if (isPostcode || input.hasAttribute("aria-invalid")) {
-      validateRequired(input);
-    }
+    validateRequired(input);
   });
 }
 
-const reference = preview.querySelector("[data-checkout-reference-summary]");
-const referenceDelivery = preview.querySelector("[data-checkout-reference-delivery]");
-const mockSummary = preview.querySelector("#checkout-mock-summary");
-const quoteSummary = preview.querySelector("#checkout-quote-summary");
-const mockToggle = document.querySelector("[data-checkout-summary-switch]");
-const quoteToggle = document.querySelector("[data-checkout-quote-switch]");
-const changeSummary = preview.querySelector("#checkout-changed-quote");
-const changeToggle = document.querySelector("[data-checkout-change-switch]");
-
-function showSummary(summary) {
-  reference.hidden = summary !== reference;
-  referenceDelivery.hidden = reference.hidden;
-  mockSummary.hidden = summary !== mockSummary;
-  quoteSummary.hidden = summary !== quoteSummary;
-  mockToggle.setAttribute("aria-pressed", String(!mockSummary.hidden));
-  quoteToggle.setAttribute("aria-pressed", String(!quoteSummary.hidden));
-  changeSummary.hidden = summary !== changeSummary;
-  changeToggle.setAttribute("aria-pressed", String(!changeSummary.hidden));
-}
-
-quoteToggle.addEventListener("click", () => {
-  showSummary(quoteSummary.hidden ? quoteSummary : reference);
-  if (!quoteSummary.hidden) {
-    renderCheckoutQuote(quoteSummary);
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  for (const input of form.querySelectorAll("input[required]")) {
+    validateRequired(input);
+  }
+  if (form.reportValidity()) {
+    status.textContent = "Delivery details are valid. This demonstration does not place an order.";
   }
 });
 
-changeToggle.addEventListener("click", () => {
-  showSummary(changeSummary.hidden ? changeSummary : reference);
-  if (!changeSummary.hidden) {
-    renderChangedCheckoutQuote(changeSummary);
-    changeSummary.querySelector("h2").focus();
-  }
-});
-
-if (import.meta.env.DEV && apiSettings.mode === "mock") {
-  const loadMockSummary = createMockCheckoutSummary(mockSummary);
-  mockToggle.hidden = false;
-  mockToggle.addEventListener("click", () => {
-    showSummary(mockSummary.hidden ? mockSummary : reference);
-    if (!mockSummary.hidden) {
-      void loadMockSummary();
-    }
-  });
-}
+void createMockCheckoutSummary(document.querySelector("#checkout-mock-summary"))();

@@ -1,4 +1,3 @@
-import { apiSettings } from "../api/http.js";
 import { CartState } from "../core/cart-state.js";
 import { CartDisplayAdapter } from "../services/cart-display-adapter.js";
 import { MockCartStorage } from "../services/mock-cart-storage.js";
@@ -87,6 +86,7 @@ function renderSnapshot(preview, snapshot) {
   subtotal.hidden = !hasSubtotal;
   subtotal.textContent = hasSubtotal ? formatPrice(snapshot.merchandiseSubtotal, snapshot.currency) : "";
   preview.querySelector("[data-cart-layout]").hidden = snapshot.items.length === 0;
+  document.querySelector(".cart-page__empty").hidden = snapshot.items.length > 0;
 }
 
 function focusAfterChange(preview, index, action) {
@@ -103,11 +103,7 @@ function setupPreview(preview) {
   const cart = new CartState();
 
   const storage = new MockCartStorage();
-  const lines = storage.load() ?? [
-    { productId: "golden-reverie", variantId: "golden-reverie-50ml", quantity: 1 },
-    { productId: "golden-reverie", variantId: "golden-reverie-2ml", quantity: 2 },
-    { productId: "rose-veil", variantId: "rose-veil-50ml", quantity: 1 },
-  ];
+  const lines = storage.load() ?? [];
   for (const line of lines) {
     cart.addLine(line);
   }
@@ -126,7 +122,7 @@ function setupPreview(preview) {
       renderSnapshot(preview, snapshot);
       status.textContent = snapshot.items.some((item) => item.availability.status === "lookup_failed")
         ? "Some preview details could not be loaded. Reopen the preview to retry."
-        : snapshot.items.length ? "Preview items loaded." : "The preview cart is empty.";
+        : snapshot.items.length ? "Preview items loaded." : "The cart is empty.";
     } finally {
       busy = false;
     }
@@ -188,18 +184,14 @@ function setupPreview(preview) {
       if (restoreFocus) {
         focusAfterChange(preview, index, action);
       }
-      status.textContent = snapshot.items.length ? announcement : announcement + " The preview cart is empty.";
+      status.textContent = snapshot.items.length ? announcement : announcement + " The cart is empty.";
     } finally {
       busy = false;
     }
   });
 
   preview.hidden = false;
-  if (window.location.hash === "#development-cart-preview") {
-    preview.open = true;
-  }
+  preview.open = true;
 }
 
-if (import.meta.env.DEV && apiSettings.mode === "mock") {
-  setupPreview(document.querySelector("[data-cart-preview]"));
-}
+setupPreview(document.querySelector("[data-cart-preview]"));

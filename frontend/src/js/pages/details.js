@@ -1,4 +1,4 @@
-import { apiSettings } from "../api/http.js";
+import { api } from "../api/http.js";
 import { ItemService } from "../services/item-service.js";
 
 const status = document.querySelector("[data-details-status]");
@@ -78,7 +78,7 @@ function setupMockAdd(productId) {
         return;
       }
 
-      window.location.assign(import.meta.env.BASE_URL + "src/pages/cart.html#development-cart-preview");
+      window.location.assign(import.meta.env.BASE_URL + "src/pages/cart.html");
     } catch {
       message.textContent = "Could not add this item to the mock cart. Please try again.";
     } finally {
@@ -109,9 +109,7 @@ function renderVariants(records, productId) {
     return;
   }
 
-  const selectForCart = import.meta.env.DEV && apiSettings.mode === "mock"
-    ? setupMockAdd(productId)
-    : null;
+  const selectForCart = setupMockAdd(productId);
   const fieldset = document.querySelector("[data-details-variants]");
   const choices = fieldset.querySelector(".details-page__choices");
   const price = document.querySelector("[data-details-variant-price] .price > span");
@@ -225,7 +223,41 @@ async function renderGallery(images, name) {
   select(0);
 }
 
+function setupRating(product) {
+  const form = document.querySelector("[data-coursework-rating]");
+  if (!form) {
+    return;
+  }
+  const rating = form.elements.rating;
+  const button = form.querySelector("button");
+  const message = form.querySelector("[role=status]");
+  let saved = product.coursework_rating ?? "";
+  rating.value = saved;
+  form.hidden = false;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const selected = Number(rating.value);
+    rating.disabled = button.disabled = true;
+    message.textContent = "Rating: " + selected + " / 5. Saving...";
+    try {
+      await api.patch("/aroma_products/" + encodeURIComponent(product.id), {
+        coursework_rating: selected,
+      });
+      saved = selected;
+      message.textContent = "Saved rating: " + saved + " / 5.";
+    } catch {
+      rating.value = saved;
+      message.textContent = saved
+        ? "Could not save. Restored " + saved + " / 5."
+        : "Could not save. Your rating was cleared.";
+    } finally {
+      rating.disabled = button.disabled = false;
+    }
+  });
+}
+
 function showProduct(product) {
+  setupRating(product);
   writeText("#perfume-name", product.name, "Perfume");
   const name = document.getElementById("perfume-name").textContent;
   writeText("[data-details-breadcrumb]", name);

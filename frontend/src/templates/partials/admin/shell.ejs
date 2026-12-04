@@ -1,0 +1,14 @@
+<header class="admin-header">
+  <a class="admin-header__logo" href="%BASE_URL%">AROMA</a>
+  <a class="admin-header__store" href="%BASE_URL%"><%= t("admin.navigation.store") %></a>
+  <details class="admin-header__menu">
+    <summary aria-label="<%= t("admin.navigation.panel") %>"><img src="%BASE_URL%aroma/menu.svg" alt=""></summary>
+    <a href="%BASE_URL%"><%= t("admin.navigation.store") %></a>
+  </details>
+</header>
+<div class="admin-shell">
+  <%- include("navigation", { activePage: page }) %>
+  <main class="admin-shell__main" aria-labelledby="admin-<%= page %>-title">
+    <%- include(page) %>
+  </main>
+</div>

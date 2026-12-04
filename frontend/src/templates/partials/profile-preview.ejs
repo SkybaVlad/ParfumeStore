@@ -6,10 +6,7 @@ const fields = [
   { id: "profile-phone", label: "Phone number", type: "tel", autocomplete: "tel", value: "+380 67 123 45 67" },
 ];
 %>
-<div class="profile__preview-controls" role="group" aria-label="Development preview controls">
-  <p class="profile__preview-note caption">Development-only preview · Sample data and inactive actions</p>
-  <button type="button" class="button button--secondary" aria-pressed="false" data-profile-order-example-toggle>Example order API response</button>
-</div>
+<p class="profile__muted">Sample order history. Profile edits are saved in this browser.</p>
 <p class="profile__greeting">Welcome back, Emily. Your fragrance story continues.</p>
 <div class="profile__layout">
   <aside class="profile__account" aria-label="Customer overview">
@@ -18,16 +15,12 @@ const fields = [
     <div class="profile__account-links">
       <%- include("button", { label: "Personal Details", variant: "primary", href: "#personal-information", ariaLabel: "Personal Details", ariaCurrent: "location" }) %>
       <%- include("button", { label: "Order History", variant: "ghost", href: "#order-history", ariaLabel: "Order History" }) %>
-      <%- include("button", { label: "Addresses", describedBy: "addresses-note", variant: "ghost", disabled: true, extraClass: "profile__inactive" }) %>
     </div>
-    <%- include("button", { label: "Sign Out", describedBy: "sign-out-note", variant: "ghost", disabled: true, extraClass: "profile__inactive" }) %>
-    <p id="sign-out-note" class="profile__muted caption">Sign Out is unavailable until account sessions are supported.</p>
-    <p id="addresses-note" class="profile__account-links profile__muted caption">Address management is unavailable.</p>
   </aside>
   <div class="profile__content">
     <section class="profile__personal" aria-labelledby="personal-information">
       <h2 id="personal-information">Personal Information</h2>
-      <form class="profile__form" aria-describedby="profile-field-note" data-profile-preview-form novalidate>
+      <form class="profile__form" aria-describedby="profile-field-note" data-profile-preview-form>
         <p class="profile__validation-status" role="status" data-profile-validation-status></p>
         <template data-profile-error-template>
           <p class="field-message field-message--error"></p>
@@ -38,16 +31,11 @@ const fields = [
           <% } %>
         </div>
         <p id="profile-field-note" class="profile__muted caption">We use these details for order updates and delivery.</p>
-        <%- include("button", { label: "Save Changes", variant: "primary", disabled: true, extraClass: "profile__inactive profile__save" }) %>
+        <%- include("button", { label: "Save Changes", variant: "primary", type: "submit", extraClass: "profile__save" }) %>
       </form>
     </section>
     <section class="profile__history" aria-labelledby="order-history">
       <h2 id="order-history">Order History</h2>
-      <template data-profile-order-example>
-        <% for (const order of profileOrderExamples) { %>
-          <%- include("profile-order-card", { order }) %>
-        <% } %>
-      </template>
       <% for (const order of orders) { %>
         <%- include("profile-order-card", { order }) %>
       <% } %>

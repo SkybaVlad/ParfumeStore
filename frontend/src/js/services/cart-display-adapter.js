@@ -102,13 +102,4 @@ export class CartDisplayAdapter {
     return makeSnapshot(items);
   }
 
-  // Accept a decoded, contract-valid GET /api/cart response.
-  static fromApi({ items }) {
-    return makeSnapshot(items.map((item) => displayLine(
-      { productId: item.product_id, variantId: item.variant_id, quantity: item.quantity },
-      item.product,
-      { volumeMl: item.volume_ml, unitPrice: item.unit_price },
-      { status: item.availability.status, availableQuantity: item.availability.available_quantity },
-    )));
-  }
 }

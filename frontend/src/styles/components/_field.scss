@@ -31,5 +31,6 @@
 
   &__icon { flex: 0 0 24px; display: grid; place-items: center; min-height: 24px; }
   &--error { color: $color-error; }
+  &--empty { display: contents; }
   &--success { color: $color-success; }
 }
