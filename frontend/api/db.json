@@ -2158,5 +2158,325 @@
         }
       ]
     }
+  ],
+  "aroma_orders": [
+    {
+      "id": "demo-1",
+      "reference": "#AR1048",
+      "customer": "Demo Customer 1",
+      "customerId": "demo-customer-1",
+      "placedAt": "2026-11-09T10:00:00.000Z",
+      "status": "processing",
+      "currency": "UAH",
+      "delivery": "Standard delivery",
+      "address": "Horodotska St., 45",
+      "payment": "pay_on_delivery",
+      "subtotal": "4890.00",
+      "total": "4401.00",
+      "discount": "489.00",
+      "discounts": {
+        "vip_customer": "489.00",
+        "large_order": "0.00"
+      },
+      "quantity": 1,
+      "items": [
+        {
+          "productId": "golden-reverie",
+          "variantId": "golden-reverie-50ml",
+          "productNameAtPurchase": "Golden Reverie",
+          "volumeMlAtPurchase": 50,
+          "unitPriceAtPurchase": "4890.00",
+          "lineTotalAtPurchase": "4890.00",
+          "quantity": 1
+        }
+      ],
+      "deliveryMethod": "Postal branch pickup",
+      "deliveryCarrier": "Ukrposhta",
+      "deliveryCity": "Lviv",
+      "deliveryStreet": "Horodotska St.",
+      "deliveryBuilding": "45",
+      "deliveryBranchNumber": "79008",
+      "phone": "+380 63 XXX XX XX"
+    },
+    {
+      "id": "demo-2",
+      "reference": "#AR1047",
+      "customer": "Demo Customer 2",
+      "customerId": "demo-customer-2",
+      "placedAt": "2026-11-08T10:00:00.000Z",
+      "status": "shipped",
+      "currency": "UAH",
+      "delivery": "Standard delivery",
+      "address": "Khreshchatyk St., 15",
+      "payment": "pay_on_delivery",
+      "subtotal": "2590.00",
+      "total": "2590.00",
+      "discount": "0.00",
+      "discounts": {
+        "vip_customer": "0.00",
+        "large_order": "0.00"
+      },
+      "quantity": 1,
+      "items": [
+        {
+          "productId": "rose-veil",
+          "variantId": "rose-veil-30ml",
+          "productNameAtPurchase": "Rose Veil",
+          "volumeMlAtPurchase": 30,
+          "unitPriceAtPurchase": "2590.00",
+          "lineTotalAtPurchase": "2590.00",
+          "quantity": 1
+        }
+      ],
+      "deliveryMethod": "Postal branch pickup",
+      "deliveryCarrier": "Nova Poshta",
+      "deliveryCity": "Kyiv",
+      "deliveryStreet": "Khreshchatyk St.",
+      "deliveryBuilding": "15",
+      "deliveryBranchNumber": "12",
+      "phone": "+380 67 XXX XX XX"
+    },
+    {
+      "id": "demo-3",
+      "reference": "#AR1046",
+      "customer": "Demo Customer 3",
+      "customerId": "demo-customer-3",
+      "placedAt": "2026-11-07T10:00:00.000Z",
+      "status": "delivered",
+      "currency": "UAH",
+      "delivery": "Standard delivery",
+      "address": "Haharina Ave., 24",
+      "payment": "pay_on_delivery",
+      "subtotal": "25960.00",
+      "total": "22195.80",
+      "discount": "3764.20",
+      "discounts": {
+        "vip_customer": "2596.00",
+        "large_order": "1168.20"
+      },
+      "quantity": 4,
+      "items": [
+        {
+          "productId": "midnight-oud",
+          "variantId": "midnight-oud-50ml",
+          "productNameAtPurchase": "Midnight Oud",
+          "volumeMlAtPurchase": 50,
+          "unitPriceAtPurchase": "6490.00",
+          "lineTotalAtPurchase": "25960.00",
+          "quantity": 4
+        }
+      ],
+      "deliveryMethod": "Postal branch pickup",
+      "deliveryCarrier": "Nova Poshta",
+      "deliveryCity": "Dnipro",
+      "deliveryStreet": "Haharina Ave.",
+      "deliveryBuilding": "24",
+      "deliveryBranchNumber": "8",
+      "phone": "+380 50 XXX XX XX"
+    },
+    {
+      "id": "demo-4",
+      "reference": "#AR1045",
+      "customer": "Demo Customer 4",
+      "customerId": "demo-customer-4",
+      "placedAt": "2026-11-06T10:00:00.000Z",
+      "status": "cancelled",
+      "currency": "UAH",
+      "delivery": "Standard delivery",
+      "address": "Deribasivska St., 18A",
+      "payment": "pay_on_delivery",
+      "subtotal": "3190.00",
+      "total": "3190.00",
+      "discount": "0.00",
+      "discounts": {
+        "vip_customer": "0.00",
+        "large_order": "0.00"
+      },
+      "quantity": 1,
+      "items": [
+        {
+          "productId": "neroli-bloom",
+          "variantId": "neroli-bloom-50ml",
+          "productNameAtPurchase": "Neroli Bloom",
+          "volumeMlAtPurchase": 50,
+          "unitPriceAtPurchase": "3190.00",
+          "lineTotalAtPurchase": "3190.00",
+          "quantity": 1
+        }
+      ],
+      "deliveryMethod": "Postal branch pickup",
+      "deliveryCarrier": "Ukrposhta",
+      "deliveryCity": "Odesa",
+      "deliveryStreet": "Deribasivska St.",
+      "deliveryBuilding": "18A",
+      "deliveryBranchNumber": "65026",
+      "phone": "+380 93 XXX XX XX"
+    },
+    {
+      "id": "demo-5",
+      "reference": "#AR1044",
+      "customer": "Demo Customer 5",
+      "customerId": "demo-customer-5",
+      "placedAt": "2026-11-05T10:00:00.000Z",
+      "status": "delivered",
+      "currency": "UAH",
+      "delivery": "Standard delivery",
+      "address": "Soborna St., 62",
+      "payment": "pay_on_delivery",
+      "subtotal": "2450.00",
+      "total": "2205.00",
+      "discount": "245.00",
+      "discounts": {
+        "vip_customer": "245.00",
+        "large_order": "0.00"
+      },
+      "quantity": 1,
+      "items": [
+        {
+          "productId": "salted-vetiver",
+          "variantId": "salted-vetiver-50ml",
+          "productNameAtPurchase": "Salted Vetiver",
+          "volumeMlAtPurchase": 50,
+          "unitPriceAtPurchase": "2450.00",
+          "lineTotalAtPurchase": "2450.00",
+          "quantity": 1
+        }
+      ],
+      "deliveryMethod": "Postal branch pickup",
+      "deliveryCarrier": "Nova Poshta",
+      "deliveryCity": "Vinnytsia",
+      "deliveryStreet": "Soborna St.",
+      "deliveryBuilding": "62",
+      "deliveryBranchNumber": "19",
+      "phone": "+380 68 XXX XX XX"
+    },
+    {
+      "id": "demo-6",
+      "reference": "#AR1043",
+      "customer": "Demo Customer 6",
+      "customerId": "demo-customer-6",
+      "placedAt": "2026-11-04T10:00:00.000Z",
+      "status": "processing",
+      "currency": "UAH",
+      "delivery": "Standard delivery",
+      "address": "Nezalezhnosti St., 37",
+      "payment": "pay_on_delivery",
+      "subtotal": "1590.00",
+      "total": "1590.00",
+      "discount": "0.00",
+      "discounts": {
+        "vip_customer": "0.00",
+        "large_order": "0.00"
+      },
+      "quantity": 1,
+      "items": [
+        {
+          "productId": "dune-cypress",
+          "variantId": "dune-cypress-30ml",
+          "productNameAtPurchase": "Dune Cypress",
+          "volumeMlAtPurchase": 30,
+          "unitPriceAtPurchase": "1590.00",
+          "lineTotalAtPurchase": "1590.00",
+          "quantity": 1
+        }
+      ],
+      "deliveryMethod": "Postal branch pickup",
+      "deliveryCarrier": "Ukrposhta",
+      "deliveryCity": "Ivano-Frankivsk",
+      "deliveryStreet": "Nezalezhnosti St.",
+      "deliveryBuilding": "37",
+      "deliveryBranchNumber": "76018",
+      "phone": "+380 66 XXX XX XX"
+    },
+    {
+      "id": "demo-7",
+      "reference": "#AR1042",
+      "customer": "Demo Customer 7",
+      "customerId": "demo-customer-7",
+      "placedAt": "2026-10-27T10:00:00.000Z",
+      "status": "delivered",
+      "currency": "UAH",
+      "delivery": "Standard delivery",
+      "address": "Myru Ave., 41B",
+      "payment": "pay_on_delivery",
+      "subtotal": "690.00",
+      "total": "621.00",
+      "discount": "69.00",
+      "discounts": {
+        "vip_customer": "69.00",
+        "large_order": "0.00"
+      },
+      "quantity": 1,
+      "items": [
+        {
+          "productId": "driftwood-tea",
+          "variantId": "driftwood-tea-10ml",
+          "productNameAtPurchase": "Driftwood Tea",
+          "volumeMlAtPurchase": 10,
+          "unitPriceAtPurchase": "690.00",
+          "lineTotalAtPurchase": "690.00",
+          "quantity": 1
+        }
+      ],
+      "deliveryMethod": "Postal branch pickup",
+      "deliveryCarrier": "Nova Poshta",
+      "deliveryCity": "Chernihiv",
+      "deliveryStreet": "Myru Ave.",
+      "deliveryBuilding": "41B",
+      "deliveryBranchNumber": "7",
+      "phone": "+380 96 XXX XX XX"
+    },
+    {
+      "id": "demo-8",
+      "reference": "#AR1041",
+      "customer": "Demo Customer 8",
+      "customerId": "demo-customer-8",
+      "placedAt": "2026-09-28T10:00:00.000Z",
+      "status": "delivered",
+      "currency": "UAH",
+      "delivery": "Standard delivery",
+      "address": "Ruska St., 28",
+      "payment": "pay_on_delivery",
+      "subtotal": "1850.00",
+      "total": "1850.00",
+      "discount": "0.00",
+      "discounts": {
+        "vip_customer": "0.00",
+        "large_order": "0.00"
+      },
+      "quantity": 1,
+      "items": [
+        {
+          "productId": "pacific-fig",
+          "variantId": "pacific-fig-30ml",
+          "productNameAtPurchase": "Pacific Fig",
+          "volumeMlAtPurchase": 30,
+          "unitPriceAtPurchase": "1850.00",
+          "lineTotalAtPurchase": "1850.00",
+          "quantity": 1
+        }
+      ],
+      "deliveryMethod": "Postal branch pickup",
+      "deliveryCarrier": "Ukrposhta",
+      "deliveryCity": "Ternopil",
+      "deliveryStreet": "Ruska St.",
+      "deliveryBuilding": "28",
+      "deliveryBranchNumber": "46001",
+      "phone": "+380 73 XXX XX XX"
+    }
+  ],
+  "aroma_discount_policies": [
+    {
+      "id": "vip_customer",
+      "rate": "10.00",
+      "threshold": null,
+      "active": true
+    },
+    {
+      "id": "large_order",
+      "rate": "5.00",
+      "threshold": "15000.00",
+      "active": true
+    }
   ]
 }

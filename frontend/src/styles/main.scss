@@ -29,6 +29,9 @@
 @use "pages/checkout";
 @use "pages/profile";
 @use "pages/admin/products";
+@use "pages/admin/orders";
+@use "pages/admin/discounts";
+@use "pages/admin/reports";
 
 @use "base/utilities";
 @use "base/motion";

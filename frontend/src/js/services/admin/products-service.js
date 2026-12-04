@@ -21,6 +21,20 @@ export class ProductsService {
     await this.client.patch("/aroma_products/" + encodeURIComponent(id), changes);
   }
 
+  async updateVariants(id, changes, edits) {
+    const { data } = await this.client.get("/aroma_products/" + encodeURIComponent(id));
+    const variants = new Map((data.variants ?? []).map(item => [item.id, item]));
+    for (const edit of edits) {
+      const original = variants.get(edit.id);
+      variants.set(edit.id, original ? { ...original, ...edit } : { ...edit, sku: edit.id, version: 1 });
+    }
+    const merged = [...variants.values()];
+    if (new Set(merged.map(item => item.volume_ml)).size !== merged.length) {
+      throw new Error("Duplicate volume");
+    }
+    await this.update(id, { ...changes, variants: merged });
+  }
+
   async remove(id) {
     await this.client.delete("/aroma_products/" + encodeURIComponent(id));
   }

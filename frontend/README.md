@@ -12,7 +12,7 @@ Run npm run lint and npm run build:vite to check the source and build dist/. For
 
 ## GitHub Pages
 
-The build targets the repository subpath /ParfumeStore/. Preview it locally at http://localhost:4173/ParfumeStore/. Admin Products builds to dist/src/pages/admin/products.html.
+The build targets the repository subpath /ParfumeStore/. Preview it locally at http://localhost:4173/ParfumeStore/. The four Admin pages build under dist/src/pages/admin/.
 
 The published gh-pages branch contains an older build without Admin Products. GitHub Pages serves static files. Home's hero, navigation, page layouts, Sign In validation, and the browser-local Profile demo work there. Product data, populated Compare/Cart/Checkout views, registration, ratings, and Admin CRUD require json-server. The default public build displays a notice on API-dependent pages and makes no API calls. On localhost, the default API is http://localhost:5174. Start both processes with the local command above for the full Lab 4 demonstration.
 
@@ -108,3 +108,17 @@ In GitHub Settings > Pages, verify that the source is gh-pages, /(root). After d
 | REVIEW | Locally modified IDE module file | Local work preserved for owner review |
 
 The 80 existing frontend tests and 32 existing browser checks provided the baseline. The coursework repository carries no dedicated historical test suite.
+
+## Admin mock data
+
+Admin Products uses the existing `aroma_products` collection. Orders uses
+`GET /aroma_orders` and `GET/PATCH /aroma_orders/:id`. The status update only
+writes the status field. Discounts uses `GET /aroma_discount_policies` and
+`PATCH /aroma_discount_policies/:id`. Both resource collections contain fictional
+development fixtures. Reports reads the same orders and uses Europe/Kyiv dates.
+Delivered orders contribute to sales metrics. All matching orders contribute to
+order counts and the status breakdown.
+
+A later Profile integration can read `/aroma_orders?customerId=<demo-id>` and
+render the saved item and total snapshots. Profile and Checkout currently keep
+their existing demo behavior.
