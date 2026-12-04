@@ -1,0 +1,71 @@
+<%
+const prefix = "admin.discounts.";
+const copy = (key, values) => t(prefix + key, values);
+const initialPolicies = [
+  { strategy: "vip_customer", rate: 10, threshold: null },
+  { strategy: "large_order", rate: 5, threshold: "15 000" },
+];
+const columns = ["policy", "eligibility", "rate", "threshold", "application", "status", "actions"];
+%>
+<section class="admin-discounts" data-admin-discounts>
+  <h1 id="admin-discounts-title"><%= t("admin.navigation.discounts") %></h1>
+  <p role="status" data-discount-notice>Loading discount policies?</p>
+  <p class="admin-discounts__subtitle"><%= copy("subtitle") %></p>
+  <div class="admin-discounts__desktop">
+    <table aria-labelledby="admin-discounts-title">
+      <thead>
+        <tr>
+          <% for (const column of columns) { %>
+            <th scope="col"><%= copy(column) %></th>
+          <% } %>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const policy of initialPolicies) { %>
+          <% const key = policy.strategy + "."; %>
+          <tr data-policy="<%= policy.strategy %>" hidden>
+            <th scope="row"><%= copy(key + "name") %></th>
+            <td><%= copy(key + "eligibility") %></td>
+            <td data-rate></td>
+            <td class="admin-discounts__threshold" data-threshold><%= policy.threshold ? copy("money", policy) : "—" %></td>
+            <td><%= copy(key + "application") %></td>
+            <td><span class="admin-discounts__badge" data-policy-status></span></td>
+            <td>
+              <span data-discount-edit="<%= policy.strategy %>" data-edit-label="<%= copy(key + "edit") %>">
+                <%- include("button", { variant: "secondary", label: copy("edit"), disabled: false }) %>
+              </span>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+    <p class="admin-discounts__footer"><%= copy("range") %></p>
+  </div>
+  <div class="admin-discounts__cards">
+    <% for (const policy of initialPolicies) { %>
+      <% const key = policy.strategy + "."; %>
+      <article class="admin-discounts__card" data-policy="<%= policy.strategy %>" hidden>
+        <div class="admin-discounts__pair">
+          <h2><%= copy(key + "cardName") %></h2>
+          <span data-rate></span>
+        </div>
+        <p data-threshold><%= copy(key + "cardEligibility", policy) %></p>
+        <dl>
+          <div class="admin-discounts__pair">
+            <dt><%= copy("application") %></dt>
+            <dd><%= copy(key + "cardApplication") %></dd>
+          </div>
+        </dl>
+        <div class="admin-discounts__pair">
+          <span class="admin-discounts__card-status" data-policy-status></span>
+          <span data-discount-edit="<%= policy.strategy %>" data-edit-label="<%= copy(key + "edit") %>">
+            <%- include("button", { variant: "secondary", label: copy("edit"), disabled: false }) %>
+          </span>
+        </div>
+      </article>
+    <% } %>
+  </div>
+  <% for (const policy of initialPolicies) { %>
+    <%- include("discount-edit", { policy, copy }) %>
+  <% } %>
+</section>
