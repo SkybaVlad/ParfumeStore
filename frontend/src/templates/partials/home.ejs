@@ -37,7 +37,7 @@ const webpSrcset = (name, widths) => widths
     </div>
     <div class="home-page__grid" data-featured-grid aria-busy="true"></div>
     <template id="featured-product-card">
-      <%- include("product-card", { product: { detailsUrl: "./src/pages/details.html" } }) %>
+      <%- include("product-card", { product: { detailsUrl: "./src/pages/details.html", microdata: true } }) %>
     </template>
   </section>
 </main>

@@ -1860,6 +1860,31 @@ async function verifyRouteMatrix({ send, evaluate, events }, origin) {
         return globalThis.location.pathname + globalThis.location.search === path &&
           doc.readyState === "complete" && Boolean(doc.querySelector(ready));
       }, pagePath, ready), label);
+      if (width === 360 && (path === "." || path === "src/pages/catalog.html")) {
+        const product = await until(async () => {
+          const state = await evaluate(() => {
+            const card = globalThis.document.querySelector(
+            '.product-card[data-product-id="golden-reverie"][itemscope][itemtype="https://schema.org/Product"]',
+          );
+            const offer = card?.querySelector('[itemprop="offers"][itemscope][itemtype="https://schema.org/Offer"]');
+            return {
+              name: card?.querySelector('[itemprop="name"]')?.textContent,
+              brand: card?.querySelector('[itemprop="brand"]')?.textContent,
+              image: card?.querySelector('img[itemprop="image"]')?.getAttribute("src"),
+              price: offer?.querySelector('meta[itemprop="price"]')?.content,
+              currency: offer?.querySelector('meta[itemprop="priceCurrency"]')?.content,
+            };
+          });
+          return state.name && state.brand && state.image && state.price && state.currency ? state : false;
+        }, "loaded Schema.org Product and Offer");
+        const expected = readJson("api/db.json").aroma_products.find(({ id }) => id === "golden-reverie");
+        assert.equal(product.name, expected.name, label);
+        assert.equal(product.brand, expected.brand, label);
+        assert.ok(product.image?.endsWith(expected.images[0]), label);
+        assert.match(product.price, /^\d+\.\d{2}$/, label);
+        assert.equal(product.price, expected.variants.find(({ volume_ml }) => volume_ml === 50).price, label);
+        assert.equal(product.currency, "UAH", label);
+      }
       const page = await evaluate(async () => {
         const doc = globalThis.document;
         await doc.fonts.ready;
