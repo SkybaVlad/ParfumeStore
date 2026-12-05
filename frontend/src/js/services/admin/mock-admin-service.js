@@ -1,5 +1,5 @@
 import { api } from "../../api/http.js";
-import { cents, nextStatuses, orderStatuses, strategies, validPolicy } from "./mock-admin-data.js";
+import { cents, nextStatuses, orderPlacedAt, orderStatuses, strategies, validPolicy } from "./mock-admin-data.js";
 
 const orders = "/aroma_orders";
 const policies = "/aroma_discount_policies";
@@ -8,7 +8,7 @@ const resource = (collection, id) => collection + "/" + encodeURIComponent(id);
 function orderRecord(order) {
   if (!order || typeof order.id !== "string" || typeof order.reference !== "string" ||
       typeof order.customer !== "string" || !orderStatuses.includes(order.status) ||
-      !Number.isFinite(Date.parse(order.placedAt)) || !Array.isArray(order.items) ||
+      !Number.isFinite(Date.parse(orderPlacedAt(order))) || !Array.isArray(order.items) ||
       !order.items.every(item => typeof item.productId === "string" && Number.isSafeInteger(item.quantity) && item.quantity > 0)) {
     throw new TypeError("Invalid order record");
   }

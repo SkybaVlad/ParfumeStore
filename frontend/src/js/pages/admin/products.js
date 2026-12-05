@@ -180,7 +180,23 @@ function setupEditor(root, service, refresh) {
   }
 
   const form = dialog.querySelector("form");
-  const variant = form.querySelector("fieldset");
+  const variants = form.querySelector("[data-editor-variants]");
+  const variantTemplate = form.querySelector("[data-variant-template]");
+  const originalVariants = new Map();
+  function addVariant(saved) {
+    const fieldset = variantTemplate.content.firstElementChild.cloneNode(true);
+    const input = (name) => fieldset.querySelector('[name="' + name + '"]');
+    input("volume").value = saved?.volume_ml ?? "";
+    input("price").value = saved?.price ?? "";
+    input("stock").value = saved?.quantity_in_stock ?? "";
+    input("active").checked = saved?.is_active ?? true;
+    variants.append(fieldset);
+    if (saved) {
+      originalVariants.set(fieldset, saved);
+    }
+    return input("volume");
+  }
+  form.querySelector("[data-variant-add]").addEventListener("click", () => addVariant().focus());
   const remove = form.querySelector("[data-editor-delete]");
   const status = form.querySelector("[role=status]");
   const save = form.querySelector("[type=submit]");
@@ -192,13 +208,13 @@ function setupEditor(root, service, refresh) {
     form.elements.name.value = product?.name ?? "";
     form.elements.brand.value = product?.brand ?? "";
     form.elements.description.value = product?.description ?? "";
-    const editableVariant = product?.variants?.length === 1 ? product.variants[0] : null;
-    variant.disabled = variant.hidden = Boolean(product) && !editableVariant;
-    form.querySelector("[data-editor-variant-note]").hidden = !variant.hidden;
-    if (editableVariant) {
-      form.elements.volume.value = editableVariant.volume_ml;
-      form.elements.price.value = editableVariant.price;
-      form.elements.stock.value = editableVariant.quantity_in_stock;
+    originalVariants.clear();
+    variants.replaceChildren();
+    for (const saved of product?.variants ?? []) {
+      addVariant(saved);
+    }
+    if (!variants.children.length) {
+      addVariant();
     }
     remove.hidden = !product;
     status.textContent = "";
@@ -232,38 +248,34 @@ function setupEditor(root, service, refresh) {
       status.textContent = t("admin.products.enterAProductNameAnd");
       return;
     }
-    if (product) {
-      if (!variant.disabled) {
-        changes.variants = [{
-          ...product.variants[0],
-          volume_ml: Number(fields.get("volume")),
-          price: Number(fields.get("price")).toFixed(2),
-          quantity_in_stock: Number(fields.get("stock")),
-        }];
-      }
-      void write(() => service.update(product.id, changes));
+    const edits = [...variants.children].map(fieldset => {
+      const input = name => fieldset.querySelector('[name="' + name + '"]');
+      return {
+        id: originalVariants.get(fieldset)?.id ?? "variant-" + crypto.randomUUID(),
+        volume_ml: Number(input("volume").value),
+        price: Number(input("price").value).toFixed(2),
+        quantity_in_stock: Number(input("stock").value),
+        is_active: input("active").checked,
+      };
+    });
+    if (new Set(edits.map(item => item.volume_ml)).size !== edits.length) {
+      status.textContent = t("admin.products.uniqueVolumes");
       return;
     }
-
-    const id = "perfume-" + crypto.randomUUID();
+    if (product) {
+      void write(() => service.updateVariants(product.id, changes, edits));
+      return;
+    }
     void write(() => service.create({
       ...changes,
-      id,
+      id: "perfume-" + crypto.randomUUID(),
       images: [],
-      variants: [{
-        id: id + "-variant",
-        sku: id,
-        volume_ml: Number(fields.get("volume")),
-        price: Number(fields.get("price")).toFixed(2),
-        quantity_in_stock: Number(fields.get("stock")),
-        is_active: true,
-        version: 1,
-      }],
+      variants: edits.map(item => ({ ...item, sku: item.id, version: 1 })),
     }));
   });
 
   remove.addEventListener("click", () => {
-    if (window.confirm(t("admin.products.deleteConfirm", { name: product.name }))) {
+    if (product && window.confirm(t("admin.products.deleteConfirm", { name: product.name }))) {
       void write(() => service.remove(product.id));
     }
   });

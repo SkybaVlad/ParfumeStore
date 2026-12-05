@@ -1,7 +1,7 @@
 import { qs } from "../../core/utils.js";
 import { initFilters } from "./filters.js";
 
-import { kyivDay, nextStatuses, orderStatuses } from "../../services/admin/mock-admin-data.js";
+import { kyivDay, nextStatuses, orderPlacedAt, orderStatuses } from "../../services/admin/mock-admin-data.js";
 import { MockAdminService } from "../../services/admin/mock-admin-service.js";
 const pageSize = 6;
 const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "Europe/Kyiv" });
@@ -18,11 +18,11 @@ const timestamp = (value) => hasText(value) ? Date.parse(value) : NaN;
 export function orderPage(orders, { query = "", status = "", month = "", page = 1 } = {}) {
   const term = query.trim().toLowerCase().replace(/^#/, "");
   const matches = orders.filter((order) => (!status || order.status === status) &&
-    (!month || kyivDay(order.placedAt).startsWith(month)) &&
+    (!month || kyivDay(orderPlacedAt(order)).startsWith(month)) &&
     (!term || [order.reference, order.customer].some((field) => hasText(field) && field.toLowerCase().includes(term))));
   matches.sort((a, b) => {
-    const left = timestamp(a.placedAt);
-    const right = timestamp(b.placedAt);
+    const left = timestamp(orderPlacedAt(a));
+    const right = timestamp(orderPlacedAt(b));
     return ((Number.isFinite(right) ? right : -Infinity) - (Number.isFinite(left) ? left : -Infinity)) ||
       String(a.id).localeCompare(String(b.id));
   });
@@ -59,8 +59,8 @@ export function renderOrder(template, order, messages, labels, openDetails) {
   qs("[data-order-customer]", item).textContent = text(order.customer, messages);
   qs("[data-order-total]", item).textContent = money(order.total, messages);
   const placed = qs("[data-order-date]", item);
-  const time = timestamp(order.placedAt);
-  placed.textContent = date(order.placedAt, day, messages);
+  const time = timestamp(orderPlacedAt(order));
+  placed.textContent = date(orderPlacedAt(order), day, messages);
   if (Number.isFinite(time)) {
     placed.dateTime = new Date(time).toISOString();
   }
@@ -79,7 +79,7 @@ export function renderOrderDetails(dialog, order, messages, labels) {
   const title = qs("#order-details-title", dialog);
   title.textContent = interpolate(messages.reference, { reference: text(order.reference, messages) });
   qs("[data-details-placed]", dialog).textContent = interpolate(messages.placed, {
-    date: date(order.placedAt, longDay, messages), status: statusText(order.status, labels, messages),
+    date: date(orderPlacedAt(order), longDay, messages), status: statusText(order.status, labels, messages),
   });
   const deliveryFields = {
     customer: order.customer,
@@ -109,11 +109,13 @@ export function renderOrderDetails(dialog, order, messages, labels) {
     if (item.quantity !== 1) {
       label.textContent += " · " + interpolate(messages.lineQuantity, { quantity: item.quantity ?? messages.missing });
     }
-    amount.textContent = money(item.lineTotalAtPurchase, messages);
+    const lineTotal = money(item.lineTotalAtPurchase, messages);
+    amount.textContent = lineTotal;
     // A historical unit price remains useful when the source omits a saved line total.
     const unitPrice = money(item.unitPriceAtPurchase, messages);
-    if (unitPrice !== messages.missing) {
-      amount.textContent += " ? " + interpolate(messages.perItem, { price: unitPrice });
+    if (unitPrice !== messages.missing && (item.quantity > 1 || lineTotal === messages.missing)) {
+      const perItem = interpolate(messages.perItem, { price: unitPrice });
+      amount.textContent = lineTotal === messages.missing ? perItem : lineTotal + " · " + perItem;
     }
     row.append(label, amount);
     return row;
@@ -155,7 +157,7 @@ export async function initOrders(root, service = new MockAdminService()) {
   const next = qs(".admin-orders__next", root);
   const heading = qs("h1", root);
   const month = qs("[data-orders-month]", root);
-  for (const value of [...new Set(orders.map(order => kyivDay(order.placedAt).slice(0, 7)))].sort().reverse()) {
+  for (const value of [...new Set(orders.map(order => kyivDay(orderPlacedAt(order)).slice(0, 7)))].sort().reverse()) {
     const option = root.ownerDocument.createElement("option");
     option.value = option.textContent = value;
     month.append(option);
@@ -172,7 +174,7 @@ export async function initOrders(root, service = new MockAdminService()) {
     event.preventDefault();
     if (saving || !nextStatuses(selected.status).includes(statusSelect.value)) {return;}
     saving = submit.disabled = true;
-    notice.textContent = "Saving status?";
+    notice.textContent = "Saving status...";
     try {
       selected = await service.updateStatus(selected.id, statusSelect.value);
       orders = orders.map(order => order.id === selected.id ? selected : order);

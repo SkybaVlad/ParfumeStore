@@ -12,7 +12,7 @@ Run npm run lint and npm run build:vite to check the source and build dist/. For
 
 ## GitHub Pages
 
-The build targets the repository subpath /ParfumeStore/. Preview it locally at http://localhost:4173/ParfumeStore/. Admin Products builds to dist/src/pages/admin/products.html.
+The build targets the repository subpath /ParfumeStore/. Preview it locally at http://localhost:4173/ParfumeStore/. Products, Orders, Discounts, and Reports build under dist/src/pages/admin/.
 
 The published gh-pages branch contains an older build without Admin Products. GitHub Pages serves static files. Home's hero, navigation, page layouts, Sign In validation, and the browser-local Profile demo work there. Product data, populated Compare/Cart/Checkout views, registration, ratings, and Admin CRUD require json-server. The default public build displays a notice on API-dependent pages and makes no API calls. On localhost, the default API is http://localhost:5174. Start both processes with the local command above for the full Lab 4 demonstration.
 
@@ -82,7 +82,7 @@ The interface remains English. Templates render strings from src/i18n/en.json an
 
 1. From frontend, copy api/db.json to a new temporary directory and start json-server with that copy on port 5174. Pass the temporary file to npx json-server --watch.
 2. In a separate terminal, run npx vite. Open Admin Products and add a uniquely named product with positive stock. Search for it in Catalog.
-3. Edit the test product, including its single volume price or stock, and reload Admin and Catalog. Delete the test product and check both lists again.
+3. Edit the test product, including a variant price or stock level, and reload Admin and Catalog. Delete the test product and check both lists again.
 4. Use the same disposable database for registration and rating writes. Stop the API and remove the temporary directory after the demonstration.
 
 ### How two students can explain the project

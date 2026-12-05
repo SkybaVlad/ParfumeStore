@@ -33,9 +33,9 @@ test("allows only approved order status transitions", () => {
 });
 
 test("aggregates historical sales by Kyiv calendar dates and excludes cancelled revenue", () => {
-  const paid = { ...fixture.aroma_orders[2], placedAt: "2026-11-09T22:01:00Z" };
+  const paid = { ...fixture.aroma_orders[2], placed_at: "2026-11-09T22:01:00Z" };
   const cancelled = { ...paid, status: "cancelled" };
-  assert.equal(kyivDay(paid.placedAt), "2026-11-10");
+  assert.equal(kyivDay(paid.placed_at), "2026-11-10");
   const result = reportFromOrders([paid, cancelled], "2026-11-10", "2026-11-10");
   assert.deepEqual(result.metrics, { revenue: paid.total, orders: 2, averageOrder: paid.total, itemsSold: paid.quantity });
   assert.equal(result.statuses.cancelled, 1);

@@ -19,7 +19,6 @@ function showList(root, key, data, isValid, renderRow) {
   return valid;
 }
 
-// This renderer accepts precomputed aggregates. Order cohorts and money calculations belong to the API.
 export function renderReports(root, report) {
   const create = (tag) => root.ownerDocument.createElement(tag);
   let hasData = false;
@@ -97,7 +96,7 @@ if (root) {
 async function loadReports(root) {
   const notice = root.querySelector("[data-report-availability]");
   const period = root.querySelector("#admin-reports-period");
-  notice.textContent = "Loading reports?";
+  notice.textContent = "Loading reports...";
   try {
     const orders = await new MockAdminService().listOrders();
     const today = kyivDay(Date.now());

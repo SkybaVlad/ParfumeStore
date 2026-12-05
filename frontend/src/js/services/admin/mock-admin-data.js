@@ -40,6 +40,7 @@ export function calculateDiscounts(subtotal, vipEligible, policies) {
 }
 
 const kyiv = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Kyiv", dateStyle: "short" });
+export const orderPlacedAt = (order) => order.placed_at ?? order.placedAt;
 export const kyivDay = (date) => kyiv.format(new Date(date));
 export function daysAgo(day, days) {
   const date = new Date(day + "T00:00:00Z");
@@ -56,7 +57,7 @@ export function reportFromOrders(orders, from, to) {
   let itemsSold = 0;
   let count = 0;
   for (const order of orders) {
-    const day = kyivDay(order.placedAt);
+    const day = kyivDay(orderPlacedAt(order));
     if ((from && day < from) || (to && day > to)) {continue;}
     statuses[order.status]++;
     count++;
