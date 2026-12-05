@@ -1,0 +1,45 @@
+<%
+const id = "discount-" + policy.strategy;
+const key = policy.strategy + ".";
+const fields = [{ name: "rate", label: "rateLabel", value: policy.rate }];
+if (policy.threshold !== null) {
+  fields.push({ name: "threshold", label: "thresholdLabel", value: policy.threshold });
+}
+%>
+<dialog class="discount-edit" id="<%= id %>" aria-labelledby="<%= id %>-title" aria-describedby="<%= id %>-help">
+  <header class="discount-edit__heading">
+    <h2 id="<%= id %>-title" tabindex="-1" autofocus><%= copy(key + "edit") %></h2>
+    <p class="discount-edit__desktop-copy"><%= copy("settings") %></p>
+    <p class="discount-edit__mobile-copy"><%= copy(key + "summary", policy) %></p>
+  </header>
+  <form class="discount-edit__form" method="dialog" autocomplete="off">
+    <div class="discount-edit__fields">
+      <p class="discount-edit__desktop-copy"><%= copy(key + "scope") %></p>
+      <% for (const field of fields) { %>
+        <div class="discount-edit__numeric">
+          <%- include("form-field", { field: { id: id + "-" + field.name, name: field.name, type: "text", label: copy(field.label), value: field.value, required: true, maxLength: 13 } }) %>
+          <p class="discount-edit__error" id="<%= id %>-<%= field.name %>-error" aria-live="polite" data-error-message="<%= copy(field.name + "Error") %>"></p>
+        </div>
+      <% } %>
+      <div class="field discount-edit__status">
+        <label for="<%= id %>-status"><%= copy("statusLabel") %></label>
+        <div class="discount-edit__select">
+          <select id="<%= id %>-status" class="field__input" name="status">
+            <option value="enabled" selected><%= copy("enabled") %></option>
+            <option value="disabled"><%= copy("disabled") %></option>
+          </select>
+          <img src="%BASE_URL%aroma/chevron.svg" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="discount-edit__notes">
+      <p id="<%= id %>-help"><%= copy(key + "help") %></p>
+
+    </div>
+    <p role="status" data-save-discount></p>
+    <div class="discount-edit__actions">
+      <%- include("button", { variant: "primary", label: copy("save"), type: "submit", disabled: true }) %>
+      <%- include("button", { variant: "secondary", label: copy("cancel"), extraClass: "discount-edit__cancel", disabled: false }) %>
+    </div>
+  </form>
+</dialog>

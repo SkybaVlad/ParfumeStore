@@ -241,3 +241,17 @@
     [data-inventory-results]:not([hidden]) + &__footer { padding: 14px 16px; }
   }
 }
+
+.admin-products [data-product-editor] {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(16px, 4vw, 32px);
+  overflow: auto;
+  border-radius: 8px;
+
+  &::backdrop { background: rgb(40 37 30 / 45%); }
+  form, fieldset, [data-editor-variants] { display: grid; gap: 12px; }
+  h2, p { margin: 0; }
+  fieldset { min-width: 0; padding: 12px; border-radius: 8px; }
+  input:not([type="checkbox"]), textarea { width: 100%; }
+}

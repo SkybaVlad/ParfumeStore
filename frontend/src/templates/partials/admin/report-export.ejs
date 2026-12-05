@@ -1,0 +1,36 @@
+<%
+const key = (name) => "admin.reports.exportDialog." + name;
+const options = ["currentMonth", "lastMonth", "last3Months", "last6Months", "thisYear", "all", "custom"];
+%>
+<dialog class="admin-report-export" aria-labelledby="report-export-title" aria-describedby="report-export-description">
+  <h2 id="report-export-title" data-i18n="<%= key("title") %>"><%= t(key("title")) %></h2>
+  <p id="report-export-description" data-i18n="<%= key("description") %>"><%= t(key("description")) %></p>
+  <form method="dialog" novalidate>
+    <div class="admin-report-export__fields">
+      <div class="field">
+        <label for="report-export-period" data-i18n="<%= key("period") %>"><%= t(key("period")) %></label>
+        <select id="report-export-period" name="period" class="field__input" autofocus>
+          <% for (const option of options) { %>
+            <option value="<%= option %>" data-i18n="<%= key(option) %>"><%= t(key(option)) %></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="admin-report-export__dates" hidden>
+        <% for (const date of ["from", "to"]) { %>
+          <div class="field">
+            <label for="report-export-<%= date %>" data-i18n="<%= key(date) %>"><%= t(key(date)) %></label>
+            <input id="report-export-<%= date %>" name="<%= date %>" type="date" class="field__input"
+              aria-describedby="report-export-validation" required>
+          </div>
+        <% } %>
+      </div>
+      <p id="report-export-validation" class="admin-report-export__error" aria-live="polite"></p>
+    </div>
+    <p class="admin-report-export__error" data-export-error role="alert"></p>
+    <p data-export-progress role="status" tabindex="-1" hidden></p>
+    <div class="admin-report-export__actions">
+      <%- include("button", { variant: "secondary", label: t(key("cancel")), labelKey: key("cancel") }) %>
+      <%- include("button", { variant: "primary", label: t(key("download")), labelKey: key("download"), type: "submit" }) %>
+    </div>
+  </form>
+</dialog>
