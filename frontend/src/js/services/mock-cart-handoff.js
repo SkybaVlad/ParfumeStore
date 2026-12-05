@@ -1,3 +1,4 @@
+import { t } from "../core/i18n.js";
 import { CartState } from "../core/cart-state.js";
 import { CartDisplayAdapter } from "./cart-display-adapter.js";
 import { MockCartStorage } from "./mock-cart-storage.js";
@@ -8,7 +9,7 @@ export async function addMockCartLine(line) {
   try {
     saved = storage.load({ strict: true });
   } catch {
-    return "Could not read the mock cart. Check that browser storage is available and the saved cart is valid.";
+    return t("cart.handoff.readFailed");
   }
 
   const cart = new CartState();
@@ -19,22 +20,22 @@ export async function addMockCartLine(line) {
     }
     quantity = cart.addLine(line);
   } catch {
-    return "This selection could not be added to the mock cart. Check the size and quantity.";
+    return t("cart.handoff.invalidSelection");
   }
 
   const { items: [{ availability }] } = await new CartDisplayAdapter().fromMock([{ ...line, quantity }]);
   switch (availability.status) {
     case "available":
-      return storage.save(cart.getLines()) ? null : "Could not save the mock cart. Check that browser storage is available.";
+      return storage.save(cart.getLines()) ? null : t("cart.handoff.saveFailed");
     case "insufficient_stock":
-      return "Only " + availability.availableQuantity + " in stock for this size, including items already in the mock cart.";
+      return t("cart.handoff.stockLimit", { quantity: availability.availableQuantity });
     case "out_of_stock":
-      return "This size is out of stock.";
+      return t("cart.handoff.outOfStock");
     case "missing_product":
     case "missing_variant":
     case "inactive":
-      return "This size is no longer available.";
+      return t("cart.thisSizeIsNoLongerAvailable");
     default:
-      return "Could not check current mock stock. Please try again.";
+      return t("cart.handoff.unavailable");
   }
 }

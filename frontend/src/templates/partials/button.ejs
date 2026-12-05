@@ -1,8 +1,8 @@
 <%
-const classes = ["button", "button--" + variant, typeof extraClass === "undefined" ? "" : extraClass]
+const classes = ["button", "u-transition-colors", "button--" + variant, typeof extraClass === "undefined" ? "" : extraClass]
   .filter(Boolean).join(" ");
 const textKey = typeof labelKey === "undefined" ? "" : labelKey;
-const accessibleKey = typeof ariaLabelKey === "undefined" ? "" : ariaLabelKey;
+const accessibleKey = typeof ariaLabelKey !== "undefined" ? ariaLabelKey : typeof ariaLabel === "undefined" ? textKey : "";
 %>
 <% if (typeof href !== "undefined") { %>
   <a class="<%= classes %>" href="<%= href %>" aria-label="<%= typeof ariaLabel === "undefined" ? label : ariaLabel %>"<% if (typeof ariaCurrent !== "undefined") { %> aria-current="<%= ariaCurrent %>"<% } %><% if (textKey) { %> data-i18n="<%= textKey %>"<% } %><% if (accessibleKey) { %> data-i18n-aria-label="<%= accessibleKey %>"<% } %>><%= label %></a>

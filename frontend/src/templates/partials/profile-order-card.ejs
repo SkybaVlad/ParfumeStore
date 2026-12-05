@@ -13,15 +13,15 @@ const summary = order.items.map((item) => details ? item.name : `${item.name} ·
     <p><%= formatUah(order.totalUah) %></p>
   </div>
 <% if (details) { %>
-    <h4 class="profile-order__details-title">Order Details</h4>
+    <h4 class="profile-order__details-title" data-i18n="profile.orderDetails"><%= t("profile.orderDetails") %></h4>
     <ul class="profile-order__items">
       <% for (const item of order.items) { %>
         <li><%= item.name %> · <%= item.volumeMl %> ml · Qty <%= item.quantity %> — <%= formatUah(item.amountUah) %></li>
       <% } %>
     </ul>
     <div class="profile-order__delivery profile__muted caption">
-      <p>Deliver to<br><%= details.recipient %><br><%= details.street %><br><%= details.locality %></p>
-      <p><%= details.deliveryMethod %> · <%= details.deliveryCharge %><br>Estimated arrival: <%= details.estimatedArrival %><br><%= details.maskedPayment %> · <%= details.paymentStatus %><br>Total: <%= formatUah(order.totalUah) %></p>
+      <p><span data-i18n="profile.deliverTo"><%= t("profile.deliverTo") %></span><br><%= details.recipient %><br><%= details.street %><br><%= details.locality %></p>
+      <p><%= details.deliveryMethod %> · <%= details.deliveryCharge %><br><span data-i18n="profile.estimatedArrival"><%= t("profile.estimatedArrival") %></span> <%= details.estimatedArrival %><br><%= details.maskedPayment %> · <%= details.paymentStatus %><br><span data-i18n="profile.total"><%= t("profile.total") %></span> <%= formatUah(order.totalUah) %></p>
     </div>
     <p class="caption"><%= details.note %></p>
   <% } %>

@@ -9,34 +9,34 @@
       <h2 id="compare-selection-title" data-i18n="compare.selection"><%= t("compare.selection") %></h2>
       <p data-compare-count></p>
       <p data-compare-status role="status"></p>
-      <a class="compare-page__change" href="./catalog.html#/list"><%= t("catalog.heading") %></a>
+      <a class="compare-page__change" href="./catalog.html#/list" data-i18n="catalog.heading"><%= t("catalog.heading") %></a>
       <div data-compare-retry hidden>
-        <%- include("button", { label: t("catalog.retry"), variant: "secondary", disabled: false }) %>
+        <%- include("button", { label: t("catalog.retry"), labelKey: "catalog.retry", variant: "secondary", disabled: false }) %>
       </div>
     </section>
     <% for (const slot of [1, 2]) { %>
       <article class="compare-page__perfume" data-compare-slot="<%= slot %>" hidden>
         <div class="compare-page__media">
-          <span class="compare-page__placeholder"><%= t("productCard.imagePending") %></span>
+          <span class="compare-page__placeholder" data-i18n="productCard.imagePending"><%= t("productCard.imagePending") %></span>
         </div>
-        <h2 class="compare-page__name"><%= t("compare.loading") %></h2>
+        <h2 class="compare-page__name" data-i18n="compare.loading"><%= t("compare.loading") %></h2>
         <p class="compare-page__summary"></p>
-        <a class="compare-page__change" href="./catalog.html?replaceCompare=<%= slot %>#/list"><%= t("compare.changePerfume") %></a>
-        <%- include("button", { label: t("compare.remove"), variant: "secondary", extraClass: "compare-page__remove", disabled: false }) %>
+        <a class="compare-page__change" href="./catalog.html?replaceCompare=<%= slot %>#/list" data-i18n="compare.changePerfume"><%= t("compare.changePerfume") %></a>
+        <%- include("button", { label: t("compare.remove"), labelKey: "compare.remove", variant: "secondary", extraClass: "compare-page__remove", disabled: false }) %>
       </article>
     <% } %>
   </div>
 
   <div data-compare-table hidden>
     <table class="compare-page__table">
-      <caption><%= t("compare.attributes") %></caption>
+      <caption data-i18n="compare.attributes"><%= t("compare.attributes") %></caption>
       <colgroup>
         <col class="compare-page__attribute-column">
         <col span="2">
       </colgroup>
       <thead>
         <tr>
-          <th scope="col"><%= t("compare.attribute") %></th>
+          <th scope="col" data-i18n="compare.attribute"><%= t("compare.attribute") %></th>
           <th scope="col"></th>
           <th scope="col"></th>
         </tr>
@@ -44,7 +44,7 @@
       <tbody>
         <% for (const key of ["catalog.brand", "compare.price", "compare.rating", "compare.topNotes", "compare.heartNotes", "compare.baseNotes", "compare.availableVolumes"]) { %>
           <tr data-compare-attribute="<%= key %>">
-            <th scope="row"><%= t(key) %></th>
+            <th scope="row" data-i18n="<%= key %>"><%= t(key) %></th>
             <td></td>
             <td></td>
           </tr>
@@ -56,7 +56,7 @@
           <% for (const slot of [1, 2]) { %>
             <td>
               <%- include("button", {
-                label: t("productCard.viewDetails"), ariaLabel: t("productCard.viewDetails"),
+                label: t("productCard.viewDetails"), labelKey: "productCard.viewDetails", ariaLabel: t("productCard.viewDetails"),
                 variant: "secondary", extraClass: "compare-page__details", href: "#",
               }) %>
             </td>

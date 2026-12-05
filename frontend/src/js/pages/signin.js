@@ -1,3 +1,4 @@
+import { t } from "../core/i18n.js";
 const status = document.getElementById("signin-status");
 const form = status.closest("form");
 const { email, password } = form.elements;
@@ -7,8 +8,8 @@ status.textContent = "";
 status.setAttribute("role", "status");
 
 const fields = [
-  { input: email, requiredMessage: "Enter your email address." },
-  { input: password, requiredMessage: "Enter your password." },
+  { input: email, requiredMessage: t("signin.enterYourEmailAddress") },
+  { input: password, requiredMessage: t("signin.enterYourPassword") },
 ].map(({ input, requiredMessage }) => {
   const error = document.createElement("p");
   error.id = `${input.id}-error`;
@@ -23,7 +24,7 @@ const fields = [
     if (input.validity.valueMissing) {
       message = requiredMessage;
     } else if (input.validity.typeMismatch) {
-      message = "Enter a valid email address.";
+      message = t("validation.email");
     }
 
     if (error.textContent !== message) {

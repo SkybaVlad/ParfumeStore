@@ -12,7 +12,7 @@ Run npm run lint and npm run build:vite to check the source and build dist/. For
 
 ## GitHub Pages
 
-The build targets the repository subpath /ParfumeStore/. Preview it locally at http://localhost:4173/ParfumeStore/. The four Admin pages build under dist/src/pages/admin/.
+The build targets the repository subpath /ParfumeStore/. Preview it locally at http://localhost:4173/ParfumeStore/. Admin Products builds to dist/src/pages/admin/products.html.
 
 The published gh-pages branch contains an older build without Admin Products. GitHub Pages serves static files. Home's hero, navigation, page layouts, Sign In validation, and the browser-local Profile demo work there. Product data, populated Compare/Cart/Checkout views, registration, ratings, and Admin CRUD require json-server. The default public build displays a notice on API-dependent pages and makes no API calls. On localhost, the default API is http://localhost:5174. Start both processes with the local command above for the full Lab 4 demonstration.
 
@@ -64,61 +64,29 @@ git -C $publish push origin HEAD:refs/heads/gh-pages
 
 In GitHub Settings > Pages, verify that the source is gh-pages, /(root). After deployment, open the public Home and Admin Products URLs. Admin should render with the static-preview notice.
 
-## How to explain the project
+## Coursework demonstration
 
-1. Vite opens index.html or a page under src/pages/. EJS compiles shared heading, navigation, footer, button, form and product markup from src/templates/partials/. The browser gets ordinary HTML.
-2. SCSS starts at src/styles/main.scss. The 7-1 folders hold shared tokens, mixins and functions, base rules, components, layouts, page rules, theme and vendor guidance.
-3. Axios uses src/js/api/http.js. ItemService reads aroma_products. Catalog filters, searches, sorts and paginates the result before ListView renders it. Hash navigation keeps catalog state in the URL.
-4. Admin Products uses GET and POST on /aroma_products plus PATCH and DELETE on /aroma_products/:id. Save and Delete wait for the API, then reload inventory. Reload Catalog to fetch the updated collection.
-5. Registration posts name and email to registration_requests. Sign In demonstrates form validation. Details demonstrates optimistic rating and restores the previous selection on a failed PATCH. Compare and Cart keep selections in browser storage and read current product records through Axios.
-6. Checkout validates demo delivery details, displays the current cart subtotal, and shows pay on delivery. Profile saves contact edits in the browser and displays sample order history. The review dialog demonstrates validation and confirmation.
+| Lab | Mandatory | Additional marks | Bonus |
+| --- | --- | --- | --- |
+| 2 | Show semantic HTML, English navigation and labels, forms, the inventory table, and responsive images on Home, Catalog, Details and Cart. | Show the shared EJS header, footer and product card, then inspect the Product and Offer microdata on a rendered card. | Inspect the translation attributes and English dictionary. |
+| 3 | Follow the SCSS 7-1 folders from main.scss. Show BEM, variables, functions, grid and flex layouts, typography and container mixins, and WebP sources across mobile, tablet and desktop. | Show spacing and visibility utilities, print preview, color transitions and the appear, fade and slide classes. | Show how container, row and col share the grid columns and gutters. |
+| 4 | Drive catalog search, filter, sort and pagination. Show Axios, ItemService, ListView and Paginator, and submit a validated registration or Admin form. | Observe a catalog load, an API error and retry. Change filters and use Back to restore the URL-backed state. Inspect requests to see the in-memory cache. | Save a Details rating, then block its PATCH in browser developer tools and verify the previous value is restored. |
 
-## Lab requirements matrix
+Lab 2 and Lab 3 also require a published static preview. Lab 2 asks for Classroom commit history. Lab 4 asks for a live preview, the API dataset, startup instructions and a README. The local build and preview can be reviewed before any publication.
 
-| Lab | Requirement | Implementation | Evidence | Status |
-| --- | --- | --- | --- | --- |
-| 2 | Four semantic, navigable English pages | Home, Catalog, Details and Cart with shared navigation and semantic markup | Chromium loaded all four layouts at three widths | PASS |
-| 2 | Responsive images, picture/srcset, alt and accessible controls | Home hero and product images, labeled links and controls | Rendered Home at 360, 768 and 1440 px and inspected the templates | PASS |
-| 2 | Shared template partials | Vite compiles EJS includes | Successful build of all ten pages | PASS |
-| 2 | Schema.org entity markup | Product and Offer markup | Shared product card and Home template | PASS |
-| 2 | Translation preparation | data-i18n attributes and English dictionary | Shared navigation and UI templates | PASS |
-| 2 and 3 | Published static preview and Classroom submission | Static Vite output is available locally | Public Home returns HTTP 200, but the retained Admin route returns HTTP 404. The hosted build is older than this tree | FAIL |
-| 3 | SCSS 7-1, BEM, grid/flex/container and typography mixins, functions | src/styles and main.scss | SCSS compiled with Vite | PASS |
-| 3 | Responsive layout and WebP srcset | Mobile layout and 768/1280 px breakpoints | Ten routes at 360, 768 and 1440 px with no horizontal overflow | PASS |
-| 3 | Spacing and visibility utilities, print, transitions and appear/fade/slide | SCSS base partials | Chromium verified computed styles in the production preview at 360, 768 and 1440 px | PASS |
-| 3 | Custom grid with gutters | container, row and col mixins | src/styles/abstracts/_mixins.scss | PASS |
-| 3 | SCSS source and short explanation | Source folders and this README | Repository files | PASS |
-| 4 | Axios, json-server, ItemService, ListView and Paginator | Catalog and Details | Browser navigation and API reads | PASS |
-| 4 | Search, filters, sort, pagination and state | Catalog controls, hash and catalog service | Chromium verified search, combined volume/price filters, ascending prices, pagination and URL state | PASS |
-| 4 | Validated persisted form with required, pattern, min and maxlength | Registration and Admin Products | Baseline Registration and post-cleanup Admin creation through Chromium | PASS |
-| 4 | In-memory cache, loading and error feedback, hash routing | ItemService and Catalog | Chromium verified sorting without a repeated collection GET, hash navigation, and error states | PASS |
-| 4 | Optimistic action with rollback | Details coursework rating | Chromium persisted a rating and restored it after a forced HTTP 503 | PASS |
-| 4 | Local live demo, db.json and launch instructions | Vite and json-server | Chromium with a disposable database copy | PASS |
-| 2 to 4 | Dedicated automated tests or CI | Local assessment checks | Assignments do not prescribe a test suite or CI workflow | NOT REQUIRED |
+### Translation preparation
 
-## Cleanup inventory
+The interface remains English. Templates render strings from src/i18n/en.json and use data-i18n for visible text. data-i18n-placeholder, data-i18n-title, data-i18n-alt and data-i18n-aria-label identify translatable attributes. Browser modules can import t from src/js/core/i18n.js for messages with dynamic values. Product names, brands, and customer-entered values are interpolated as data. There is no language selector.
 
-| Classification | Files or groups | Reason |
-| --- | --- | --- |
-| KEEP | sources/, design/, visual handoffs in docs/ | Original assignments and design references |
-| KEEP | frontend HTML, EJS, SCSS, retained modules, public assets, db.json, package files and ESLint | Storefront, coursework, responsive design and Admin CRUD |
-| SIMPLIFY | Admin Products, Cart, Checkout, Profile, Review, Axios and Vite | Shared coursework data flow and one UI per page |
-| DELETE | backend/, database/, codex/, repository_reference/, production documentation and root Python launcher | Cancelled production work and archived duplicates |
-| DELETE | Admin Orders, Discounts and Reports, component gallery, quote and profile API variants, historical tests and fixtures | Prototype or verification code for superseded workflows |
-| REVIEW | Locally modified IDE module file | Local work preserved for owner review |
+### Demonstrate CRUD with a disposable dataset
 
-The 80 existing frontend tests and 32 existing browser checks provided the baseline. The coursework repository carries no dedicated historical test suite.
+1. From frontend, copy api/db.json to a new temporary directory and start json-server with that copy on port 5174. Pass the temporary file to npx json-server --watch.
+2. In a separate terminal, run npx vite. Open Admin Products and add a uniquely named product with positive stock. Search for it in Catalog.
+3. Edit the test product, including its single volume price or stock, and reload Admin and Catalog. Delete the test product and check both lists again.
+4. Use the same disposable database for registration and rating writes. Stop the API and remove the temporary directory after the demonstration.
 
-## Admin mock data
+### How two students can explain the project
 
-Admin Products uses the existing `aroma_products` collection. Orders uses
-`GET /aroma_orders` and `GET/PATCH /aroma_orders/:id`. The status update only
-writes the status field. Discounts uses `GET /aroma_discount_policies` and
-`PATCH /aroma_discount_policies/:id`. Both resource collections contain fictional
-development fixtures. Reports reads the same orders and uses Europe/Kyiv dates.
-Delivered orders contribute to sales metrics. All matching orders contribute to
-order counts and the status breakdown.
-
-A later Profile integration can read `/aroma_orders?customerId=<demo-id>` and
-render the saved item and total snapshots. Profile and Checkout currently keep
-their existing demo behavior.
+- **HTML and SCSS:** Follow one Vite entry into its EJS partials and the English dictionary. Inspect the rendered HTML. Use Home or Catalog to explain the breakpoint rules, image sources and grid. Use Admin to show the inventory table and narrow-screen cards.
+- **JavaScript and data:** Follow api/db.json through json-server, Axios, ItemService and DOM rendering. Explain how Catalog tracks state in the hash and caches reads. Demonstrate a shared product update in Admin and Catalog and a rating rollback in Details.
+- **Demo boundaries:** Cart and Profile store edits in the browser. Checkout validates sample delivery details. Sign In validates inputs and explains availability. Addresses and Sign Out explain the scope of the sample profile. The review dialog validates a temporary review. The separate coursework rating persists through json-server.

@@ -1,3 +1,4 @@
+import { t } from "../core/i18n.js";
 import { api } from "../api/http.js";
 import { ItemService } from "../services/item-service.js";
 
@@ -80,7 +81,7 @@ function setupMockAdd(productId) {
 
       window.location.assign(import.meta.env.BASE_URL + "src/pages/cart.html");
     } catch {
-      message.textContent = "Could not add this item to the mock cart. Please try again.";
+      message.textContent = t("details.couldNotAddThisItem");
     } finally {
       busy = false;
       button.removeAttribute("aria-disabled");
@@ -123,7 +124,7 @@ function renderVariants(records, productId) {
     variant.volume_ml > largest.volume_ml ? variant : largest
   );
   for (const variant of variants) {
-    const volume = variant.volume_ml + " ml" + (variant === bottle ? "" : " sample");
+    const volume = t(variant.volume_ml === 1 ? "details.sampleVolume" : "catalog.millilitres", { volume: variant.volume_ml });
     const label = document.createElement("label");
     label.className = "details-page__choice";
     const input = document.createElement("input");
@@ -142,9 +143,7 @@ function renderVariants(records, productId) {
       const stock = variant.quantity_in_stock;
       selectedQuantity.reset(stock);
       selectForCart?.(variant);
-      availability.textContent = stock === 0
-        ? volume + " \u00b7 Out of stock"
-        : volume + " \u00b7 In stock (" + stock + ")";
+      availability.textContent = t(stock === 0 ? "details.outOfStock" : "details.stock", { volume, stock });
     }
 
     input.addEventListener("change", showSelection);
@@ -165,8 +164,8 @@ async function renderGallery(images, name) {
 
     const image = new Image(560, 560);
     image.className = "details-page__main-image";
-    const caption = index === 0 ? "Bottle" : "Photo " + (index + 1);
-    image.alt = index === 0 ? name + " perfume bottle" : name + " perfume photo " + (index + 1);
+    const caption = index === 0 ? t("details.bottle") : t("details.photoNumber", { number: index + 1 });
+    image.alt = index === 0 ? t("productCard.imageAlt", { name }) : t("details.photoAlt", { name, number: index + 1 });
     image.src = import.meta.env.BASE_URL + path;
     try {
       await image.decode();
@@ -238,18 +237,18 @@ function setupRating(product) {
     event.preventDefault();
     const selected = Number(rating.value);
     rating.disabled = button.disabled = true;
-    message.textContent = "Rating: " + selected + " / 5. Saving...";
+    message.textContent = t("rating.saving", { rating: selected });
     try {
       await api.patch("/aroma_products/" + encodeURIComponent(product.id), {
         coursework_rating: selected,
       });
       saved = selected;
-      message.textContent = "Saved rating: " + saved + " / 5.";
+      message.textContent = t("rating.saved", { rating: saved });
     } catch {
       rating.value = saved;
       message.textContent = saved
-        ? "Could not save. Restored " + saved + " / 5."
-        : "Could not save. Your rating was cleared.";
+        ? t("rating.restored", { rating: saved })
+        : t("rating.cleared");
     } finally {
       rating.disabled = button.disabled = false;
     }
@@ -258,13 +257,13 @@ function setupRating(product) {
 
 function showProduct(product) {
   setupRating(product);
-  writeText("#perfume-name", product.name, "Perfume");
+  writeText("#perfume-name", product.name, t("details.perfume"));
   const name = document.getElementById("perfume-name").textContent;
   writeText("[data-details-breadcrumb]", name);
-  writeText("[data-details-brand]", product.brand, "Brand unavailable");
-  writeText("[data-details-description]", product.description, "Product description unavailable.");
+  writeText("[data-details-brand]", product.brand, t("cart.brandUnavailable"));
+  writeText("[data-details-description]", product.description, t("details.productDescriptionUnavailable"));
   for (const key of ["top", "heart", "base"]) {
-    writeText('[data-details-note="' + key + '"]', product.notes?.[key], "Unavailable");
+    writeText('[data-details-note="' + key + '"]', product.notes?.[key], t("compare.unavailable"));
   }
 
   renderGallery(product.images, name);
@@ -274,17 +273,17 @@ function showProduct(product) {
   }
   renderVariants(product.variants, product.id);
   content.hidden = false;
-  status.textContent = name + " loaded.";
+  status.textContent = t("details.loaded", { name });
   status.classList.add("details-page__status--announced");
 }
 
 async function loadProduct() {
   if (!id) {
-    status.textContent = "No perfume selected. Choose a perfume from Home or Catalog.";
+    status.textContent = t("details.noPerfumeSelectedChooseA");
     return;
   }
 
-  const notFound = "Perfume not found. Check the link or choose another perfume.";
+  const notFound = t("details.perfumeNotFoundCheckThe");
   if (id.length > 100 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
     status.textContent = notFound;
     return;
@@ -299,7 +298,7 @@ async function loadProduct() {
       status.textContent = notFound;
     }
   } catch {
-    status.textContent = "Could not load perfume details. Check that the mock API is running and reload the page.";
+    status.textContent = t("details.couldNotLoadPerfumeDetails");
   }
 }
 

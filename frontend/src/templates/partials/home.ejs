@@ -5,7 +5,7 @@ const webpSrcset = (name, widths) => widths
   .join(", ");
 %>
 <main class="home-page">
-  <section class="home-page__hero" aria-labelledby="home-title">
+  <section class="home-page__hero u-animate-appear" aria-labelledby="home-title">
     <div class="home-page__copy">
       <p class="home-page__eyebrow" data-i18n="home.hero.eyebrow"><%= t("home.hero.eyebrow") %></p>
       <h1 id="home-title"><span data-i18n="home.hero.headingFirst"><%= t("home.hero.headingFirst") %></span><br><span data-i18n="home.hero.headingSecond"><%= t("home.hero.headingSecond") %></span></h1>
@@ -14,7 +14,7 @@ const webpSrcset = (name, widths) => widths
         <span data-i18n="home.hero.descriptionSecond"><%= t("home.hero.descriptionSecond") %></span>
       </p>
       <%- include("button", {
-        label: t("home.hero.shopNow"), ariaLabel: t("home.hero.shopNow"), variant: "primary",
+        label: t("home.hero.shopNow"), labelKey: "home.hero.shopNow", ariaLabel: t("home.hero.shopNow"), variant: "primary",
         labelKey: "home.hero.shopNow", ariaLabelKey: "home.hero.shopNow",
         extraClass: "home-page__cta", href: "./src/pages/catalog.html",
       }) %>
@@ -29,7 +29,7 @@ const webpSrcset = (name, widths) => widths
 
   <section class="home-page__featured" aria-labelledby="featured-title">
     <h2 id="featured-title" data-i18n="home.featured.heading"><%= t("home.featured.heading") %></h2>
-    <p role="status" tabindex="-1" data-featured-status><%= t("home.featured.loading") %></p>
+    <p role="status" tabindex="-1" data-featured-status data-i18n="home.featured.loading"><%= t("home.featured.loading") %></p>
     <div data-featured-retry hidden>
       <%- include("button", {
         label: t("catalog.retry"), labelKey: "catalog.retry", variant: "secondary", disabled: false,

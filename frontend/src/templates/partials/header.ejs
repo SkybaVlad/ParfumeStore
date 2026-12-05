@@ -4,8 +4,7 @@
     <div class="site-header__bar">
       <a class="site-header__logo" href="%BASE_URL%">AROMA</a>
       <% if (showNavigation) { %>
-        <button class="site-header__toggle" type="button" aria-label="<%= t("navigation.open") %>"
-          data-i18n-aria-label="navigation.open"
+        <button class="site-header__toggle u-hidden-md" type="button" aria-label="<%= t("navigation.open") %>" data-i18n-aria-label="navigation.open"
           data-open-label="<%= t("navigation.open") %>" data-close-label="<%= t("navigation.close") %>"
           aria-controls="site-navigation" aria-expanded="false">
           <img src="%BASE_URL%aroma/menu.svg" alt="" width="24" height="24">

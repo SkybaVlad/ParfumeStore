@@ -1,3 +1,4 @@
+import { t } from "../core/i18n.js";
 import { RegistrationService } from "../services/registration-service.js";
 import messages from "../../i18n/en.json";
 
@@ -7,10 +8,10 @@ const password = document.getElementById("register-password");
 const confirmPassword = document.getElementById("register-confirm-password");
 const fields = [fullName, email, password, confirmPassword];
 const requiredMessages = [
-  "Enter your full name.",
-  "Enter your email address.",
-  "Enter your password.",
-  "Re-enter your password.",
+  t("auth.register.enterYourFullName"),
+  t("signin.enterYourEmailAddress"),
+  t("signin.enterYourPassword"),
+  t("auth.register.confirmPasswordRequired"),
 ];
 const status = document.getElementById("register-status");
 const submitButton = form.querySelector('button[type="submit"]');
@@ -39,13 +40,13 @@ function validate(field, index) {
   if (field.validity.valueMissing || field.validity.patternMismatch) {
     message = requiredMessages[index];
   } else if (field.validity.typeMismatch) {
-    message = "Enter a valid email address.";
+    message = t("validation.email");
   } else if (field.minLength >= 0 && field.value.length < field.minLength) {
-    message = `Enter at least ${field.minLength} characters.`;
+    message = t("auth.minimumLength", { length: field.minLength });
   } else if (field.maxLength >= 0 && field.value.length > field.maxLength) {
-    message = `Enter no more than ${field.maxLength} characters.`;
+    message = t("auth.maximumLength", { length: field.maxLength });
   } else if (field === confirmPassword && field.value !== password.value) {
-    message = "Passwords do not match.";
+    message = t("register.passwordsDoNotMatch");
   }
 
   const error = feedback[index];

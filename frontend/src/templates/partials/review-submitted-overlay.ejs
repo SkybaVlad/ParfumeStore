@@ -1,7 +1,7 @@
 <dialog class="review-overlay review-overlay--submitted" aria-labelledby="review-submitted-heading"<% if (typeof descriptionId !== "undefined") { %> aria-describedby="<%= descriptionId %>"<% } %>>
   <div class="review-overlay__content">
-    <h2 id="review-submitted-heading">Thank you for your review</h2>
-    <p>Your fragrance experience helps others discover their next signature scent.</p>
-    <%- include("button", { label: "Back to perfume", variant: "primary", extraClass: "review-overlay__button review-overlay__back", disabled: false }) %>
+    <h2 id="review-submitted-heading" data-i18n="review.thankYouForYourReview"><%= t("review.thankYouForYourReview") %></h2>
+    <p data-i18n="review.yourFragranceExperienceHelpsOthers"><%= t("review.yourFragranceExperienceHelpsOthers") %></p>
+    <%- include("button", { label: t("review.backToPerfume"), labelKey: "review.backToPerfume", variant: "primary", extraClass: "review-overlay__button review-overlay__back", disabled: false }) %>
   </div>
 </dialog>

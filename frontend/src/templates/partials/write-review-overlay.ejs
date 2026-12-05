@@ -1,12 +1,12 @@
 <dialog class="review-overlay" aria-labelledby="write-review-heading"<% if (previewOpen) { %> open<% } %>>
   <div class="review-overlay__content">
     <header class="review-overlay__group">
-      <h2 id="write-review-heading">Write a review</h2>
+      <h2 id="write-review-heading" data-i18n="details.writeAReview"><%= t("details.writeAReview") %></h2>
       <p class="review-overlay__subtitle"><%= perfumeName %><% if (fragranceType) { %> · <%= fragranceType %><% } %></p>
-      <p class="review-overlay__caption">Share your fragrance experience. All fields are required.</p>
+      <p class="review-overlay__caption" data-i18n="write.shareYourFragranceExperienceAll"><%= t("write.shareYourFragranceExperienceAll") %></p>
     </header>
     <div class="review-overlay__group" role="radiogroup" aria-labelledby="review-rating-label" aria-required="true">
-      <p id="review-rating-label">Your rating</p>
+      <p id="review-rating-label" data-i18n="write.yourRating"><%= t("write.yourRating") %></p>
       <div class="review-overlay__ratings">
         <% for (let rating = 1; rating <= 5; rating += 1) { %>
           <label class="review-overlay__rating">
@@ -15,27 +15,27 @@
           </label>
         <% } %>
       </div>
-      <p class="review-overlay__caption" id="review-rating-hint" role="status">Select a rating</p>
-      <p class="review-overlay__caption review-overlay__error" id="review-rating-error" hidden>Select a rating.</p>
+      <p class="review-overlay__caption" id="review-rating-hint" role="status" data-i18n="write.selectARating"><%= t("write.selectARating") %></p>
+      <p class="review-overlay__caption review-overlay__error" id="review-rating-error" hidden data-i18n="write.selectARating2"><%= t("write.selectARating2") %></p>
     </div>
     <% for (const field of [
-      { id: "review-display-name", label: "Display name", placeholder: "How your name will appear", error: "Enter your display name." },
-      { id: "review-title", label: "Review title", placeholder: "Sum up your experience", error: "Enter a review title." },
+      { id: "review-display-name", label: t("write.displayName"), labelKey: "write.displayName", placeholder: t("write.howYourNameWillAppear"), placeholderKey: "write.howYourNameWillAppear", errorKey: "write.displayNameRequired" },
+      { id: "review-title", label: t("write.reviewTitle"), labelKey: "write.reviewTitle", placeholder: t("write.sumUpYourExperience"), placeholderKey: "write.sumUpYourExperience", errorKey: "write.titleRequired" },
     ]) { %>
       <div class="review-overlay__group">
         <%- include("form-field", { field: { ...field, type: "text", required: true } }) %>
-        <p class="review-overlay__caption review-overlay__error" id="<%= field.id %>-error" hidden><%= field.error %></p>
+        <p class="review-overlay__caption review-overlay__error" id="<%= field.id %>-error" hidden data-i18n="<%= field.errorKey %>"><%= t(field.errorKey) %></p>
       </div>
     <% } %>
     <div class="review-overlay__group">
-      <label for="review-body">Your review</label>
-      <textarea class="review-overlay__textarea" id="review-body" required aria-describedby="review-body-hint" placeholder="What did you love about the scent, its lasting power or how it made you feel?"></textarea>
-      <p class="review-overlay__caption" id="review-body-hint">Please share your honest experience with this fragrance.</p>
-      <p class="review-overlay__caption review-overlay__error" id="review-body-error" hidden>Write your review.</p>
+      <label for="review-body" data-i18n="write.yourReview"><%= t("write.yourReview") %></label>
+      <textarea class="review-overlay__textarea" id="review-body" required aria-describedby="review-body-hint" placeholder="<%= t("write.whatDidYouLoveAbout") %>" data-i18n-placeholder="write.whatDidYouLoveAbout"></textarea>
+      <p class="review-overlay__caption" id="review-body-hint" data-i18n="write.pleaseShareYourHonestExperience"><%= t("write.pleaseShareYourHonestExperience") %></p>
+      <p class="review-overlay__caption review-overlay__error" id="review-body-error" hidden data-i18n="write.writeYourReview"><%= t("write.writeYourReview") %></p>
     </div>
     <div class="review-overlay__actions">
-      <%- include("button", { label: "Cancel", variant: "secondary", extraClass: "review-overlay__button review-overlay__cancel", disabled: false }) %>
-      <%- include("button", { label: "Submit review", variant: "primary", extraClass: "review-overlay__button review-overlay__validate", disabled: false }) %>
+      <%- include("button", { label: t("write.cancel"), labelKey: "write.cancel", variant: "secondary", extraClass: "review-overlay__button review-overlay__cancel", disabled: false }) %>
+      <%- include("button", { label: t("write.submitReview"), labelKey: "write.submitReview", variant: "primary", extraClass: "review-overlay__button review-overlay__validate", disabled: false }) %>
     </div>
   </div>
 </dialog>
