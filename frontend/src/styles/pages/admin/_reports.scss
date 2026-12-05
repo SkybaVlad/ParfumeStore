@@ -162,3 +162,49 @@
 }
 
 .admin-reports__period select { appearance: none; }
+
+.admin-report-export {
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: 24px 16px;
+  overflow: auto;
+  border: 0;
+  background: $u-color-bg;
+  color: $u-color-text;
+
+  &::backdrop { background: rgb(40 37 30 / 45%); }
+  h2 { font-size: 26px; }
+  > p { margin-top: 8px; font-size: 13px; }
+
+  &__fields {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 5px;
+    background: $color-surface-alt;
+  }
+
+  &__dates:not([hidden]), &__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .field { min-width: 0; }
+  .field__input { width: 100%; min-width: 0; }
+  .field__input[aria-invalid="true"] { border-color: var(--admin-error); }
+  :is(.field__input, .button):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+  &__error:empty { display: none; }
+  p.admin-report-export__error { color: var(--admin-error); font-size: 13px; }
+  form > &__error, form > [role="status"] { margin-top: 12px; }
+  &__actions { margin-top: 16px; }
+  &__actions .button { min-height: 44px; padding: 8px; }
+
+  @include respond(md) {
+    padding: 32px;
+  }
+}

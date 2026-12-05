@@ -73,6 +73,7 @@ const strategies = ["vip_customer", "large_order"];
   </div>
 
   <div class="admin-reports__export" aria-describedby="admin-reports-controls-help" role="group" aria-label="<%= copy("export") %>">
-    <%- include("button", { variant: "secondary", label: copy("export"), disabled: true }) %>
+    <%- include("button", { variant: "secondary", label: copy("export"), labelKey: "admin.reports.export" }) %>
   </div>
+  <%- include("report-export") %>
 </section>

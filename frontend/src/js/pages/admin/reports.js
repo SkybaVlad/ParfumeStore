@@ -1,5 +1,7 @@
-import { daysAgo, kyivDay, reportFromOrders } from "../../services/admin/mock-admin-data.js";
+import { kyivDay, reportFromOrders } from "../../services/admin/mock-admin-data.js";
 import { MockAdminService } from "../../services/admin/mock-admin-service.js";
+import { reportPagePeriod } from "../../services/admin/report-period.js";
+import { bindReportExport } from "./report-export.js";
 
 const counts = new Intl.NumberFormat("en-UA");
 const money = new Intl.NumberFormat("en-UA", { style: "currency", currency: "UAH", currencyDisplay: "narrowSymbol" });
@@ -90,18 +92,20 @@ export function renderReports(root, report) {
 
 const root = globalThis.document?.querySelector("[data-admin-reports]");
 if (root) {
-  void loadReports(root);
+  const service = new MockAdminService();
+  const today = kyivDay(Date.now());
+  bindReportExport(root, service, today);
+  void loadReports(root, service, today);
 }
 
-async function loadReports(root) {
+async function loadReports(root, service, today) {
   const notice = root.querySelector("[data-report-availability]");
   const period = root.querySelector("#admin-reports-period");
   notice.textContent = "Loading reports...";
   try {
-    const orders = await new MockAdminService().listOrders();
-    const today = kyivDay(Date.now());
+    const orders = await service.listOrders();
     const draw = () => {
-      const from = period.value === "all" ? undefined : daysAgo(today, Number(period.value) - 1);
+      const { from } = reportPagePeriod(period.value, today);
       const report = reportFromOrders(orders, from, today);
       renderReports(root, report);
       notice.hidden = report.metrics.orders !== 0;
